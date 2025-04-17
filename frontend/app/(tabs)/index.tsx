@@ -1,22 +1,16 @@
-import {StyleSheet, Text, View} from 'react-native';
+import {Text} from 'react-native';
 import React from "react";
 import {Link} from "expo-router";
+import DefaultLayout from "@/components/ui/DefaultLayout";
 
 export default function HomeScreen() {
     return (
-        <View style={styles.container}>
+        <DefaultLayout>
             <Text>
                 Inicio
             </Text>
             <Link href={'/login'}>Ir a login</Link>
             <Link href={'/pet-register'}>Añadir mascota</Link>
-        </View>
+        </DefaultLayout>
     );
 }
-
-const styles = StyleSheet.create({
-        container: {
-            padding: 20,
-        }
-    }
-)

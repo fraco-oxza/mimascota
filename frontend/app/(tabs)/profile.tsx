@@ -1,19 +1,12 @@
-import {StyleSheet, Text, View} from 'react-native';
+import {Text} from 'react-native';
+import DefaultLayout from "@/components/ui/DefaultLayout";
 
 export default function TabTwoScreen() {
     return (
-        <View style={styles.container}>
+        <DefaultLayout>
             <Text>
                 Perfil
             </Text>
-        </View>
+        </DefaultLayout>
     );
 }
-
-
-const styles = StyleSheet.create({
-        container: {
-            padding: 20,
-        }
-    }
-)

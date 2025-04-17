@@ -1,6 +1,6 @@
-import {Platform, StyleSheet, TouchableNativeFeedback, TouchableOpacity, View} from "react-native";
-import {COLORS, MISC} from "@/constants/styles";
-import Ionicons from "@expo/vector-icons/Ionicons";
+import {Platform, StyleSheet, View} from "react-native";
+import {COLORS} from "@/constants/styles";
+import IconButton from "@/components/ui/IconButton";
 
 type TabBar = {
     state: any,
@@ -29,40 +29,14 @@ export default function TabBar({state, navigation}: TabBar) {
 
                 const iconName = route.name === 'profile' ? 'person' : 'home';
 
-                if (Platform.OS === 'android') {
-                    return (
-                        <View key={route.key} style={styles.androidButtonWrapper}>
-                            <TouchableNativeFeedback
-                                onPress={onPress}
-                                background={TouchableNativeFeedback.Ripple(COLORS.secondary, true)}
-                                useForeground={true}
-                            >
-                                <View style={[isFocused ? styles.pressed : null, styles.tabButton]}>
-                                    <Ionicons
-                                        name={iconName}
-                                        color={COLORS.accent}
-                                        size={MISC.largeIconSize}
-                                    />
-                                </View>
-                            </TouchableNativeFeedback>
-                        </View>
-                    );
-                } else {
-                    return (
-                        <TouchableOpacity
-                            key={route.key}
-                            onPress={onPress}
-                            style={[isFocused ? styles.pressed : null, styles.tabButton]}
-                            activeOpacity={0.7}
-                        >
-                            <Ionicons
-                                name={iconName}
-                                color={COLORS.accent}
-                                size={MISC.largeIconSize}
-                            />
-                        </TouchableOpacity>
-                    );
-                }
+                return (
+                    <View key={route.key} style={styles.androidButtonWrapper}>
+                        <IconButton onPress={onPress} iconName={iconName}
+                                    style={[isFocused ? styles.pressed : null, styles.tabButton]}
+                                    rippleColor={COLORS.secondary} iconColor={COLORS.accent}
+                                    android={Platform.OS === 'android'}/>
+                    </View>
+                );
             })}
         </View>
     )
@@ -83,7 +57,7 @@ const styles = StyleSheet.create({
     },
     tabButton: {
         padding: 10,
-        borderRadius: 50, // Using a number instead of '50%' for better compatibility
+        borderRadius: 50,
         overflow: 'hidden',
     },
     androidButtonWrapper: {
