@@ -1,0 +1,69 @@
+@startchen
+  entity Pet {
+    id <<key>>
+    name
+    birthdate
+    type
+    breed
+    weight
+    chipNumber
+    photoUrl 
+  }
+
+  entity WeightRecord {
+    id <<key>>
+    date
+    weight
+  }
+
+  relationship PetWeightRecord {
+  }
+
+  entity VeterinaryConsultation {
+    id <<key>>
+    date
+    description
+    diagnosis
+    treatment
+  }
+
+  relationship PetVeterinaryConsultation {
+  }
+
+  PetVeterinaryConsultation -1- Pet
+  PetVeterinaryConsultation =N= VeterinaryConsultation
+
+  PetWeightRecord -1- Pet
+  PetWeightRecord =N= WeightRecord
+
+  entity Owner {
+    id <<key>>
+    name
+    email 
+    passwordHash
+  }
+
+  entity RefreshToken {
+    token <<key>>
+    expirationTime
+    isRevoked
+  }
+
+  relationship Own {
+  }
+
+  Own =N= Pet
+  Own -N- Owner 
+
+  relationship Child {
+  }
+
+  RefreshToken -N- Child   
+  Child -N- RefreshToken
+
+  relationship HAS { 
+  } 
+
+  HAS =1= RefreshToken
+  HAS -1- Owner
+@endchen 

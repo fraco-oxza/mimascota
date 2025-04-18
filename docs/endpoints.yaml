@@ -1,0 +1,88 @@
+openapi: 3.1.0
+info:
+  title: Aplicacion para el cuidado de las mascotas
+  version: 0.1.0
+paths:
+  /api/v1/authorize:
+    tags:
+      - auth
+    summary: Authorize a user generating a JWT token
+    operationId: authorize
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              email:
+                type: string
+                format: email
+                description: The email of the user
+              password:
+                type: string
+                format: password
+                description: The password of the user
+    responses:
+      '200':
+        description: Successful response
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+                  description: The JWT token
+      '401':
+        description: Unauthorized
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                error:
+                  type: string
+                  description: Error message
+
+  /api/v1/owner:
+    tags:
+      - owner
+    get:
+      summary: Get the current owner
+
+    post:
+      summary: Create a new owner
+  
+  /api/v1/pets:
+    tags:
+      - pets
+    get:
+      summary: Get all pets ids
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+
+    post:
+      summary: Create a new pet
+      requestBody:
+        required: true
+        content:
+          application/json:
+  /api/v1/pet/{id}: 
+    tags:
+      - pets
+    get:
+    delete:
+    patch:
+    put:
+
+
+    
+
+
+

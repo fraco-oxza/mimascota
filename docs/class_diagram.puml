@@ -1,0 +1,129 @@
+@startuml
+
+skinparam linetype ortho
+
+package Command {
+  class RegisterPet {
+    - name: String
+    - birthdate: Date
+    - type: PetType
+    - breed: String
+    - weight: float
+    - chipNumber: String
+    - photoUrl : String
+  } 
+}
+
+package Models {
+  class RefreshToken {
+    - refreshTokenId: int
+    - userId: int
+    - token: String
+    - expirationTime: Date
+    - isRevoked: boolean
+    - RefChildTokenId: int
+  }
+
+  class Pet {
+    - id: int
+    - name: String
+    - birthdate: Date
+    - type: PetType
+    - breed: String
+    - weight: float
+    - chipNumber: String
+    - ownerId: int
+    - photoUrl : String
+  }
+
+  class Owner {
+    - id: int
+    - name: String
+    - email: String
+    - passwordHash: String
+  }
+
+  enum PetType {
+    DOG
+    CAT
+    FISH
+    BIRD
+    REPTILE
+    RODENT
+    OTHER
+  }
+
+  class PetRecord {
+    - id: int
+    - petId: int
+    - date: Date
+    - description: String
+  }
+
+  Pet -- PetType
+}
+
+package DTO {
+  class NewPet {
+    - name: String
+    - birthdate: Date
+    - type: PetType
+    - breed: String
+    - weight: float
+    - chipNumber: String
+    - photoUrl : String
+  }
+}
+
+package Service {
+  class Session {
+    - sub: String
+    - expirationTime: Date
+  }
+
+
+  class AuthManager {
+    + signUp(email: String, password: String)
+    + signIn(email: String, password: String): Session
+    + refreshToken(old_token: String, refresh_token: String):  (Session, RefreshToken)
+  }
+
+  class PetManager {
+    + registerPet(pet: NewPet, owner_id: int)
+    + getPet(id: int): Pet
+  }
+
+
+  AuthManager ..> Session : creates
+  AuthManager ..> RefreshToken : creates
+
+  PetManager ..> NewPet : uses 
+}
+
+package Controllers {
+  class PetController {
+    - petManager: PetManager
+
+    + registerPet(pet: RegisterPet, session: Session): HTTPResponse
+  }
+
+  class AuthController {
+    - authManager: AuthManager
+
+    + signUp(email: String, password: String)
+    + signIn(email: String, password: String): Session
+  }
+
+
+  PetController ..> Command.RegisterPet : uses
+  PetController ..> Service.Session : uses
+  PetController ..> Models.Pet : uses
+  PetController "1" *--> "1" PetManager
+
+  AuthController "1" *--> "1" AuthManager
+  AuthController ..> Service.Session : uses
+  AuthController ..> Models.Owner : uses  
+}
+
+
+@enduml
