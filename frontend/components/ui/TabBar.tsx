@@ -29,6 +29,8 @@ export default function TabBar({state, navigation}: TabBar) {
 
                 const iconName = route.name === 'profile' ? 'person' : 'home';
 
+                const nameDict = {index: 'Inicio', profile: 'Perfil'};
+
                 return (
                     <View key={route.key} style={styles.container}>
                         <View style={styles.androidButtonWrapper}>
@@ -37,7 +39,8 @@ export default function TabBar({state, navigation}: TabBar) {
                                         rippleColor={COLORS.secondary} iconColor={COLORS.accent}
                                         android={Platform.OS === 'android'} iconSize={'mid'}/>
                         </View>
-                        <Text style={[styles.text, isFocused ? styles.textPressed : null]}>{route.name}</Text>
+                        <Text
+                            style={[styles.text, isFocused ? styles.textPressed : null]}>{nameDict[route.name as keyof typeof nameDict]}</Text>
                     </View>
                 );
             })}

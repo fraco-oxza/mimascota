@@ -44,7 +44,6 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         height: 45,
         fontSize: MISC.smallFontSize,
-        lineHeight: MISC.smallFontSize,
         paddingLeft: 10,
         paddingTop: 0,
         paddingBottom: 0,
