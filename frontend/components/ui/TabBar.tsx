@@ -1,5 +1,5 @@
-import {Platform, StyleSheet, View} from "react-native";
-import {COLORS} from "@/constants/styles";
+import {Platform, StyleSheet, Text, View} from "react-native";
+import {COLORS, MISC} from "@/constants/styles";
 import IconButton from "@/components/ui/IconButton";
 
 type TabBar = {
@@ -30,11 +30,14 @@ export default function TabBar({state, navigation}: TabBar) {
                 const iconName = route.name === 'profile' ? 'person' : 'home';
 
                 return (
-                    <View key={route.key} style={styles.androidButtonWrapper}>
-                        <IconButton onPress={onPress} iconName={iconName}
-                                    style={[isFocused ? styles.pressed : null, styles.tabButton]}
-                                    rippleColor={COLORS.secondary} iconColor={COLORS.accent}
-                                    android={Platform.OS === 'android'}/>
+                    <View key={route.key} style={styles.container}>
+                        <View style={styles.androidButtonWrapper}>
+                            <IconButton onPress={onPress} iconName={iconName}
+                                        style={[isFocused ? styles.pressed : null, styles.tabButton]}
+                                        rippleColor={COLORS.secondary} iconColor={COLORS.accent}
+                                        android={Platform.OS === 'android'} iconSize={'mid'}/>
+                        </View>
+                        <Text style={[styles.text, isFocused ? styles.textPressed : null]}>{route.name}</Text>
                     </View>
                 );
             })}
@@ -44,16 +47,17 @@ export default function TabBar({state, navigation}: TabBar) {
 
 const styles = StyleSheet.create({
     tabBar: {
-        position: 'relative',
         flexDirection: 'row',
-        height: 60,
+        height: 75,
         backgroundColor: COLORS.background,
         justifyContent: 'space-between',
         paddingHorizontal: 100,
         alignItems: 'center',
+        borderColor: COLORS.base,
+        borderWidth: 2,
     },
     pressed: {
-        backgroundColor: COLORS.secondary,
+        backgroundColor: COLORS.tertiary,
     },
     tabButton: {
         padding: 10,
@@ -63,5 +67,25 @@ const styles = StyleSheet.create({
     androidButtonWrapper: {
         borderRadius: 50,
         overflow: 'hidden',
+    },
+    text: {
+        textTransform: 'capitalize',
+        fontSize: MISC.smallFontSize,
+        color: COLORS.placeHolderText,
+        transform: [{
+            translateY: '-15%'
+        }]
+    },
+    textPressed: {
+        color: COLORS.accent
+    },
+    container: {
+        justifyContent: 'center',
+        alignItems: 'center',
+        width: 'auto',
+        flexDirection: 'column',
+        transform: [{
+            translateY: '5%'
+        }]
     }
 })

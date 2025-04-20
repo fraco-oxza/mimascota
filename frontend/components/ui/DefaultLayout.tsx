@@ -1,5 +1,5 @@
 import React, {ReactNode} from 'react';
-import {SafeAreaView, StyleSheet, View} from 'react-native';
+import {SafeAreaView, ScrollView, StyleSheet} from 'react-native';
 import {COLORS} from '@/constants/styles';
 
 type DefaultLayoutProps = {
@@ -15,13 +15,13 @@ export default function DefaultLayout({
                                       }: DefaultLayoutProps) {
     return (
         <SafeAreaView style={styles.container}>
-            <View style={[
+            <ScrollView style={[
                 styles.content,
                 padded && styles.paddedContent,
                 style
             ]}>
                 {children}
-            </View>
+            </ScrollView>
         </SafeAreaView>
     );
 }
@@ -37,6 +37,6 @@ const styles = StyleSheet.create({
     paddedContent: {
         paddingHorizontal: 16,
         paddingVertical: 24,
-        paddingTop: 32,
+        paddingTop: 40,
     },
 });

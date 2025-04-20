@@ -1,4 +1,4 @@
-import {TouchableNativeFeedback, TouchableOpacity, View} from "react-native";
+import {StyleSheet, TouchableNativeFeedback, TouchableOpacity, View} from "react-native";
 import {MISC} from "@/constants/styles";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
@@ -9,9 +9,20 @@ interface Props {
     style?: any
     iconColor: string
     android?: boolean
+    iconSize?: 'small' | 'mid' | 'large'
 }
 
-export default function IconButton({onPress, rippleColor, iconName, style, iconColor, android = true}: Props) {
+export default function IconButton({
+                                       onPress,
+                                       rippleColor,
+                                       iconName,
+                                       style,
+                                       iconColor,
+                                       android = true,
+                                       iconSize = 'large'
+                                   }: Props) {
+    const iconSizeP = iconSize === 'small' ? MISC.smallIconSize : iconSize === 'mid' ? MISC.midIconSize : MISC.largeIconSize;
+
     if (android) {
         return (
             <TouchableNativeFeedback
@@ -19,11 +30,11 @@ export default function IconButton({onPress, rippleColor, iconName, style, iconC
                 background={TouchableNativeFeedback.Ripple(rippleColor, true)}
                 useForeground={true}
             >
-                <View style={style}>
+                <View style={[style, styles.container]}>
                     <Ionicons
                         name={iconName}
                         color={iconColor}
-                        size={MISC.largeIconSize}
+                        size={iconSizeP}
                     />
                 </View>
             </TouchableNativeFeedback>
@@ -39,8 +50,16 @@ export default function IconButton({onPress, rippleColor, iconName, style, iconC
             <Ionicons
                 name={iconName}
                 color={iconColor}
-                size={MISC.largeIconSize}
+                size={iconSizeP}
             />
         </TouchableOpacity>
     )
 }
+
+const styles = StyleSheet.create({
+    container: {
+        justifyContent: "center",
+        alignItems: 'center',
+        aspectRatio: 1
+    }
+})
