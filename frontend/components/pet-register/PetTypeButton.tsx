@@ -5,13 +5,14 @@ import {COLORS, MISC} from "@/constants/styles";
 interface Props {
     icon: ReactNode
     name: string
+    value: string
     setValue: (name: string) => void
     isSelected: boolean
 }
 
-export default function PetTypeButton({name, icon, setValue, isSelected}: Props) {
+export default function PetTypeButton({name, icon, value, setValue, isSelected}: Props) {
     const handlePress = () => {
-        setValue(name);
+        setValue(value);
     }
 
     return (

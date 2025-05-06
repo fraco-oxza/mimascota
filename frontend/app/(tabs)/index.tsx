@@ -4,7 +4,6 @@ import DefaultLayout from "@/components/ui/DefaultLayout";
 import IndexHeader from "@/components/index/IndexHeader";
 
 export default function HomeScreen() {
-
     return (
         <DefaultLayout>
             <IndexHeader/>

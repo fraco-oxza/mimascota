@@ -11,6 +11,8 @@ type InputField = {
     setValue: React.Dispatch<React.SetStateAction<any>>,
     small?: boolean,
     editable?: boolean,
+    errorMsg?: string
+    optional?: boolean,
 }
 
 export default function InputField({
@@ -21,23 +23,29 @@ export default function InputField({
                                        value,
                                        setValue,
                                        small = false,
-                                       editable = true
+                                       editable = true,
+                                       errorMsg,
+                                       optional = false
                                    }: InputField) {
     const inputModeText = (inputMode ?? 'text') as InputModeOptions;
 
     return (
         <View style={styles.container}>
-            <Text style={styles.label}>{label}</Text>
+            <View style={styles.labelContainer}>
+                <Text style={styles.label}>{label}</Text>
+                {optional && <Text style={styles.optional}>(Opcional)</Text>}
+            </View>
             <TextInput placeholder={placeholder} inputMode={inputModeText}
                        style={[styles.textField, small ? styles.smallField : null]} maxLength={40}
                        secureTextEntry={isSecure} value={value} onChangeText={setValue} editable={editable}/>
+            {errorMsg && <Text style={styles.errorText}>{errorMsg}</Text>}
         </View>
     )
 }
 
 const styles = StyleSheet.create({
     textField: {
-        width: 325,
+        width: '100%',
         backgroundColor: COLORS.baseLt,
         borderRadius: MISC.borderInnerRadius,
         borderColor: COLORS.primary,
@@ -50,12 +58,28 @@ const styles = StyleSheet.create({
         marginTop: 5,
     },
     smallField: {
-        width: 150
+        width: '50%'
     },
     container: {
         width: '100%'
     },
     label: {
         fontSize: MISC.midFontSize,
+    },
+    errorText: {
+        marginLeft: 'auto',
+        color: COLORS.red,
+        fontSize: MISC.smallFontSize,
+        marginTop: 1,
+    },
+    optional: {
+        fontSize: MISC.smallFontSize,
+        color: COLORS.placeHolderText,
+    },
+    labelContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'flex-start',
+        gap: 5
     }
 })

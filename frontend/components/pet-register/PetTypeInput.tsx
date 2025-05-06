@@ -2,20 +2,20 @@ import {StyleSheet, Text, View} from "react-native";
 import PetTypeButton from "@/components/pet-register/PetTypeButton";
 import {Bird, Cat, Dog, Fish, PawPrint, Rat, Turtle} from "lucide-react-native";
 import {COLORS, MISC} from "@/constants/styles";
-import {PET_TYPES} from "@/constants/enums";
+import {PET_TYPES} from "@/constants/types";
 import React from "react";
 
 interface Props {
     value: string
-    setValue: (value: string) => void;
+    setValue: (value: string) => void
+    errorMsg?: string
 }
 
-export default function PetTypeInput({value, setValue}: Props) {
+export default function PetTypeInput({value, setValue, errorMsg}: Props) {
     return (
         <View style={styles.container}>
             <Text style={styles.label}>Tipo de mascota</Text>
             <View style={styles.buttonsContainer}>
-
                 {Object.entries(PET_TYPES).map(([key, enumValue]) => {
                         let icon;
 
@@ -50,10 +50,11 @@ export default function PetTypeInput({value, setValue}: Props) {
                         }
 
                         return (<PetTypeButton icon={icon} name={enumValue} setValue={setValue} key={key}
-                                               isSelected={enumValue === value}/>)
+                                               isSelected={key === value} value={key}/>)
                     }
                 )}
             </View>
+            {errorMsg && <Text style={styles.errorText}>{errorMsg}</Text>}
         </View>
 
     )
@@ -73,5 +74,11 @@ const styles = StyleSheet.create({
     },
     label: {
         fontSize: MISC.midFontSize,
+    },
+    errorText: {
+        marginLeft: 'auto',
+        color: COLORS.red,
+        fontSize: MISC.smallFontSize,
+        marginTop: 1,
     }
 })

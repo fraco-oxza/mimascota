@@ -1,12 +1,12 @@
-import {Text} from 'react-native';
 import DefaultLayout from "@/components/ui/DefaultLayout";
+import GradientText from "@/components/ui/GradientText";
+import {COLORS} from "@/constants/styles";
 
 export default function TabTwoScreen() {
     return (
         <DefaultLayout>
-            <Text>
-                Perfil
-            </Text>
+            <GradientText colors={[COLORS.primary, COLORS.secondary]}>MiPerfil</GradientText>
+
         </DefaultLayout>
     );
 }

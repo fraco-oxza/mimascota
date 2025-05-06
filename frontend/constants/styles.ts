@@ -6,7 +6,7 @@ export const COLORS = {
     secondary: '#fee8ff',
     tertiary: '#f3e2ff',
     accent: '#9434E9',
-    red: '#C12124',
+    red: '#d92a2e',
     background: '#FFFFFF',
     base: '#FBFBFB',
     baseLt: '#FFFFFF',
