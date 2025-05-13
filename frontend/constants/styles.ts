@@ -8,9 +8,11 @@ export const COLORS = {
   accent: '#9434E9',
   red: '#d92a2e',
   background: '#FFFFFF',
+  baseDk: '#F1F1F1',
   base: '#FBFBFB',
   baseLt: '#FFFFFF',
-  shadow: 'rgba(181,181,181,0.47)',
+  shadow: 'rgba(181,181,181,0.20)',
+  accentShadow: 'rgba(147,52,231,0.47)',
   fntOverPrimary: '#ffffff',
   placeHolderText: '#676767',
 };
@@ -22,6 +24,7 @@ export const MISC = {
   smallIconSize: 18,
   midIconSize: 24,
   largeIconSize: 32,
+  largerIconSize: 48,
   smallFontSize: 15,
   midFontSize: 17,
   largeFontSize: 19,
@@ -30,15 +33,18 @@ export const MISC = {
 
 export const LIB = StyleSheet.create({
   shadow: {
-    boxShadow: '0 3 5 3 rgba(181,181,181,0.47)',
+    boxShadow: '0 3 5 3 rgba(181,181,181,0.20)',
+  },
+  accentShadow: {
+    boxShadow: '0 0 10 5 rgba(147,52,231,0.30)',
   },
   insetShadow: {
-    boxShadow: 'inset 0 3 5 3 rgba(181,181,181,0.47)',
+    boxShadow: 'inset 0 3 5 3 rgba(181,181,181,0.20)',
   },
   container: {
     minWidth: 300,
-    padding: 24,
-    backgroundColor: COLORS.base,
+    padding: 12,
+    backgroundColor: COLORS.background,
     borderRadius: MISC.borderRadius,
   },
   h1: {

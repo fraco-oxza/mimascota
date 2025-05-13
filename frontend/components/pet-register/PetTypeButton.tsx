@@ -11,12 +11,12 @@ interface Props {
 }
 
 export default function PetTypeButton({
-  name,
-  icon,
-  value,
-  setValue,
-  isSelected,
-}: Props) {
+                                        name,
+                                        icon,
+                                        value,
+                                        setValue,
+                                        isSelected,
+                                      }: Props) {
   const handlePress = () => {
     setValue(value);
   };

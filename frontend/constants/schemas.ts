@@ -12,7 +12,7 @@ export const FirstStepPetRegisterSchema = z.object({
     .string()
     .trim()
     .min(4, { message: 'La raza debe tener al menos 4 caracteres' })
-    .max(15, { message: 'La raza no puede tener más de 15 caracteres' })
+    .max(20, { message: 'La raza no puede tener más de 20 caracteres' })
     .optional()
     .or(z.literal('')),
 });

@@ -9,14 +9,14 @@ export enum PET_TYPES {
 }
 
 export interface Pet {
-  id: number;
+  id: string;
   name: string;
   birthday?: Date;
   petType: typeof PET_TYPES;
   breed?: string;
   weight?: number;
   chipNumber?: string;
-  photo?: string;
+  photoUrl?: string;
 }
 
 export const PET_TYPES_KEYS = Object.keys(PET_TYPES) as [

@@ -1,10 +1,4 @@
-import {
-  InputModeOptions,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from 'react-native';
+import { InputModeOptions, StyleSheet, Text, TextInput, View } from 'react-native';
 import { COLORS, MISC } from '@/constants/styles';
 import React from 'react';
 
@@ -22,17 +16,17 @@ type InputFieldProps = {
 };
 
 export default function InputField({
-  label,
-  placeholder,
-  inputMode,
-  isSecure = false,
-  value,
-  setValue,
-  small = false,
-  editable = true,
-  errorMsg,
-  optional = false,
-}: InputFieldProps) {
+                                     label,
+                                     placeholder,
+                                     inputMode,
+                                     isSecure = false,
+                                     value,
+                                     setValue,
+                                     small = false,
+                                     editable = true,
+                                     errorMsg,
+                                     optional = false,
+                                   }: InputFieldProps) {
   const inputModeText = (inputMode ?? 'text') as InputModeOptions;
 
   return (

@@ -9,10 +9,10 @@ type DefaultLayoutProps = {
 };
 
 export default function DefaultLayout({
-  children,
-  padded = true,
-  style = {},
-}: DefaultLayoutProps) {
+                                        children,
+                                        padded = true,
+                                        style = {},
+                                      }: DefaultLayoutProps) {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView
