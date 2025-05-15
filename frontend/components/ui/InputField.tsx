@@ -32,7 +32,7 @@ export default function InputField({
   return (
     <View style={styles.container}>
       <View style={styles.labelContainer}>
-        <Text style={styles.label}>{label}</Text>
+        {label && <Text style={styles.label}>{label}</Text>}
         {optional && <Text style={styles.optional}>(Opcional)</Text>}
       </View>
       <TextInput
