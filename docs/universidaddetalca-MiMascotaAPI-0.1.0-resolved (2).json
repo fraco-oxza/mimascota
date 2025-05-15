@@ -1,0 +1,688 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Aplicacion para el cuidado de las mascotas",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/api/v1/authorize": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Authorize a user generating a JWT token",
+        "operationId": "authorize",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/v1_authorize_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_200"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_400"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "aplication/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_400"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_500"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/owner": {
+      "get": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "Get the current owner",
+        "operationId": "OwnerGet",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "aplication/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_200_1"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_400"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The owner was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_400"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_500_1"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "owner"
+        ],
+        "summary": "Create a new owner",
+        "operationId": "OwnerPost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/v1_owner_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Sucessful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_200_2"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_400_1"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_500_2"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pets": {
+      "get": {
+        "tags": [
+          "pets"
+        ],
+        "summary": "Get all pets ids",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "pets"
+        ],
+        "summary": "Create a new pet",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/v1_pets_body"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_400_2"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pet/{id}": {
+      "get": {
+        "tags": [
+          "pets"
+        ],
+        "summary": "Get a pet by ID",
+        "operationId": "getPetById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the pet to retrieve",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response with pet data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_200_3"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID supplied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_400_3"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pet not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_404"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "pets"
+        ],
+        "summary": "Delete a pet by ID",
+        "description": "Allow users to delete a pet from their list, with prior confirmation.",
+        "operationId": "deletePetById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID of the pet to delete",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pet successfully deleted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_200_4"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID supplied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_400_4"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pet not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_404_1"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inline_response_500_3"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "v1_authorize_body": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "The email of the user",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "description": "The password of the user",
+            "format": "password"
+          }
+        }
+      },
+      "inline_response_200": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "The JWT token"
+          }
+        }
+      },
+      "inline_response_400": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Error message"
+          }
+        }
+      },
+      "inline_response_500": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Token creation failed or role conversion error"
+          }
+        }
+      },
+      "inline_response_200_1": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          }
+        }
+      },
+      "inline_response_500_1": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Unexpected error occurred while retrieving owner data"
+          }
+        }
+      },
+      "v1_owner_body": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "The email of the owner",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "description": "The password of the owner",
+            "format": "password"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the owner"
+          }
+        }
+      },
+      "inline_response_200_2": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the owner",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the owner"
+          },
+          "email": {
+            "type": "string",
+            "description": "The email of the owner",
+            "format": "email"
+          }
+        }
+      },
+      "inline_response_400_1": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Invalid input data"
+          }
+        }
+      },
+      "inline_response_500_2": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "An unexpected error occurred while creating the owner"
+          }
+        }
+      },
+      "v1_pets_body": {
+        "required": [
+          "birthdate",
+          "breed",
+          "name",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the pet"
+          },
+          "birthdate": {
+            "type": "string",
+            "description": "Birthdate of the pet (YYYY-MM-DD)",
+            "format": "date"
+          },
+          "type": {
+            "type": "string",
+            "description": "Type of the pet",
+            "enum": [
+              "DOG",
+              "CAT",
+              "FISH",
+              "BIRD",
+              "REPTILE",
+              "RODENT",
+              "OTHER"
+            ]
+          },
+          "breed": {
+            "type": "string",
+            "description": "Breed of the pet"
+          },
+          "weight": {
+            "type": "number",
+            "description": "Weight of the pet in kilograms",
+            "format": "float"
+          },
+          "chipNumber": {
+            "type": "string",
+            "description": "Optional chip number"
+          },
+          "photoUrl": {
+            "type": "string",
+            "description": "URL to the pet's photo",
+            "format": "uri"
+          }
+        }
+      },
+      "inline_response_400_2": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Missing required field"
+          }
+        }
+      },
+      "inline_response_200_3": {
+        "required": [
+          "birthdate",
+          "breed",
+          "name",
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the pet"
+          },
+          "birthdate": {
+            "type": "string",
+            "description": "Birthdate of the pet (YYYY-MM-DD)",
+            "format": "date"
+          },
+          "type": {
+            "type": "string",
+            "description": "Type of the pet",
+            "enum": [
+              "DOG",
+              "CAT",
+              "FISH",
+              "BIRD",
+              "REPTILE",
+              "RODENT",
+              "OTHER"
+            ]
+          },
+          "breed": {
+            "type": "string",
+            "description": "Breed of the pet"
+          },
+          "weight": {
+            "type": "number",
+            "description": "Weight of the pet in kilograms",
+            "format": "float"
+          },
+          "chipNumber": {
+            "type": "string",
+            "description": "Optional chip number"
+          },
+          "photoUrl": {
+            "type": "string",
+            "description": "URL to the pet's photo",
+            "format": "uri"
+          },
+          "foodType": {
+            "type": "string",
+            "description": "Type of food the pet eats",
+            "example": "Dry kibble"
+          },
+          "vaccines": {
+            "type": "array",
+            "description": "List of vaccines the pet has received",
+            "items": {
+              "type": "string",
+              "example": "Rabies"
+            }
+          },
+          "vetVisits": {
+            "type": "array",
+            "description": "List of veterinary visits",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date",
+                  "example": "2024-03-15"
+                },
+                "reason": {
+                  "type": "string",
+                  "example": "Annual check-up"
+                }
+              }
+            }
+          },
+          "habits": {
+            "type": "object",
+            "properties": {
+              "caquita": {
+                "type": "string",
+                "description": "Notes on defecation habits",
+                "example": "Twice a day, solid"
+              },
+              "sleepPattern": {
+                "type": "string",
+                "example": "Sleeps mostly during the day"
+              }
+            },
+            "description": "Behavioral habits"
+          }
+        }
+      },
+      "inline_response_400_3": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Invalid ID format"
+          }
+        }
+      },
+      "inline_response_404": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Not found"
+          }
+        }
+      },
+      "inline_response_200_4": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Pet deleted successfully"
+          }
+        }
+      },
+      "inline_response_400_4": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Invalid ID supplied"
+          }
+        }
+      },
+      "inline_response_404_1": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Pet not found"
+          }
+        }
+      },
+      "inline_response_500_3": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "An unexpected error occurred"
+          }
+        }
+      }
+    }
+  }
+}

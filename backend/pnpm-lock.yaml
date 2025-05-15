@@ -57,6 +57,9 @@ importers:
       '@eslint/json':
         specifier: ^0.12.0
         version: 0.12.0
+      '@jest/globals':
+        specifier: ^29.7.0
+        version: 29.7.0
       '@types/express':
         specifier: ^5.0.1
         version: 5.0.1
@@ -75,6 +78,9 @@ importers:
       globals:
         specifier: ^16.0.0
         version: 16.0.0
+      jest:
+        specifier: ^29.7.0
+        version: 29.7.0(@types/node@22.14.1)(ts-node@10.9.2(@types/node@22.14.1)(typescript@5.8.3))
       prettier:
         specifier: ^3.5.3
         version: 3.5.3
