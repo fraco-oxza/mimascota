@@ -1,0 +1,239 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+================================================================
+File Summary
+================================================================
+
+Purpose:
+--------
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+
+File Format:
+------------
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Multiple file entries, each consisting of:
+  a. A separator line (================)
+  b. The file path (File: path/to/file)
+  c. Another separator line
+  d. The full contents of the file
+  e. A blank line
+
+Usage Guidelines:
+-----------------
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+
+Notes:
+------
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+
+Additional Info:
+----------------
+
+================================================================
+Directory Structure
+================================================================
+models/
+  owner.ts
+  pet.ts
+services/
+  auth.test.ts
+  auth.ts
+index.ts
+
+================================================================
+Files
+================================================================
+
+================
+File: models/owner.ts
+================
+import { pgTable, integer, text, index } from "drizzle-orm/pg-core";
+
+export const ownerTable = pgTable(
+  "owner",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    name: text().notNull(),
+    email: text().unique().notNull(),
+    passwordHash: text().notNull(),
+  },
+  (table) => [index("idx_owner_email").using("hash", table.email)],
+);
+
+================
+File: models/pet.ts
+================
+import {
+  integer,
+  pgTable,
+  doublePrecision,
+  text,
+  date,
+  pgEnum,
+  primaryKey,
+} from "drizzle-orm/pg-core";
+import { ownerTable } from "./owner";
+
+export const petTypeEnum = pgEnum("pet_type", [
+  "DOG",
+  "CAT",
+  "FISH",
+  "BIRD",
+  "REPTILE",
+  "RODENT",
+  "OTHER",
+]);
+
+export const petTable = pgTable("pet", {
+  id: integer().primaryKey().generatedByDefaultAsIdentity(),
+  name: text().notNull(),
+  birthday: date(),
+  petType: petTypeEnum().notNull().default("OTHER"),
+  breed: text(),
+  weight: doublePrecision(),
+  chipNumber: text(),
+  photo: text(),
+});
+
+export const petOwnerTable = pgTable(
+  "pet_owner",
+  {
+    petId: integer()
+      .notNull()
+      .references(() => petTable.id, { onDelete: "cascade" }),
+    ownerId: integer()
+      .notNull()
+      .references(() => ownerTable.id, { onDelete: "cascade" }),
+  },
+  (table) => [primaryKey({ columns: [table.petId, table.ownerId] })],
+);
+
+================
+File: services/auth.test.ts
+================
+import { drizzle } from "drizzle-orm/node-postgres";
+import { AuthServiceWithPG } from "./auth";
+import { ownerTable } from "../models/owner";
+import { eq } from "drizzle-orm";
+
+test("Create valid user", async () => {
+  const db = drizzle(process.env.TEST_DATABASE_URL!);
+  const authService = new AuthServiceWithPG(db);
+
+  const ownerId = await authService.createUser(
+    "macarena@gmail.com",
+    "hola1234",
+    "Macarena",
+  );
+
+  const owner = await db
+    .select()
+    .from(ownerTable)
+    .where(eq(ownerTable.id, ownerId));
+
+  expect(owner.length).toBe(1);
+  expect(owner[0].email).toBe("macarena@gmail.com");
+  expect(owner[0].name).toBe("Macarena");
+  // TODO: Validate hash
+
+  await db.delete(ownerTable).where(eq(ownerTable.id, ownerId));
+});
+
+================
+File: services/auth.ts
+================
+import argon2 from "argon2";
+
+import { ownerTable } from "../models/owner";
+import { NodePgDatabase } from "drizzle-orm/node-postgres/driver";
+import { eq } from "drizzle-orm";
+import jwt from "jsonwebtoken";
+
+export interface AuthService {
+  createUser(email: string, password: string, name: string): Promise<number>;
+  createSession(email: string, password: string): Promise<string>;
+}
+
+export class AuthServiceWithPG implements AuthService {
+  db: NodePgDatabase;
+
+  constructor(db: NodePgDatabase) {
+    this.db = db;
+  }
+
+  async createUser(
+    email: string,
+    password: string,
+    name: string,
+  ): Promise<number> {
+    const owner: typeof ownerTable.$inferInsert = {
+      name,
+      email,
+      passwordHash: await argon2.hash(password),
+    };
+
+    const ownerId = await this.db
+      .insert(ownerTable)
+      .values(owner)
+      .returning({ insertedId: ownerTable.id });
+
+    return ownerId[0].insertedId;
+  }
+
+  async createSession(email: string, password: string): Promise<string> {
+    const possibleOwner = await this.db
+      .select()
+      .from(ownerTable)
+      .where(eq(ownerTable.email, email));
+
+    if (possibleOwner.length == 0) {
+      throw new Error("User not found");
+    }
+    const owner = possibleOwner[0];
+
+    const validPassword = await argon2.verify(owner.passwordHash, password);
+
+    if (!validPassword) {
+      throw new Error("Invalid password");
+    }
+
+    const token = jwt.sign({ sub: owner.id }, process.env.JWT_SECRET_KEY!); // FIXME: create an abstraction to the envs and add a expiration time
+
+    return token;
+  }
+}
+
+================
+File: index.ts
+================
+import express from "express";
+import cors from "cors";
+import { drizzle } from "drizzle-orm/node-postgres";
+
+const db = drizzle(process.env.DATABASE_URL!);
+
+const app = express();
+app.use(cors());
+
+console.log("Server is running on port 5000");
+app.listen(5000);
+
+
+
+================================================================
+End of Codebase
+================================================================
