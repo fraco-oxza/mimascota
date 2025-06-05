@@ -4,7 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 
 interface Props {
   onPress: () => void;
-  rippleColor: string;
+  rippleColor?: string;
   iconName: string;
   style?: any;
   iconColor: string;
@@ -28,13 +28,21 @@ export default function IconButton({
         ? MISC.midIconSize
         : MISC.largeIconSize;
 
+  const size = {
+    height: iconSizeP * 1.5,
+    width: iconSizeP * 1.5,
+  };
+
+  const rippleColorDef = rippleColor ? rippleColor : 'rgba(0, 0, 0, 0.16)';
+
   if (android) {
     return (
       <TouchableNativeFeedback
         onPress={onPress}
-        background={TouchableNativeFeedback.Ripple(rippleColor, true)}
-        useForeground={true}>
-        <View style={[style, styles.container]}>
+        background={TouchableNativeFeedback.Ripple(rippleColorDef, true)}
+        useForeground={true}
+      >
+        <View style={[styles.container, size, style]}>
           <Ionicons name={iconName} color={iconColor} size={iconSizeP} />
         </View>
       </TouchableNativeFeedback>
@@ -42,7 +50,7 @@ export default function IconButton({
   }
 
   return (
-    <TouchableOpacity onPress={onPress} style={style} activeOpacity={0.7}>
+    <TouchableOpacity onPress={onPress} style={[style, size]} activeOpacity={0.7}>
       <Ionicons name={iconName} color={iconColor} size={iconSizeP} />
     </TouchableOpacity>
   );

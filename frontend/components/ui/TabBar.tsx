@@ -71,6 +71,8 @@ const styles = StyleSheet.create({
   tabButton: {
     padding: 10,
     borderRadius: 50,
+    width: 'auto',
+    height: 'auto',
     overflow: 'hidden',
   },
   androidButtonWrapper: {

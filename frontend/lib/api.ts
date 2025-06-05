@@ -1,0 +1,114 @@
+import { Pet } from '@/constants/types';
+
+const API_URL = 'API_URL';
+
+interface ApiOptions {
+  headers?: Record<string, string>;
+  body?: any;
+  timeout?: number;
+}
+
+interface ApiResponse<T = any> {
+  data: T | null;
+  error: string | null;
+  statusCode: number;
+}
+
+export async function fetchAPI<T = any>(
+  endpoint: string,
+  method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' = 'GET',
+  options: ApiOptions = {},
+): Promise<ApiResponse<T>> {
+  const { headers = {}, body, timeout = 5000 } = options;
+
+  const url = `${API_URL}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeout);
+
+  try {
+    const fetchOptions: RequestInit = {
+      method,
+      signal: controller.signal,
+      headers: {
+        'Accept': 'application/json',
+        ...headers,
+      },
+    };
+
+    if (['POST', 'PUT', 'PATCH'].includes(method) && body !== undefined) {
+      if (!headers['Content-Type'] && !headers['content-type']) {
+        fetchOptions.headers = { ...fetchOptions.headers, 'Content-Type': 'application/json' };
+        fetchOptions.body = typeof body === 'string' ? body : JSON.stringify(body);
+      } else {
+        fetchOptions.body = body;
+      }
+    }
+
+    const response = await fetch(url, fetchOptions);
+    clearTimeout(timeoutId);
+
+    if (!response.ok) {
+      return {
+        data: null,
+        error: response.statusText,
+        statusCode: response.status,
+      };
+    }
+
+    const contentType = response.headers.get('content-type');
+    const data = contentType?.includes('application/json')
+      ? await response.json()
+      : await response.text();
+
+    return { data, error: null, statusCode: response.status };
+
+  } catch (error) {
+    clearTimeout(timeoutId);
+
+    if (error instanceof Error) {
+      return {
+        data: null,
+        error: error.name === 'AbortError'
+          ? `Request timeout (${timeout}ms)`
+          : error.message,
+        statusCode: 500,
+      };
+    }
+
+    return { data: null, error: 'Unknown error occurred', statusCode: 500 };
+  }
+}
+
+export async function getAllPetsIDs(token: string): Promise<any | null> {
+  return fetchAPI(`api/v1/pets`, 'GET', { headers: createTokenHeader(token) });
+}
+
+export async function createPet(petData: Pet, token: string): Promise<any | null> {
+  return fetchAPI(`api/v1/pets`, 'POST', {
+    body: petData, headers: createTokenHeader(token),
+  });
+}
+
+export async function getPetFromID(petId: string, token: string): Promise<any | null> {
+  return fetchAPI(`api/v1/pet/${petId}`, 'GET', { headers: createTokenHeader(token) });
+}
+
+export async function deletePetWithID(petId: string, token: string): Promise<any | null> {
+  return fetchAPI(`api/v1/pet/${petId}`, 'DELETE', { headers: createTokenHeader(token) });
+}
+
+export async function loginUser(email: string, password: string): Promise<any | null> {
+  const body = {
+    email: email,
+    password: password,
+  };
+
+  return fetchAPI('api/v1/authorize', 'POST', { body });
+}
+
+function createTokenHeader(token: string) {
+  return {
+    Authorization: `Bearer ${token}`,
+  };
+}

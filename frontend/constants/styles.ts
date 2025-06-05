@@ -15,6 +15,7 @@ export const COLORS = {
   accentShadow: 'rgba(147,52,231,0.47)',
   fntOverPrimary: '#ffffff',
   placeHolderText: '#676767',
+  transparent: 'transparent',
 };
 
 export const MISC = {
@@ -46,6 +47,11 @@ export const LIB = StyleSheet.create({
     padding: 12,
     backgroundColor: COLORS.background,
     borderRadius: MISC.borderRadius,
+  },
+  title: {
+    fontSize: 48,
+    fontWeight: 600,
+    textAlign: 'center',
   },
   h1: {
     fontSize: 28,

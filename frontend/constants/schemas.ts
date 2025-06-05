@@ -26,3 +26,8 @@ export const SecondStepPetRegisterSchema = z.object({
     .date({ message: 'Selecciona una fecha válida' })
     .optional(),
 });
+
+export const LoginSchema = z.object({
+  email: z.string().trim().email({ message: 'Ingresa un correo válido' }),
+  password: z.string().trim().min(1, { message: 'Ingresa una contraseña válida' }),
+});

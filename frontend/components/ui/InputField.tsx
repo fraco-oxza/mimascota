@@ -1,6 +1,7 @@
 import { InputModeOptions, StyleSheet, Text, TextInput, View } from 'react-native';
 import { COLORS, MISC } from '@/constants/styles';
-import React from 'react';
+import React, { useState } from 'react';
+import IconButton from '@/components/ui/IconButton';
 
 type InputFieldProps = {
   label: string;
@@ -28,9 +29,12 @@ export default function InputField({
                                      optional = false,
                                    }: InputFieldProps) {
   const inputModeText = (inputMode ?? 'text') as InputModeOptions;
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <View style={styles.container}>
+      {isSecure && <IconButton iconColor={COLORS.accent} iconName={showPassword ? 'eye-off' : 'eye'} iconSize={'small'}
+                               onPress={() => setShowPassword(!showPassword)} style={styles.showPassword} />}
       <View style={styles.labelContainer}>
         {label && <Text style={styles.label}>{label}</Text>}
         {optional && <Text style={styles.optional}>(Opcional)</Text>}
@@ -40,7 +44,7 @@ export default function InputField({
         inputMode={inputModeText}
         style={[styles.textField, small ? styles.smallField : null]}
         maxLength={40}
-        secureTextEntry={isSecure}
+        secureTextEntry={isSecure && !(showPassword)}
         value={value}
         onChangeText={setValue}
         editable={editable}
@@ -88,5 +92,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-start',
     gap: 5,
+  },
+  showPassword: {
+    position: 'absolute',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1,
+    height: 'auto',
+    top: '50%',
+    right: 0,
+    marginRight: 5,
+    transform: [
+      { translateY: '-40%' },
+    ],
   },
 });
