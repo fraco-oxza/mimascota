@@ -46,7 +46,7 @@ describe("Owner related tests", () => {
     });
   });
 
-  it("Sould failed when try to add user without password", async () => {
+  it("Should failed when try to add user without password", async () => {
     const response = await request(app)
       .post("/api/v1/owner")
       .send({
@@ -59,7 +59,7 @@ describe("Owner related tests", () => {
       .expect("Content-Type", /json/);
 
     expect(response.body).toEqual({
-      error: "Undefined field: password",
+      error: "Email, password and name is required",
     });
   });
 });
