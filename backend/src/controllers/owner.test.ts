@@ -1,29 +1,6 @@
 import request from "supertest";
 import { app } from "../services/app";
-import { AuthService } from "../services/auth";
-import jwt from "jsonwebtoken";
-
-class MockAuthService implements AuthService {
-  users: Map<string, { password: string; name: string }> = new Map();
-
-  async createUser(
-    email: string,
-    password: string,
-    name: string,
-  ): Promise<number> {
-    if (this.users.has(email)) {
-      throw new Error("User already exists");
-    }
-
-    this.users.set(email, { password, name });
-    return 321; // Mocked user ID
-  }
-
-  async createSession(email: string, password: string): Promise<string> {
-    const token = jwt.sign({ sub: 321 }, "81fee6c53cb1546d6a80");
-    return token;
-  }
-}
+import { MockAuthService } from "../services/auth";
 
 describe("Owner related tests", () => {
   it("Should create a new user and return the id", async () => {
