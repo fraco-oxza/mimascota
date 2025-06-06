@@ -23,20 +23,17 @@ export default function RootLayout() {
     if (loaded) {
       SplashScreen.hideAsync();
     }
-  }, [loaded]);
+
+    if (loaded && !userToken) {
+      router.replace({
+        pathname: `/login`,
+      });
+    }
+  }, [loaded, userToken, router]);
 
   if (!loaded) {
     return null;
   }
-
-  useEffect(() => {
-    if (userToken) return;
-
-    router.replace({
-      pathname: `/login`,
-    });
-
-  }, [userToken]);
 
   return (
     <AuthContext.Provider value={{
