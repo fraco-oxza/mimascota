@@ -1,5 +1,4 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { Link, router } from 'expo-router';
 import React, { useState } from 'react';
 import DefaultLayout from '@/components/ui/DefaultLayout';
 import GradientText from '@/components/ui/GradientText';
@@ -9,7 +8,9 @@ import TextButton from '@/components/ui/TextButton';
 
 export default function RegisterScreen() {
   const [email, setEmail] = useState<string>('');
+  const [name, setName] = useState<string>('');
   const [password, setPassword] = useState<string>('');
+  const [confirmPassword, setConfirmPassword] = useState<string>('');
   const [error, setError] = useState<boolean>(false);
   const [responseText, setResponseText] = useState<string>('');
 
@@ -20,21 +21,23 @@ export default function RegisterScreen() {
   return (
     <DefaultLayout>
       <View style={styles.container}>
-        <GradientText colors={[COLORS.primary, COLORS.accent]} style={LIB.h1}>
+        <GradientText colors={[COLORS.primary, COLORS.accent]} style={[LIB.title, styles.title]}>
           MiMascota
         </GradientText>
-        <InputField label={''} placeholder={'Ingrese un correo electrónico'} value={email} setValue={setEmail} />
-        <InputField label={''} placeholder={'Ingrese su nombre'} value={email} setValue={setEmail} />
-        <InputField label={''} placeholder={'Ingrese su contraseña'} value={password} setValue={setPassword}
+        <InputField label={'Ingrese un correo'} placeholder={'Correo electrónico o email'} value={email}
+                    setValue={setEmail} labelStyle={{color: COLORS.labelText, fontWeight: 600}} />
+        <InputField label={'Introduzca su nombre'} placeholder={'Nombre y apellido'} value={name} setValue={setName} labelStyle={{color: COLORS.labelText, fontWeight: 600}} />
+        <InputField label={'Ingrese una contraseña válida'} placeholder={'Contraseña'} value={password} labelStyle={{color: COLORS.labelText, fontWeight: 600}}
+                    setValue={setPassword}
                     isSecure={true} />
-        <InputField label={''} placeholder={'Repita la contraseña'} value={password} setValue={setPassword}
+        <InputField label={''} placeholder={'Repita la contraseña'} value={confirmPassword}
+                    setValue={setConfirmPassword}
                     isSecure={true} />
+        <Text style={styles.text}>Utiliza un mínimo de 8 caracteres con una combinación de letras, números y símbolos </Text>
         <Text testID={'response-text'}>{responseText}</Text>
         <TextButton text={'Registrar'} variant={'primary'} onPress={handleRegister} />
 
       </View>
-
-      <Link href={'/'}>Ir al inicio</Link>
     </DefaultLayout>
   );
 }
@@ -43,7 +46,14 @@ const styles = StyleSheet.create(
   {
     container: {
       gap: 10,
-      marginTop: 150,
+      marginTop: 50,
+      height: '100%',
     },
+    title: {
+      marginBottom: 20,
+    },
+    text: {
+      color: COLORS.gray,
+    }
   },
 );

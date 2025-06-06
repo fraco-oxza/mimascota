@@ -15,6 +15,8 @@ export const COLORS = {
   accentShadow: 'rgba(147,52,231,0.47)',
   fntOverPrimary: '#ffffff',
   placeHolderText: '#676767',
+  labelText: '#767676',
+  gray: '#6D6D6D',
   transparent: 'transparent',
 };
 

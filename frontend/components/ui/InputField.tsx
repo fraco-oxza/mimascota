@@ -14,6 +14,7 @@ type InputFieldProps = {
   editable?: boolean;
   errorMsg?: string;
   optional?: boolean;
+  labelStyle?: any;
 };
 
 export default function InputField({
@@ -27,6 +28,7 @@ export default function InputField({
                                      editable = true,
                                      errorMsg,
                                      optional = false,
+                                     labelStyle,
                                    }: InputFieldProps) {
   const inputModeText = (inputMode ?? 'text') as InputModeOptions;
   const [showPassword, setShowPassword] = useState(false);
@@ -36,7 +38,7 @@ export default function InputField({
       {isSecure && <IconButton iconColor={COLORS.accent} iconName={showPassword ? 'eye-off' : 'eye'} iconSize={'small'}
                                onPress={() => setShowPassword(!showPassword)} style={styles.showPassword} />}
       <View style={styles.labelContainer}>
-        {label && <Text style={styles.label}>{label}</Text>}
+        {label && <Text style={[styles.label, labelStyle]}>{label}</Text>}
         {optional && <Text style={styles.optional}>(Opcional)</Text>}
       </View>
       <TextInput
