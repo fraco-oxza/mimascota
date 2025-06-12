@@ -7,12 +7,14 @@ import { useEffect, useState } from 'react';
 import 'react-native-reanimated';
 import { useColorScheme } from '@/hooks/useColorScheme';
 import { AuthContext } from '@/contexts/AuthContext';
+import { PetContext } from '@/contexts/PetContext';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const [userToken, setUserToken] = useState<string | null>(null);
+  const [userToken, setUserToken] = useState<string>('');
+  const [selectedPetId, setSelectedPetId] = useState<string | null>(null);
   const colorScheme = useColorScheme();
   const router = useRouter();
   const [loaded] = useFonts({
@@ -40,14 +42,19 @@ export default function RootLayout() {
       token: userToken,
       setToken: setUserToken,
     }}>
-      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <Stack>
-          <Stack.Screen name="login" options={{ headerShown: false }} />
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="+not-found" />
-        </Stack>
-        <StatusBar style="auto" />
-      </ThemeProvider>
+      <PetContext.Provider value={{
+        selectedPetId,
+        setSelectedPetId,
+      }}>
+        <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+          <Stack>
+            <Stack.Screen name="login" options={{ headerShown: false }} />
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="+not-found" />
+          </Stack>
+          <StatusBar style="auto" />
+        </ThemeProvider>
+      </PetContext.Provider>
     </AuthContext.Provider>
   );
 }

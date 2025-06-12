@@ -23,3 +23,8 @@ export const PET_TYPES_KEYS = Object.keys(PET_TYPES) as [
   keyof typeof PET_TYPES,
   ...(keyof typeof PET_TYPES)[],
 ];
+
+export interface User {
+  name: string;
+  email: string;
+}

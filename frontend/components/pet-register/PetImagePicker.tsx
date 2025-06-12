@@ -1,9 +1,9 @@
-import { LinearGradient } from 'expo-linear-gradient';
 import { COLORS, MISC } from '@/constants/styles';
 import IconButton from '@/components/ui/IconButton';
 import { Image, StyleSheet, View } from 'react-native';
 import React from 'react';
 import * as ImagePicker from 'expo-image-picker';
+import GradientBackground from '@/components/ui/GradientBackground';
 
 interface Props {
   value: string | null;
@@ -31,11 +31,7 @@ export default function PetImagePicker({ setValue, value }: Props) {
   if (value === null) {
     return (
       <>
-        <LinearGradient
-          colors={[COLORS.primary, COLORS.accent]}
-          style={styles.uploadImage}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}>
+        <GradientBackground style={styles.uploadImage}>
           <IconButton
             onPress={pickImage}
             rippleColor={COLORS.secondary}
@@ -45,17 +41,13 @@ export default function PetImagePicker({ setValue, value }: Props) {
           />
           <View style={styles.uploadImageFirstCircle}></View>
           <View style={styles.uploadImageSecondCircle}></View>
-        </LinearGradient>
+        </GradientBackground>
       </>
     );
   }
 
   return (
-    <LinearGradient
-      colors={[COLORS.primary, COLORS.accent]}
-      style={styles.uploadImage}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 0 }}>
+    <GradientBackground style={styles.uploadImage}>
       <Image source={{ uri: value }} style={styles.uploadedImage} />
       <View style={styles.buttonContainer}>
         <IconButton
@@ -64,7 +56,6 @@ export default function PetImagePicker({ setValue, value }: Props) {
           iconName={'pencil'}
           iconColor={COLORS.primary}
           style={styles.buttonStyle}
-          iconSize={'mid'}
         />
         <IconButton
           onPress={removeImage}
@@ -74,18 +65,15 @@ export default function PetImagePicker({ setValue, value }: Props) {
           style={styles.buttonStyle}
         />
       </View>
-    </LinearGradient>
+    </GradientBackground>
   );
 }
 
 const styles = StyleSheet.create({
   uploadImage: {
-    backgroundColor: COLORS.accent,
-    width: '100%',
     justifyContent: 'center',
     alignItems: 'center',
     height: 145,
-    borderRadius: MISC.borderRadius,
     zIndex: 0,
     overflow: 'hidden',
   },

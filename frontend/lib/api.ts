@@ -107,6 +107,10 @@ export async function loginUser(email: string, password: string): Promise<any | 
   return fetchAPI('api/v1/authorize', 'POST', { body });
 }
 
+export async function getUserProfile(token: string): Promise<any | null> {
+  return fetchAPI(`api/v1/owner`, 'GET', { headers: createTokenHeader(token) });
+}
+
 function createTokenHeader(token: string) {
   return {
     Authorization: `Bearer ${token}`,

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import TextButton from '@/components/ui/TextButton';
 import React from 'react';
-import SelectPetButton from '@/components/profile/SelectPetButton';
+import SelectPetButton from '@/components/pets/SelectPetButton';
 
 interface Props {
   imageUrl: string | undefined;

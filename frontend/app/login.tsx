@@ -69,9 +69,9 @@ export default function LoginScreen() {
         <GradientText colors={[COLORS.primary, COLORS.accent]} style={[LIB.title, styles.title]}>
           MiMascota
         </GradientText>
-        <InputField label={''} placeholder={'Ingrese su correo electrónico'} value={email} setValue={setEmail}
+        <InputField placeholder={'Ingrese su correo electrónico'} value={email} setValue={setEmail}
                     errorMsg={emailErrorMsg} />
-        <InputField label={''} placeholder={'Ingrese su contraseña'} value={password} setValue={setPassword}
+        <InputField placeholder={'Ingrese su contraseña'} value={password} setValue={setPassword}
                     isSecure={true} errorMsg={passwordErrorMsg} />
         <ErrorText message={apiErrorMsg} testId={'response-text'} />
 

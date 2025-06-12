@@ -10,10 +10,13 @@ type TabBarProps = {
 export default function TabBar({ state, navigation }: TabBarProps) {
   return (
     <View style={styles.tabBar}>
-      {state.routes.map((route: any, index: any) => {
-        if (!['index', 'profile'].includes(route.name)) return;
+      {['profile', 'index', 'pets'].map((routeName) => {
+        const routeIndex = state.routes.findIndex((route: { name: string; }) => route.name === routeName);
 
-        const isFocused = state.index === index;
+        if (routeIndex === -1) return null;
+
+        const route = state.routes[routeIndex];
+        const isFocused = state.index === routeIndex;
 
         const onPress = () => {
           const event = navigation.emit({
@@ -27,16 +30,27 @@ export default function TabBar({ state, navigation }: TabBarProps) {
           }
         };
 
-        const iconName = route.name === 'profile' ? 'person' : 'home';
-
-        const nameDict = { index: 'Inicio', profile: 'Perfil' };
+        const tabConfig = {
+          index: {
+            name: 'Inicio',
+            iconName: 'home',
+          },
+          profile: {
+            name: 'Perfil',
+            iconName: 'person',
+          },
+          pets: {
+            name: 'Mascotas',
+            iconName: 'paw',
+          },
+        };
 
         return (
-          <View key={route.key} style={styles.container}>
+          <View key={route.key} style={[styles.container]}>
             <View style={styles.androidButtonWrapper}>
               <IconButton
                 onPress={onPress}
-                iconName={iconName}
+                iconName={tabConfig[route.name as keyof typeof tabConfig].iconName}
                 style={[isFocused ? styles.pressed : null, styles.tabButton]}
                 rippleColor={COLORS.secondary}
                 iconColor={COLORS.accent}
@@ -45,7 +59,7 @@ export default function TabBar({ state, navigation }: TabBarProps) {
               />
             </View>
             <Text style={[styles.text, isFocused ? styles.textPressed : null]}>
-              {nameDict[route.name as keyof typeof nameDict]}
+              {tabConfig[route.name as keyof typeof tabConfig].name}
             </Text>
           </View>
         );
@@ -59,11 +73,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     height: 75,
     backgroundColor: COLORS.background,
-    justifyContent: 'space-between',
-    paddingHorizontal: 100,
+    justifyContent: 'center',
+    width: '100%',
     alignItems: 'center',
     borderColor: COLORS.base,
     borderWidth: 2,
+    gap: 20,
   },
   pressed: {
     backgroundColor: COLORS.tertiary,
@@ -96,6 +111,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     width: 'auto',
+    minWidth: 100,
     flexDirection: 'column',
     transform: [
       {
