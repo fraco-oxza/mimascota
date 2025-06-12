@@ -1,12 +1,11 @@
 import { petTable,petTypeEnum } from "../models/pet";
 import { NodePgDatabase } from "drizzle-orm/node-postgres/driver";
-import { eq } from "drizzle-orm";
 
 
 export interface PetService {
-    createPet(name: string, birthday: Date, type: typeof petTypeEnum, breed:string, chipNumber: string, photoUrl:string): Promise<number>;
+    createPet(name: string, birthday: Date, type: (typeof petTypeEnum.enumValues)[number], breed:string, chipNumber: string, photoUrl:string): Promise<number>;
 }
-export class PetService implements PetService {
+export class PetServiceId implements PetService {
     db: NodePgDatabase;
     constructor(db: NodePgDatabase) {
         this.db = db;
@@ -32,4 +31,34 @@ export class PetService implements PetService {
         }
         return result[0].id;
     }
+}export class MockPetService implements PetService {
+  private pets: Map<number, {
+    name: string;
+    birthday: Date;
+    type: (typeof petTypeEnum.enumValues)[number];
+    breed: string;
+    chipNumber: string;
+    photoUrl: string;
+  }> = new Map();
+  private counter = 1;
+
+
+  async createPet(
+    name: string,
+    birthday: Date,
+    type: (typeof petTypeEnum.enumValues)[number],
+    breed: string,
+    chipNumber: string,
+    photoUrl: string
+  ): Promise<number> {
+    for (const pet of this.pets.values()) {
+      if (pet.name === name || pet.chipNumber === chipNumber) {
+        throw new Error("Pet already exists");
+      }
+    }
+    const id = this.counter++;
+    this.pets.set(id, { name, birthday, type, breed, chipNumber, photoUrl });
+    return id;
+  }
 }
+
