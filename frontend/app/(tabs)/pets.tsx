@@ -1,6 +1,6 @@
 import DefaultLayout from '@/components/ui/DefaultLayout';
 import React, { useCallback, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import SelectedPet from '@/components/pets/SelectedPet';
 import ContentCard from '@/components/pets/ContentCard';
 import MyPetsContainer from '@/components/pets/MyPetsContainer';
@@ -9,10 +9,10 @@ import TextButton from '@/components/ui/TextButton';
 import { Pet } from '@/constants/types';
 import TextHeader from '@/components/ui/TextHeader';
 import { usePetContext } from '@/contexts/PetContext';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { getPetFromID } from '@/lib/api';
 import { useAuthContext } from '@/contexts/AuthContext';
-import { COLORS } from '@/constants/styles';
+import { COLORS, MISC } from '@/constants/styles';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
 export default function PetsScreen() {
@@ -33,6 +33,10 @@ export default function PetsScreen() {
     }
   };
 
+  const goToPetRegister = () => {
+    router.replace({ pathname: '/pet-register' });
+  };
+
   useFocusEffect(
     useCallback(() => {
       setIsPetError(false);
@@ -44,10 +48,9 @@ export default function PetsScreen() {
     }, [selectedPetId]),
   );
 
-
   return (
     <DefaultLayout>
-      <TextHeader text={'Mi selección'} />
+      <TextHeader text={'MisMascotas'} />
 
       {isPetError ?
         <View style={styles.page}>
@@ -61,13 +64,18 @@ export default function PetsScreen() {
           <TextButton onPress={() => {
           }} text={'Cerrar sesión'} variant={'secondary'} />
         </View> :
-        <View>
+        <View style={styles.page}>
           <View style={styles.notPetIcon}>
-            <Ionicons name={'paw'} color={COLORS.accent} size={50} />
+            <Ionicons name={'paw'} color={COLORS.primary} size={75} />
           </View>
+          <Text style={styles.notPetTitle}>Tu primera mascota te está esperando</Text>
+          <Text style={styles.notPetSubtitle}>Añade a tu fiel compañero para comenzar a llevar un seguimiento
+            completo de su salud, alimentación y
+            bienestar</Text>
+
+          <TextButton onPress={goToPetRegister} text={'Añadir mi primera mascota'} variant={'primary'} />
         </View>
       }
-
     </DefaultLayout>
   );
 }
@@ -76,6 +84,7 @@ const styles = StyleSheet.create({
   page: {
     flexDirection: 'column',
     justifyContent: 'center',
+    alignItems: 'center',
     gap: 25,
   },
   myPetsContainer: {
@@ -85,8 +94,24 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   notPetIcon: {
-    width: 100,
-    height: 100,
+    width: 150,
+    height: 150,
+    borderRadius: 75,
+    justifyContent: 'center',
+    alignItems: 'center',
     backgroundColor: COLORS.secondary,
   },
+  notPetTitle: {
+    fontSize: MISC.largerFontSize,
+    textAlign: 'center',
+    fontWeight: 500,
+    width: '100%',
+  },
+  notPetSubtitle: {
+    fontSize: MISC.largeFontSize,
+    textAlign: 'center',
+    width: '100%',
+    color: COLORS.gray,
+  },
+
 });
