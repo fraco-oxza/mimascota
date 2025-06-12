@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 
 
 export interface PetService {
-    createPet(name: string, birthday: Date, type: typeof petTypeEnum, breed:string, chipNumber: string, photoUtl:string): Promise<number>;
+    createPet(name: string, birthday: Date, type: typeof petTypeEnum, breed:string, chipNumber: string, photoUrl:string): Promise<number>;
 }
 export class PetService implements PetService {
     db: NodePgDatabase;
@@ -14,17 +14,22 @@ export class PetService implements PetService {
     async createPet(
         name: string,
         birthday: Date,
-        type: typeof petTypeEnum,
+        type: typeof petTypeEnum.enumValues[number],
         breed:string,
         chipNumber: string,
-        photoUtl:string): Promise<number> {
+        photoUrl:string): Promise<number> {
         const pet: typeof petTable.$inferInsert={
             name,
-            birthday,
-            type,
+            birthday: birthday.toISOString(),
+            petType: type,
             breed,
             chipNumber,
-            photoUtl,
+            photo: photoUrl,
         };
+        const result = await this.db.insert(petTable).values(pet).returning({id: petTable.id});
+        if (result.length === 0) {
+            throw new Error("Failed to create pet");
+        }
+        return result[0].id;
     }
 }
