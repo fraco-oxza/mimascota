@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import SelectPetButton from '@/components/profile/SelectPetButton';
+import SelectPetButton from '@/components/pets/SelectPetButton';
 import React from 'react';
 import { Pet } from '@/constants/types';
 

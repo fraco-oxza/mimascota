@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import IconButton from '@/components/ui/IconButton';
 
 type InputFieldProps = {
-  label: string;
+  label?: string;
   placeholder: string;
   isSecure?: boolean;
   inputMode?: 'none' | 'text' | 'email' | 'decimal' | 'numeric' | 'tel' | 'url';
@@ -35,23 +35,27 @@ export default function InputField({
 
   return (
     <View style={styles.container}>
-      {isSecure && <IconButton iconColor={COLORS.accent} iconName={showPassword ? 'eye-off' : 'eye'} iconSize={'small'}
-                               onPress={() => setShowPassword(!showPassword)} style={styles.showPassword} />}
+
       <View style={styles.labelContainer}>
         {label && <Text style={[styles.label, labelStyle]}>{label}</Text>}
         {optional && <Text style={styles.optional}>(Opcional)</Text>}
       </View>
-      <TextInput
-        placeholder={placeholder}
-        inputMode={inputModeText}
-        style={[styles.textField, small ? styles.smallField : null]}
-        maxLength={40}
-        secureTextEntry={isSecure && !(showPassword)}
-        value={value}
-        onChangeText={setValue}
-        editable={editable}
-      />
-      {errorMsg && <Text style={styles.errorText}>{errorMsg}</Text>}
+      <View>
+        {isSecure &&
+          <IconButton iconColor={COLORS.accent} iconName={showPassword ? 'eye-off' : 'eye'} iconSize={'small'}
+                      onPress={() => setShowPassword(!showPassword)} style={styles.showPassword} />}
+        <TextInput
+          placeholder={placeholder}
+          inputMode={inputModeText}
+          style={[styles.textField, small ? styles.smallField : null]}
+          maxLength={40}
+          secureTextEntry={isSecure && !(showPassword)}
+          value={value}
+          onChangeText={setValue}
+          editable={editable}
+        />
+        {errorMsg && <Text style={styles.errorText}>{errorMsg}</Text>}
+      </View>
     </View>
   );
 }

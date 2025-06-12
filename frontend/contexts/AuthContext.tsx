@@ -1,8 +1,8 @@
-import React, { createContext, useContext } from 'react';
+import { createContext, useContext } from 'react';
 
 interface AuthContextType {
-  token: string | null;
-  setToken: React.Dispatch<React.SetStateAction<string | null>>;
+  token: string;
+  setToken: (token: string) => void;
 }
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
