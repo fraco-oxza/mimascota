@@ -19,6 +19,8 @@ export const petTypeEnum = pgEnum("pet_type", [
   "OTHER",
 ]);
 
+petTypeEnum.enumValues
+
 export const petTable = pgTable("pet", {
   id: integer().primaryKey().generatedByDefaultAsIdentity(),
   name: text().notNull(),
