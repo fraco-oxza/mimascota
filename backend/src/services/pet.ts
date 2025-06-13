@@ -5,6 +5,7 @@ import { eq } from "drizzle-orm";
 export interface PetService {
     createPet(ownerId: number, name: string, birthday: Date, type: (typeof petTypeEnum.enumValues)[number], breed:string, weight: number,chipNumber: string, photoUrl:string): Promise<number>;
     getPetsByOwnerId(ownerId: number): Promise<typeof petTable.$inferSelect[]>;
+    getAPetByPetId(petId: number): Promise<typeof petTable.$inferSelect | null>;
 }
 export class MockPetService implements PetService {
   private pets: Map<number, {
@@ -56,6 +57,23 @@ export class MockPetService implements PetService {
       }
     }
     return pets;
+  }
+  async getAPetByPetId(petId: number): Promise<typeof petTable.$inferSelect | null> {
+    const pet = this.pets.get(petId);
+    if (!pet) {
+      return null;
+    }
+    return {
+      id: petId,
+      ownerId: pet.ownerId,
+      name: pet.name,
+      birthday: pet.birthday.toISOString(),
+      petType: pet.type,
+      breed: pet.breed,
+      weight: pet.weight,
+      chipNumber: pet.chipNumber,
+      photo: pet.photoUrl,
+    };
   }
 }
 

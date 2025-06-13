@@ -85,9 +85,9 @@ describe("Pet related test", () => {
     });
 });
 
-describe("GET /api/v1/pet", () => {
+describe("GET /api/v1/pets", () => {
 
-    it("GET /api/v1/pet › should return all pets for a given owner", async () => {
+    it("GET /api/v1/pets › should return all pets for a given owner", async () => {
     const mockPetService = new MockPetService();
     await mockPetService.createPet(321, "Firulais", new Date("2020-01-01"), "DOG", "Labrador", 20, "1234567890", "http://example.com/firulais.jpg");
     await mockPetService.createPet(321, "Milo", new Date("2021-02-15"), "CAT", "Siamese", 2, "456", "http://example.com/milo.jpg");
@@ -95,7 +95,7 @@ describe("GET /api/v1/pet", () => {
     app.locals.petService = mockPetService;
 
     const response = await request(app)
-        .get("/api/v1/pet/321")  
+        .get("/api/v1/pets/321")  
         .expect(200)
         .expect("Content-Type", /json/);
 
@@ -112,13 +112,13 @@ describe("GET /api/v1/pet", () => {
         photo: "http://example.com/firulais.jpg",
         },
         { 
-        weight: 2,
+        ownerId: 321,
         id: 2,
         name: "Milo",
         birthday: "2021-02-15T00:00:00.000Z",
         petType: "CAT",
         breed: "Siamese",
-        ownerId: 321,
+        weight: 2,
         chipNumber: "456",
         photo: "http://example.com/milo.jpg",
         }
@@ -126,3 +126,15 @@ describe("GET /api/v1/pet", () => {
     });
 
 });
+describe("get a pet by ID", ()=>{
+    it("GET api/vi/pet/id > should return one pet for a given ID", async ()=>{
+        const mockPetService = new MockPetService();
+        await mockPetService.createPet(321, "Firulais", new Date("2020-01-01"), "DOG", "Labrador", 20, "1234567890", "http://example.com/firulais.jpg");
+        await mockPetService.createPet(321, "Milo", new Date("2021-02-15"), "CAT", "Siamese", 2, "456", "http://example.com/milo.jpg");
+        app.locals.petService=mockPetService;
+        const response=await request(app)
+        .get("/api/v1/pets/321/1")
+        .expect(200)
+        .expect("Content-Type", /json/);
+    })
+})

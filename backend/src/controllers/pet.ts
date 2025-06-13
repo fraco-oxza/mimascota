@@ -63,3 +63,22 @@ export async function getPetsByOwnerId(
     response.status(500).json({ error: "Internal server error" });
   }
 }
+
+//solo una mascota
+export async function getAPetByPetId(
+  request: express.Request,
+  response: express.Response,
+):  Promise<void> {
+  const {petId} = request.params;
+  if(!petId){
+    response.status(400).json({ error: "Pet ID is required"});
+    return;
+  }
+  try{
+    const pet =await app.locals.petService.getAPetByPetId(Number(petId));
+    response.status(200).json(pet);
+  }catch(err: any){
+    console.error("Error fetching a pet", err);
+    response.status(500).json({ error: "Internal server error" });
+  }
+}
