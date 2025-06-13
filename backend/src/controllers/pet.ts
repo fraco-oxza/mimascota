@@ -7,28 +7,32 @@ export async function createPet(
   response: express.Response
 ): Promise<void> {
   try {
-    const { name, birthday, type, breed, chipNumber, photoUrl } = request.body;
-
-    if (!name || !birthday || !type || !breed || !chipNumber || !photoUrl) {
+    const { ownerId, name, birthday, type, breed, weight,chipNumber, photoUrl } = request.body;
+    
+    if (!name || !birthday || !type || !breed || !weight || !chipNumber || !photoUrl) {
       response.status(400).json({ error: "All fields are required" });
       return;
     }
 
     const id = await app.locals.petService.createPet(
+      ownerId,
       name,
       birthday,
       type,
       breed,
+      weight,
       chipNumber,
       photoUrl
     );
 
     response.status(200).json({
       id,
+      ownerId,
       name,
       birthday,
       type,
       breed,
+      weight,
       chipNumber,
       photoUrl,
     });
@@ -39,5 +43,23 @@ export async function createPet(
       console.error("Error creating pet:", err);
       response.status(500).json({ error: "Internal server error" });
     }
+  }
+}
+
+export async function getPetsByOwnerId(
+  request: express.Request,
+  response: express.Response,
+): Promise<void> {
+  const { ownerId } = request.params;
+  if (!ownerId) {
+    response.status(400).json({ error: "Owner ID is required" });
+    return;
+  }
+  try {
+    const pets = await app.locals.petService.getPetsByOwnerId(Number(ownerId));
+    response.status(200).json(pets);
+  } catch (err: any) {
+    console.error("Error fetching pets:", err);
+    response.status(500).json({ error: "Internal server error" });
   }
 }

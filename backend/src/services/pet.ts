@@ -1,64 +1,62 @@
-import { petTable,petTypeEnum } from "../models/pet";
+import { petOwnerTable, petTable,petTypeEnum } from "../models/pet";
 import { NodePgDatabase } from "drizzle-orm/node-postgres/driver";
-
+import { eq } from "drizzle-orm";
 
 export interface PetService {
-    createPet(name: string, birthday: Date, type: (typeof petTypeEnum.enumValues)[number], breed:string, chipNumber: string, photoUrl:string): Promise<number>;
+    createPet(ownerId: number, name: string, birthday: Date, type: (typeof petTypeEnum.enumValues)[number], breed:string, weight: number,chipNumber: string, photoUrl:string): Promise<number>;
+    getPetsByOwnerId(ownerId: number): Promise<typeof petTable.$inferSelect[]>;
 }
-export class PetServiceId implements PetService {
-    db: NodePgDatabase;
-    constructor(db: NodePgDatabase) {
-        this.db = db;
-    }
-    async createPet(
-        name: string,
-        birthday: Date,
-        type: typeof petTypeEnum.enumValues[number],
-        breed:string,
-        chipNumber: string,
-        photoUrl:string): Promise<number> {
-        const pet: typeof petTable.$inferInsert={
-            name,
-            birthday: birthday.toISOString(),
-            petType: type,
-            breed,
-            chipNumber,
-            photo: photoUrl,
-        };
-        const result = await this.db.insert(petTable).values(pet).returning({id: petTable.id});
-        if (result.length === 0) {
-            throw new Error("Failed to create pet");
-        }
-        return result[0].id;
-    }
-}export class MockPetService implements PetService {
+export class MockPetService implements PetService {
   private pets: Map<number, {
+    ownerId: number;
     name: string;
     birthday: Date;
     type: (typeof petTypeEnum.enumValues)[number];
     breed: string;
+    weight: number;
     chipNumber: string;
     photoUrl: string;
   }> = new Map();
   private counter = 1;
 
-
   async createPet(
+    ownerId: number,
     name: string,
     birthday: Date,
     type: (typeof petTypeEnum.enumValues)[number],
     breed: string,
+    weight: number,
     chipNumber: string,
     photoUrl: string
   ): Promise<number> {
     for (const pet of this.pets.values()) {
-      if (pet.name === name || pet.chipNumber === chipNumber) {
+      if (pet.name === name && pet.chipNumber === chipNumber) {
         throw new Error("Pet already exists");
       }
     }
     const id = this.counter++;
-    this.pets.set(id, { name, birthday, type, breed, chipNumber, photoUrl });
+    this.pets.set(id, { ownerId, name, birthday, type, breed, weight, chipNumber, photoUrl });
     return id;
   }
+  async getPetsByOwnerId(ownerId: number): Promise<typeof petTable.$inferSelect[]> {
+    const pets = [];
+    for (const [id, pet] of this.pets.entries()) {
+      if (pet.ownerId === ownerId) {
+        pets.push({
+          id,
+          ownerId: pet.ownerId,
+          name: pet.name,
+          birthday: pet.birthday.toISOString(),
+          petType: pet.type,
+          breed: pet.breed,
+          weight:pet.weight,
+          chipNumber: pet.chipNumber,
+          photo: pet.photoUrl,
+        });
+      }
+    }
+    return pets;
+  }
 }
+
 
