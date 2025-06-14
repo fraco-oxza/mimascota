@@ -137,4 +137,30 @@ describe("get a pet by ID", ()=>{
         .expect(200)
         .expect("Content-Type", /json/);
     })
+    
+})
+describe("delete pet by ID",()=>{
+        it("should delete a pet by ID", async()=>{
+            const mockPetService = new MockPetService();
+            const petId =await mockPetService.createPet(321, "Milo", new Date("2021-02-15"), "CAT", "Siamese", 2, "456", "http://example.com/milo.jpg");
+            app.locals.petService=mockPetService;
+            const response = await request(app)
+            .delete(`/api/v1/pets/${petId}`)
+            .expect(200)
+            .expect("Content-Type", /json/);
+
+        })
+        it("should return an error if the pet does not exist", async () => {
+        const mockPetService = new MockPetService();
+        app.locals.petService = mockPetService;
+
+        const response = await request(app)
+        .delete("/api/v1/pets/999") 
+        .expect(404)
+        .expect("Content-Type", /json/);
+
+        expect(response.body).toEqual({
+        error: "Pet not found"
+        });
+    });
 })

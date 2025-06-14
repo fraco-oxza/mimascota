@@ -6,6 +6,7 @@ export interface PetService {
     createPet(ownerId: number, name: string, birthday: Date, type: (typeof petTypeEnum.enumValues)[number], breed:string, weight: number,chipNumber: string, photoUrl:string): Promise<number>;
     getPetsByOwnerId(ownerId: number): Promise<typeof petTable.$inferSelect[]>;
     getAPetByPetId(petId: number): Promise<typeof petTable.$inferSelect | null>;
+    deletePetById(petId: number): Promise<void>
 }
 export class MockPetService implements PetService {
   private pets: Map<number, {
@@ -74,6 +75,12 @@ export class MockPetService implements PetService {
       chipNumber: pet.chipNumber,
       photo: pet.photoUrl,
     };
+  }
+  async deletePetById(petId: number): Promise<void> {
+    if (!this.pets.has(petId)) {
+      throw new Error("Pet not found");
+    }
+    this.pets.delete(petId); 
   }
 }
 

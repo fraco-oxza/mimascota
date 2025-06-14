@@ -70,7 +70,7 @@ export async function getAPetByPetId(
   response: express.Response,
 ):  Promise<void> {
   const {petId} = request.params;
-  if(!petId){
+  if(petId===null){
     response.status(400).json({ error: "Pet ID is required"});
     return;
   }
@@ -79,6 +79,31 @@ export async function getAPetByPetId(
     response.status(200).json(pet);
   }catch(err: any){
     console.error("Error fetching a pet", err);
-    response.status(500).json({ error: "Internal server error" });
+    if (err.message === "Pet not found") {
+      response.status(404).json({ error: "Pet not found" });
+    } else {
+      response.status(500).json({ error: "Internal server error" });
+    }
+  }
+}
+export async function deletePetById(
+    request: express.Request,
+    response: express.Response
+  ): Promise<void> {
+  const {petId}=request.params;
+  if(petId === null){
+    response.status(400).json({ error: "Pet ID is required"});
+    return;
+  }
+  try{
+    const pet =await app.locals.petService.deletePetById(Number(petId));
+    response.status(200).json(pet);
+  }catch(err: any){
+    console.error("Error deletenig pet", err);
+    if (err.message === "Pet not found") {
+      response.status(404).json({ error: "Pet not found" });
+    } else {
+      response.status(500).json({ error: "Internal server error" });
+    }
   }
 }
