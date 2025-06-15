@@ -1,26 +1,35 @@
 import { petTable, petTypeEnum } from "../models/pet";
-import { petOwnerTable, petTable,petTypeEnum } from "../models/pet";
-import { NodePgDatabase } from "drizzle-orm/node-postgres/driver";
-import { eq } from "drizzle-orm";
 
 export interface PetService {
-    createPet(ownerId: number, name: string, birthday: Date, type: (typeof petTypeEnum.enumValues)[number], breed:string, weight: number,chipNumber: string, photoUrl:string): Promise<number>;
-    getPetsByOwnerId(ownerId: number): Promise<typeof petTable.$inferSelect[]>;
-    getAPetByPetId(petId: number): Promise<typeof petTable.$inferSelect | null>;
-    deletePetById(petId: number): Promise<void>
+  createPet(
+    ownerId: number,
+    name: string,
+    birthday: Date,
+    type: (typeof petTypeEnum.enumValues)[number],
+    breed: string,
+    weight: number,
+    chipNumber: string,
+    photoUrl: string,
+  ): Promise<number>;
+  getPetsByOwnerId(ownerId: number): Promise<(typeof petTable.$inferSelect)[]>;
+  getAPetByPetId(petId: number): Promise<typeof petTable.$inferSelect | null>;
+  deletePetById(petId: number): Promise<void>;
 }
 
 export class MockPetService implements PetService {
-  private pets: Map<number, {
-    ownerId: number;
-    name: string;
-    birthday: Date;
-    type: (typeof petTypeEnum.enumValues)[number];
-    breed: string;
-    weight: number;
-    chipNumber: string;
-    photoUrl: string;
-  }> = new Map();
+  private pets: Map<
+    number,
+    {
+      ownerId: number;
+      name: string;
+      birthday: Date;
+      type: (typeof petTypeEnum.enumValues)[number];
+      breed: string;
+      weight: number;
+      chipNumber: string;
+      photoUrl: string;
+    }
+  > = new Map();
   private counter = 1;
 
   async createPet(
@@ -31,7 +40,7 @@ export class MockPetService implements PetService {
     breed: string,
     weight: number,
     chipNumber: string,
-    photoUrl: string
+    photoUrl: string,
   ): Promise<number> {
     for (const pet of this.pets.values()) {
       if (pet.name === name && pet.chipNumber === chipNumber) {
@@ -39,10 +48,21 @@ export class MockPetService implements PetService {
       }
     }
     const id = this.counter++;
-    this.pets.set(id, { ownerId, name, birthday, type, breed, weight, chipNumber, photoUrl });
+    this.pets.set(id, {
+      ownerId,
+      name,
+      birthday,
+      type,
+      breed,
+      weight,
+      chipNumber,
+      photoUrl,
+    });
     return id;
   }
-  async getPetsByOwnerId(ownerId: number): Promise<typeof petTable.$inferSelect[]> {
+  async getPetsByOwnerId(
+    ownerId: number,
+  ): Promise<(typeof petTable.$inferSelect)[]> {
     const pets = [];
     for (const [id, pet] of this.pets.entries()) {
       if (pet.ownerId === ownerId) {
@@ -53,7 +73,7 @@ export class MockPetService implements PetService {
           birthday: pet.birthday.toISOString(),
           petType: pet.type,
           breed: pet.breed,
-          weight:pet.weight,
+          weight: pet.weight,
           chipNumber: pet.chipNumber,
           photo: pet.photoUrl,
         });
@@ -61,7 +81,9 @@ export class MockPetService implements PetService {
     }
     return pets;
   }
-  async getAPetByPetId(petId: number): Promise<typeof petTable.$inferSelect | null> {
+  async getAPetByPetId(
+    petId: number,
+  ): Promise<typeof petTable.$inferSelect | null> {
     const pet = this.pets.get(petId);
     if (!pet) {
       return null;
@@ -82,8 +104,6 @@ export class MockPetService implements PetService {
     if (!this.pets.has(petId)) {
       throw new Error("Pet not found");
     }
-    this.pets.delete(petId); 
+    this.pets.delete(petId);
   }
 }
-
-
