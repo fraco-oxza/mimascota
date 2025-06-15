@@ -6,8 +6,12 @@ import { COLORS, LIB } from '@/constants/styles';
 import InputField from '@/components/ui/InputField';
 import TextButton from '@/components/ui/TextButton';
 import LoginText from '@/components/register/LoginText';
-import ErrorText from '@/components/ui/ErrorText';
 import { RegisterSchema } from '@/constants/schemas';
+import { createUser, loginUser } from '@/lib/api';
+import { router } from 'expo-router';
+import { useAuthContext } from '@/contexts/AuthContext';
+import useFadingText from '@/hooks/useFadingText';
+import FadingText from '@/components/ui/FadingText';
 
 export default function RegisterScreen() {
   const [email, setEmail] = useState<string>('');
@@ -18,17 +22,17 @@ export default function RegisterScreen() {
   const [nameErrorMsg, setNameErrorMsg] = useState<string>('');
   const [passwordErrorMsg, setPasswordErrorMsg] = useState<string>('');
   const [confirmPasswordErrorMsg, setConfirmPasswordErrorMsg] = useState<string>('');
-  const [apiErrorMsg, setApiErrorMsg] = useState<string>('');
+  const { setToken } = useAuthContext();
+  const { message, isVisible, showMessage } = useFadingText(2500);
 
   const cleanErrors = () => {
     setEmailErrorMsg('');
     setNameErrorMsg('');
     setPasswordErrorMsg('');
     setConfirmPasswordErrorMsg('');
-    setApiErrorMsg('');
   };
 
-  const handleRegister = () => {
+  const handleRegister = async () => {
     cleanErrors();
     const validateFields = RegisterSchema.safeParse({
       email,
@@ -47,6 +51,31 @@ export default function RegisterScreen() {
 
       return;
     }
+
+    try {
+      let { data, error } = await createUser(email, password, name);
+
+      if (error || data == null) {
+        showMessage(error);
+        return;
+      }
+
+      ({ data, error } = await loginUser(email, password));
+
+      if (error || data == null) {
+        showMessage(error);
+        return;
+      }
+
+      setToken(data.token);
+
+      router.replace({
+        pathname: `/`,
+      });
+
+    } catch (e) {
+      showMessage('Algo pasó :$');
+    }
   };
 
   return (
@@ -56,12 +85,12 @@ export default function RegisterScreen() {
           MiMascota
         </GradientText>
         <InputField label={'Ingrese un correo'} placeholder={'Correo electrónico o email'} value={email}
-                    setValue={setEmail} labelStyle={{ color: COLORS.labelText, fontWeight: 600 }}
+                    setValue={setEmail} labelStyle={{ color: COLORS.labelText, fontWeight: 500 }}
                     errorMsg={emailErrorMsg} />
         <InputField label={'Introduzca su nombre'} placeholder={'Nombre y apellido'} value={name} setValue={setName}
-                    labelStyle={{ color: COLORS.labelText, fontWeight: 600 }} errorMsg={nameErrorMsg} />
+                    labelStyle={{ color: COLORS.labelText, fontWeight: 500 }} errorMsg={nameErrorMsg} />
         <InputField label={'Ingrese una contraseña válida'} placeholder={'Contraseña'} value={password}
-                    labelStyle={{ color: COLORS.labelText, fontWeight: 600 }}
+                    labelStyle={{ color: COLORS.labelText, fontWeight: 500 }}
                     setValue={setPassword}
                     isSecure={true} errorMsg={passwordErrorMsg} />
         <InputField label={''} placeholder={'Repita la contraseña'} value={confirmPassword}
@@ -69,7 +98,8 @@ export default function RegisterScreen() {
                     isSecure={true} errorMsg={confirmPasswordErrorMsg} />
         <Text style={styles.text}>Utiliza un mínimo de 8 caracteres con una combinación de letras, números y
           símbolos </Text>
-        <ErrorText message={apiErrorMsg} testId={'response-text'} />
+
+        <FadingText message={message} isVisible={isVisible} />
 
         <TextButton text={'Registrar'} variant={'primary'} onPress={handleRegister} />
 
@@ -91,6 +121,7 @@ const styles = StyleSheet.create(
     },
     text: {
       color: COLORS.gray,
+      marginBottom: 20,
     },
   },
 );

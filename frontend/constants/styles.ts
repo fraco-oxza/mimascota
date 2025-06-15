@@ -45,6 +45,7 @@ export const LIB = StyleSheet.create({
     boxShadow: 'inset 0 3 5 3 rgba(181,181,181,0.20)',
   },
   container: {
+    width: '100%',
     minWidth: 300,
     padding: 12,
     backgroundColor: COLORS.background,

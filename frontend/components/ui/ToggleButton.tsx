@@ -55,7 +55,8 @@ export default function ToggleButton({ firstOnPress, secondOnPress, firstLabel, 
   return (
     <View style={[styles.buttonsContainer, style]}>
       <Button onPress={() => handlePress(firstOnPress, isFirstPressed)} text={firstLabel} isPressed={isFirstPressed} />
-      <Button onPress={() => handlePress(secondOnPress, !isFirstPressed)} text={secondLabel} isPressed={!isFirstPressed} />
+      <Button onPress={() => handlePress(secondOnPress, !isFirstPressed)} text={secondLabel}
+              isPressed={!isFirstPressed} />
     </View>
   );
 }

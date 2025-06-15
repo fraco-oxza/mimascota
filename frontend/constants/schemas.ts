@@ -32,59 +32,93 @@ export const LoginSchema = z.object({
   password: z.string().trim().min(1, { message: 'Ingresa una contraseña válida' }),
 });
 
+const baseEmailSchema = z
+  .string()
+  .trim()
+  .email({ message: 'Ingresa un correo válido' });
+
+const baseNameSchema = z
+  .string()
+  .trim()
+  .min(3, { message: 'El nombre debe tener al menos 3 caracteres' });
+
+const basePasswordSchema = z
+  .string()
+  .trim()
+  .min(8, { message: 'La contraseña debe tener al menos 8 caracteres' });
+
+const confirmPasswordSchema = z
+  .string()
+  .trim();
+
+const passwordValidations = (password: string, ctx: z.RefinementCtx, path: ['password'] | ['newPassword'] = ['password']) => {
+  if (!/[A-Z]/.test(password)) {
+    ctx.addIssue({
+      path,
+      code: z.ZodIssueCode.custom,
+      message: 'La contraseña debe tener al menos una letra mayúscula',
+    });
+  }
+
+  if (!/[0-9]/.test(password)) {
+    ctx.addIssue({
+      path,
+      code: z.ZodIssueCode.custom,
+      message: 'La contraseña debe tener al menos un número',
+    });
+  }
+
+  if (!/[!@#$%^&*(),.?":{}|<>_\-+=\\[\];'/`~]/.test(password)) {
+    ctx.addIssue({
+      path,
+      code: z.ZodIssueCode.custom,
+      message: 'La contraseña debe tener al menos un símbolo',
+    });
+  }
+};
+
+const confirmPasswordValidation = (
+  password: string,
+  confirmPassword: string,
+  ctx: z.RefinementCtx,
+  confirmPath: ['confirmPassword'] | ['confirmNewPassword'] = ['confirmPassword'],
+) => {
+  if (password !== confirmPassword) {
+    ctx.addIssue({
+      path: confirmPath,
+      code: z.ZodIssueCode.custom,
+      message: 'Las contraseñas no coinciden',
+    });
+  }
+};
+
 export const RegisterSchema = z
   .object({
-    email: z
-      .string()
-      .trim()
-      .email({ message: 'Ingresa un correo válido' }),
-
-    name: z
-      .string()
-      .trim()
-      .min(3, { message: 'El nombre debe tener al menos 3 caracteres' }),
-
-    password: z
-      .string()
-      .trim()
-      .min(8, { message: 'La contraseña debe tener al menos 8 caracteres' }),
-
-    confirmPassword: z
-      .string()
-      .trim(),
+    email: baseEmailSchema,
+    name: baseNameSchema,
+    password: basePasswordSchema,
+    confirmPassword: confirmPasswordSchema,
   })
   .superRefine((data, ctx) => {
     const { password, confirmPassword } = data;
 
-    if (!/[A-Z]/.test(password)) {
-      ctx.addIssue({
-        path: ['password'],
-        code: z.ZodIssueCode.custom,
-        message: 'La contraseña debe tener al menos una letra mayúscula',
-      });
-    }
+    passwordValidations(password, ctx);
+    confirmPasswordValidation(password, confirmPassword, ctx);
+  });
 
-    if (!/[0-9]/.test(password)) {
-      ctx.addIssue({
-        path: ['password'],
-        code: z.ZodIssueCode.custom,
-        message: 'La contraseña debe tener al menos un número',
-      });
-    }
+export const UpdateProfileSchema = z.object({
+  email: baseEmailSchema,
+  name: baseNameSchema,
+});
 
-    if (!/[!@#$%^&*(),.?":{}|<>_\-+=\\[\];'/`~]/.test(password)) {
-      ctx.addIssue({
-        path: ['password'],
-        code: z.ZodIssueCode.custom,
-        message: 'La contraseña debe tener al menos un símbolo',
-      });
-    }
+export const ChangePasswordSchema = z
+  .object({
+    newPassword: basePasswordSchema,
+    confirmPassword: confirmPasswordSchema,
+  })
+  .superRefine((data, ctx) => {
+    const { newPassword, confirmPassword } = data;
 
-    if (password !== confirmPassword) {
-      ctx.addIssue({
-        path: ['confirmPassword'],
-        code: z.ZodIssueCode.custom,
-        message: 'Las contraseñas no coinciden',
-      });
-    }
+    passwordValidations(newPassword, ctx, ['newPassword']);
+    confirmPasswordValidation(newPassword, confirmPassword, ctx, ['confirmPassword']);
   });

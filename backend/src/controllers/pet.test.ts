@@ -1,10 +1,26 @@
 import request from "supertest";
 import { app } from "../services/app";
-import { describe, it } from "@jest/globals";
+import { describe, it, beforeEach } from "@jest/globals";
 import { MockPetService } from "../services/pet";
 import jwt from "jsonwebtoken";
 
 describe("Pet related test", () => {
+  let mockAuthService: MockAuthService;
+  let mockPetService: MockPetService;
+  let token: string;
+
+  beforeEach(async () => {
+    mockAuthService = new MockAuthService();
+    mockPetService = new MockPetService();
+    
+    // Create a user and get token
+    await mockAuthService.createUser("test@example.com", "password123", "Test User");
+    token = await mockAuthService.createSession("test@example.com", "password123");
+    
+    app.locals.authService = mockAuthService;
+    app.locals.petService = mockPetService;
+  });
+
   it("Should create a new pet and return the id", async () => {
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
@@ -104,6 +120,7 @@ describe("Pet related test", () => {
       error: "Name and Type field are required",
     });
   });
+
   it("Should fail when trying to create a pet with an existing name and chipNumber", async () => {
     app.locals.petService = new MockPetService();
     app.locals.petService = new MockPetService();
@@ -174,6 +191,17 @@ describe("Pet related test", () => {
 });
 
 describe("GET /api/v1/pets", () => {
+  let mockAuthService: MockAuthService;
+  let mockPetService: MockPetService;
+
+  beforeEach(() => {
+    mockAuthService = new MockAuthService();
+    mockPetService = new MockPetService();
+    
+    app.locals.authService = mockAuthService;
+    app.locals.petService = mockPetService;
+  });
+
   it("GET /api/v1/pets › should return all pets for a given owner", async () => {
     app.locals.petService = new MockPetService();
     const MockAuthService = {
@@ -323,6 +351,7 @@ describe("get a pet by ID", () => {
       .expect(200)
       .expect("Content-Type", /json/);
   });
+
   it("GET api/vi/pet/ownerId/pet/ > should return error", async () => {
     app.locals.petService = new MockPetService();
     const MockAuthService = {
@@ -385,6 +414,17 @@ describe("get a pet by ID", () => {
   });
 });
 describe("delete pet by ID", () => {
+  let mockAuthService: MockAuthService;
+  let mockPetService: MockPetService;
+
+  beforeEach(() => {
+    mockAuthService = new MockAuthService();
+    mockPetService = new MockPetService();
+    
+    app.locals.authService = mockAuthService;
+    app.locals.petService = mockPetService;
+  });
+
   it("should delete a pet by ID", async () => {
     app.locals.petService = new MockPetService();
     const MockAuthService = {
@@ -432,6 +472,7 @@ describe("delete pet by ID", () => {
       .expect(200)
       .expect("Content-Type", /json/);
   });
+
   it("should return an error if the pet does not exist", async () => {
     app.locals.petService = new MockPetService();
     const MockAuthService = {

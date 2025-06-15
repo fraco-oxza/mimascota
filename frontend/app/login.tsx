@@ -6,24 +6,24 @@ import GradientText from '@/components/ui/GradientText';
 import { COLORS, LIB } from '@/constants/styles';
 import InputField from '@/components/ui/InputField';
 import TextButton from '@/components/ui/TextButton';
-import ErrorText from '@/components/ui/ErrorText';
 import RegisterText from '@/components/login/RegisterText';
 import { LoginSchema } from '@/constants/schemas';
 import { loginUser } from '@/lib/api';
 import { useAuthContext } from '@/contexts/AuthContext';
+import FadingText from '@/components/ui/FadingText';
+import useFadingText from '@/hooks/useFadingText';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState<string>('');
   const [password, setPassword] = useState<string>('');
   const [emailErrorMsg, setEmailErrorMsg] = useState<string>('');
   const [passwordErrorMsg, setPasswordErrorMsg] = useState<string>('');
-  const [apiErrorMsg, setApiErrorMsg] = useState<string>('');
   const { setToken } = useAuthContext();
+  const { message, isVisible, showMessage } = useFadingText(2500);
 
   const cleanErrors = () => {
     setEmailErrorMsg('');
     setPasswordErrorMsg('');
-    setApiErrorMsg('');
   };
 
   const handleLogin = async () => {
@@ -47,7 +47,7 @@ export default function LoginScreen() {
       const { data, error } = await loginUser(email, password);
 
       if (error || data == null) {
-        setApiErrorMsg(error);
+        showMessage(error);
         return;
       }
 
@@ -58,7 +58,7 @@ export default function LoginScreen() {
       });
 
     } catch (e) {
-      setApiErrorMsg('Algo pasó');
+      showMessage('Algo pasó :$');
     }
   };
 
@@ -73,20 +73,19 @@ export default function LoginScreen() {
                     errorMsg={emailErrorMsg} />
         <InputField placeholder={'Ingrese su contraseña'} value={password} setValue={setPassword}
                     isSecure={true} errorMsg={passwordErrorMsg} />
-        <ErrorText message={apiErrorMsg} testId={'response-text'} />
 
-        <TextButton text={'Iniciar sesión'} variant={'primary'} onPress={handleLogin} />
+        <FadingText message={message} isVisible={isVisible} />
+
+        <TextButton text={'Iniciar sesión'} variant={'primary'} onPress={handleLogin} style={styles.button} />
 
         <RegisterText />
-
       </View>
 
     </DefaultLayout>
   );
 }
 
-const styles = StyleSheet.create(
-  {
+const styles = StyleSheet.create({
     container: {
       gap: 10,
       marginTop: 180,
@@ -94,6 +93,9 @@ const styles = StyleSheet.create(
     },
     title: {
       marginBottom: 20,
+    },
+    button: {
+      marginTop: 20,
     },
   },
 );

@@ -12,6 +12,10 @@ export interface AuthService {
   getOwnerProfile(
     ownerId: number
   ): Promise<{ id: number; name: string; email: string } | null>;
+  updateOwnerProfile(
+    ownerId: number,
+    updates: { name?: string; email?: string; password?: string }
+  ): Promise<{ id: number; name: string; email: string } | null>;
 }
 
 // JWT middleware for authentication
@@ -117,6 +121,51 @@ export class AuthServiceWithPG implements AuthService {
 
     return ownerResult[0];
   }
+
+  async updateOwnerProfile(
+    ownerId: number,
+    updates: { name?: string; email?: string; password?: string }
+  ): Promise<{ id: number; name: string; email: string } | null> {
+    try {
+      const updateData: Partial<typeof ownerTable.$inferInsert> = {};
+
+      if (updates.name) {
+        updateData.name = updates.name;
+      }
+      if (updates.email) {
+        updateData.email = updates.email;
+      }
+      if (updates.password) {
+        updateData.passwordHash = await argon2.hash(updates.password);
+      }
+
+      // Check if there are any updates to apply
+      if (Object.keys(updateData).length === 0) {
+        return this.getOwnerProfile(ownerId);
+      }
+
+      const updatedOwner = await this.db
+        .update(ownerTable)
+        .set(updateData)
+        .where(eq(ownerTable.id, ownerId))
+        .returning({
+          id: ownerTable.id,
+          name: ownerTable.name,
+          email: ownerTable.email,
+        });
+
+      if (updatedOwner.length === 0) {
+        return null;
+      }
+
+      return updatedOwner[0];
+    } catch (error: any) {
+      if (error.code === "23505") {
+        throw new Error("Email already exists");
+      }
+      throw error;
+    }
+  }
 }
 
 export class MockAuthService implements AuthService {
@@ -162,5 +211,54 @@ export class MockAuthService implements AuthService {
       }
     }
     return null;
+  }
+
+  async updateOwnerProfile(
+    ownerId: number,
+    updates: { name?: string; email?: string; password?: string }
+  ): Promise<{ id: number; name: string; email: string } | null> {
+    // Find the user by ID
+    let userEmail: string | null = null;
+    for (const [email, userData] of this.users.entries()) {
+      if (userData.id === ownerId) {
+        userEmail = email;
+        break;
+      }
+    }
+
+    if (!userEmail) {
+      return null;
+    }
+
+    const userData = this.users.get(userEmail)!;
+
+    // Check if email is being updated and if it already exists
+    if (updates.email && updates.email !== userEmail) {
+      if (this.users.has(updates.email)) {
+        throw new Error("Email already exists");
+      }
+      
+      // Remove old email entry and add new one
+      this.users.delete(userEmail);
+      this.users.set(updates.email, {
+        ...userData,
+        name: updates.name || userData.name,
+        password: updates.password || userData.password,
+      });
+      userEmail = updates.email;
+    } else {
+      // Update existing entry
+      this.users.set(userEmail, {
+        ...userData,
+        name: updates.name || userData.name,
+        password: updates.password || userData.password,
+      });
+    }
+
+    return {
+      id: userData.id,
+      name: updates.name || userData.name,
+      email: userEmail,
+    };
   }
 }

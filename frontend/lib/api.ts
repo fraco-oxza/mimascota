@@ -1,6 +1,6 @@
-import { Pet } from '@/constants/types';
+import { Pet, User } from '@/constants/types';
 
-const API_URL = 'API_URL';
+const API_URL = 'https://mimascota.oza.cl';
 
 interface ApiOptions {
   headers?: Record<string, string>;
@@ -48,18 +48,18 @@ export async function fetchAPI<T = any>(
     const response = await fetch(url, fetchOptions);
     clearTimeout(timeoutId);
 
-    if (!response.ok) {
-      return {
-        data: null,
-        error: response.statusText,
-        statusCode: response.status,
-      };
-    }
-
     const contentType = response.headers.get('content-type');
     const data = contentType?.includes('application/json')
       ? await response.json()
       : await response.text();
+
+    if (!response.ok) {
+      return {
+        data: null,
+        error: data.error,
+        statusCode: response.status,
+      };
+    }
 
     return { data, error: null, statusCode: response.status };
 
@@ -85,7 +85,7 @@ export async function getAllPetsIDs(token: string): Promise<any | null> {
 }
 
 export async function createPet(petData: Pet, token: string): Promise<any | null> {
-  return fetchAPI(`api/v1/pets`, 'POST', {
+  return fetchAPI(`api/v1/pet`, 'POST', {
     body: petData, headers: createTokenHeader(token),
   });
 }
@@ -100,15 +100,29 @@ export async function deletePetWithID(petId: string, token: string): Promise<any
 
 export async function loginUser(email: string, password: string): Promise<any | null> {
   const body = {
-    email: email,
-    password: password,
+    email,
+    password,
   };
 
   return fetchAPI('api/v1/authorize', 'POST', { body });
 }
 
+export async function createUser(email: string, password: string, name: string): Promise<any | null> {
+  const body = {
+    email,
+    password,
+    name,
+  };
+
+  return fetchAPI('api/v1/owner', 'POST', { body });
+}
+
+export async function updateUserProfile(token: string, user: User): Promise<any | null> {
+  return fetchAPI('api/v1/owner/profile', 'PUT', { body: user, headers: createTokenHeader(token) });
+}
+
 export async function getUserProfile(token: string): Promise<any | null> {
-  return fetchAPI(`api/v1/owner`, 'GET', { headers: createTokenHeader(token) });
+  return fetchAPI(`api/v1/owner/profile`, 'GET', { headers: createTokenHeader(token) });
 }
 
 function createTokenHeader(token: string) {
