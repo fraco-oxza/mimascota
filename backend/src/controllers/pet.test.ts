@@ -2,6 +2,7 @@ import request from "supertest";
 import { app } from "../services/app";
 import { describe, it, beforeEach } from "@jest/globals";
 import { MockPetService } from "../services/pet";
+import { MockAuthService } from "../services/auth";
 import jwt from "jsonwebtoken";
 
 describe("Pet related test", () => {
@@ -32,6 +33,11 @@ describe("Pet related test", () => {
           name: "Test Owner",
           email: "testowner@gmail.com",
         }),
+      updateOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
     };
     app.locals.authService = MockAuthService;
     app.locals.petService = new MockPetService();
@@ -80,6 +86,11 @@ describe("Pet related test", () => {
           name: "Test Owner",
           email: "testowner@gmail.com",
         }),
+      updateOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
     };
     app.locals.authService = MockAuthService;
     app.locals.petService = new MockPetService();
@@ -134,6 +145,11 @@ describe("Pet related test", () => {
           name: "Test Owner",
           email: "testowner@gmail.com",
         }),
+      updateOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
     };
     app.locals.authService = MockAuthService;
     app.locals.petService = new MockPetService();
@@ -214,6 +230,11 @@ describe("GET /api/v1/pets", () => {
           name: "Test Owner",
           email: "testowner@gmail.com",
         }),
+      updateOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
     };
     app.locals.authService = MockAuthService;
     const ownerResponse = await request(app)
@@ -302,6 +323,11 @@ describe("get a pet by ID", () => {
           name: "Test Owner",
           email: "testowner@gmail.com",
         }),
+      updateOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
     };
     app.locals.authService = MockAuthService;
     const ownerResponse = await request(app)
@@ -364,6 +390,11 @@ describe("get a pet by ID", () => {
           name: "Test Owner",
           email: "testowner@gmail.com",
         }),
+      updateOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
     };
     app.locals.authService = MockAuthService;
     const ownerResponse = await request(app)
@@ -437,6 +468,11 @@ describe("delete pet by ID", () => {
           name: "Test Owner",
           email: "testowner@gmail.com",
         }),
+      updateOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
     };
     app.locals.authService = MockAuthService;
     const ownerResponse = await request(app)
@@ -485,6 +521,11 @@ describe("delete pet by ID", () => {
           name: "Test Owner",
           email: "testowner@gmail.com",
         }),
+      updateOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
     };
     app.locals.authService = MockAuthService;
     const ownerResponse = await request(app)
