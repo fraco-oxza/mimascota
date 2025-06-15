@@ -18,11 +18,11 @@ export async function createPet(
     } = request.body;
 
     if (!name || !type) {
-      response.status(400).json({ error: "name and type field are required" });
+      response.status(400).json({ error: "Name and Type field are required" });
       return;
     }
 
-    if (ownerId != request.user?.id) {
+    if (ownerId !== request.user?.id) {
       response.status(403).json({ error: "Unauthorized" });
       return;
     }
@@ -64,8 +64,8 @@ export async function getPetsByOwnerId(
   response: express.Response
 ): Promise<void> {
   const { ownerId } = request.params;
-  if (!ownerId) {
-    response.status(400).json({ error: "Owner ID is required" });
+  if (Number(ownerId) !== request.user?.id) {
+    response.status(403).json({ error: "Unauthorized" });
     return;
   }
   try {
@@ -93,6 +93,10 @@ export async function getAPetByPetId(
       response.status(404).json({ error: "Pet not found" });
       return;
     }
+    if (pet.ownerId !== request.user?.id) {
+      response.status(403).json({ error: "Unauthorized" });
+      return;
+    }
     response.status(200).json(pet);
   } catch (err: any) {
     console.error("Error fetching a pet", err);
@@ -114,8 +118,12 @@ export async function deletePetById(
   }
   try {
     const pet = await app.locals.petService.deletePetById(Number(petId));
-    if (pet === false) {
+    if (pet === null) {
       response.status(404).json({ error: "Pet not found" });
+      return;
+    }
+    if (pet.ownerId !== request.user?.id) {
+      response.status(403).json({ error: "Unauthorized" });
       return;
     }
     response.status(200).json(pet);

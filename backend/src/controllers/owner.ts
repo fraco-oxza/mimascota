@@ -1,4 +1,3 @@
-/// <reference path="../types/express.d.ts" />
 import express from "express";
 import { app } from "../services/app";
 
@@ -21,7 +20,7 @@ export async function createOwner(
     if (err.message === "User already exists") {
       response.status(400).json({ error: err.message });
     } else {
-      console.error(response);
+      console.error("Error creating owner:", err); // Log the actual error here
       response.status(500).json({ error: "Internal server error" });
     }
   }

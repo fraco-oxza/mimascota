@@ -15,7 +15,7 @@ export interface PetService {
   ): Promise<number>;
   getPetsByOwnerId(ownerId: number): Promise<(typeof petTable.$inferSelect)[]>;
   getAPetByPetId(petId: number): Promise<typeof petTable.$inferSelect | null>;
-  deletePetById(petId: number): Promise<boolean>;
+  deletePetById(petId: number): Promise<typeof petTable.$inferSelect | null>;
 }
 
 export class PetServiceWithPG implements PetService {
@@ -27,38 +27,37 @@ export class PetServiceWithPG implements PetService {
   async createPet(
     ownerId: number,
     name: string,
-    birthday: Date | null,
+    birthday: Date,
     type: (typeof petTypeEnum.enumValues)[number],
-    breed: string | null,
-    weight: number | null,
-    chipNumber: string | null,
-    photoUrl: string | null
+    breed: string,
+    weight: number,
+    chipNumber: string,
+    photoUrl: string
   ): Promise<number> {
-    try {
-      const pet: typeof petTable.$inferInsert = {
-        ownerId,
-        name,
-        birthday: birthday?.toISOString(),
-        petType: type,
-        breed,
-        weight,
-        chipNumber,
-        photo: photoUrl,
-      };
+    const existingPet = await this.db
+      .select()
+      .from(petTable)
+      .where(and(eq(petTable.name, name), eq(petTable.chipNumber, chipNumber)))
+      .limit(1);
 
-      const petId = await this.db
-        .insert(petTable)
-        .values(pet)
-        .returning({ insertedId: petTable.id });
-      return petId[0].insertedId;
-    } catch (error: any) {
-      if (error.code === "23505") {
-        throw new Error("Pet already exists");
-      } else {
-        console.error("Error creating pet:", error);
-        throw new Error("Internal server error");
-      }
+    if (existingPet.length > 0) {
+      throw new Error("Pet already exists");
     }
+    const pet: typeof petTable.$inferInsert = {
+      ownerId,
+      name,
+      birthday: birthday.toISOString(),
+      petType: type,
+      breed,
+      weight,
+      chipNumber,
+      photo: photoUrl,
+    };
+    const petId = await this.db
+      .insert(petTable)
+      .values(pet)
+      .returning({ insertedId: petTable.id });
+    return petId[0].insertedId;
   }
   async getPetsByOwnerId(
     ownerId: number
@@ -84,17 +83,19 @@ export class PetServiceWithPG implements PetService {
       throw new Error("Pet not found");
     }
   }
-  async deletePetById(petId: number): Promise<boolean> {
+  async deletePetById(
+    petId: number
+  ): Promise<typeof petTable.$inferSelect | null> {
     const pet = await this.db
       .select()
       .from(petTable)
       .where(eq(petTable.id, petId))
       .limit(1);
     if (pet.length === 0) {
-      return false;
+      return null;
     }
     await this.db.delete(petTable).where(eq(petTable.id, petId));
-    return true;
+    return pet[0];
   }
 }
 
@@ -152,7 +153,10 @@ export class MockPetService implements PetService {
           id,
           ownerId: pet.ownerId,
           name: pet.name,
-          birthday: pet.birthday.toISOString(),
+          birthday: (pet.birthday instanceof Date
+            ? pet.birthday
+            : new Date(pet.birthday)
+          ).toISOString(),
           petType: pet.type,
           breed: pet.breed,
           weight: pet.weight,
@@ -174,7 +178,10 @@ export class MockPetService implements PetService {
       id: petId,
       ownerId: pet.ownerId,
       name: pet.name,
-      birthday: pet.birthday.toISOString(),
+      birthday: (pet.birthday instanceof Date
+        ? pet.birthday
+        : new Date(pet.birthday)
+      ).toISOString(),
       petType: pet.type,
       breed: pet.breed,
       weight: pet.weight,
@@ -183,12 +190,28 @@ export class MockPetService implements PetService {
     };
   }
 
-  async deletePetById(petId: number): Promise<boolean> {
-    if (!this.pets.has(petId)) {
-      return false;
+  async deletePetById(
+    petId: number
+  ): Promise<typeof petTable.$inferSelect | null> {
+    const pet = this.pets.get(petId);
+    if (!pet) {
+      return null;
     }
 
     this.pets.delete(petId);
-    return true;
+    return {
+      id: petId,
+      ownerId: pet.ownerId,
+      name: pet.name,
+      birthday: (pet.birthday instanceof Date
+        ? pet.birthday
+        : new Date(pet.birthday)
+      ).toISOString(),
+      petType: pet.type,
+      breed: pet.breed,
+      weight: pet.weight,
+      chipNumber: pet.chipNumber,
+      photo: pet.photoUrl,
+    };
   }
 }
