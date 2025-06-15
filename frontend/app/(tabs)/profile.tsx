@@ -8,28 +8,127 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import InputField from '@/components/ui/InputField';
 import TextButton from '@/components/ui/TextButton';
 import ToggleButton from '@/components/ui/ToggleButton';
-import { User } from '@/constants/types';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { useFocusEffect } from 'expo-router';
-import { getUserProfile } from '@/lib/api';
+import { getUserProfile, updateUserProfile } from '@/lib/api';
+import { ChangePasswordSchema, UpdateProfileSchema } from '@/constants/schemas';
+import { User } from '@/constants/types';
+import useFadingText from '@/hooks/useFadingText';
+import FadingText from '@/components/ui/FadingText';
 
 export default function ProfileScreen() {
   const [userDataFormIsShown, setUserDataFormIsShown] = useState(true);
-  const [user, setUser] = useState<User | null>(null);
-  const { token } = useAuthContext();
+  const [userPrevName, setUserPrevName] = useState<string>('');
+  const [userPrevEmail, setUserPrevEmail] = useState<string>('');
+  const [userName, setUserName] = useState<string>('');
+  const [userEmail, setUserEmail] = useState<string>('');
+  const [userNewPassword, setUserNewPassword] = useState<string>('');
+  const [userConfirmPassword, setUserConfirmPassword] = useState<string>('');
+  const { token, setToken } = useAuthContext();
+  const { message, isVisible, showMessage } = useFadingText(2000);
+  const [emailErrorMsg, setEmailErrorMsg] = useState<string>('');
+  const [nameErrorMsg, setNameErrorMsg] = useState<string>('');
+  const [passwordErrorMsg, setPasswordErrorMsg] = useState<string>('');
+  const [confirmPasswordErrorMsg, setConfirmPasswordErrorMsg] = useState<string>('');
+
+  const cleanErrors = () => {
+    setEmailErrorMsg('');
+    setNameErrorMsg('');
+    setPasswordErrorMsg('');
+    setConfirmPasswordErrorMsg('');
+  };
 
   const requestUserProfile = async () => {
-    const response = await getUserProfile(token);
+    const { data, error } = await getUserProfile(token);
+
+    if (error || data == null) {
+      return;
+    }
+
+    setUserPrevName(data.name);
+    setUserPrevEmail(data.email);
+    setUserName(data.name);
+    setUserEmail(data.email);
   };
 
   useFocusEffect(
     useCallback(() => {
+      cleanErrors();
+
       if (!token) return;
 
       requestUserProfile();
 
     }, [token]),
   );
+
+  const updateProfile = async () => {
+    cleanErrors();
+
+    const validateFields = UpdateProfileSchema.safeParse({
+      email: userEmail,
+      name: userName,
+    });
+
+    if (!validateFields.success) {
+      const errors = validateFields.error.flatten().fieldErrors;
+
+      if (errors.email) setEmailErrorMsg(errors.email[0]);
+      if (errors.name) setNameErrorMsg(errors.name[0]);
+
+      return;
+    }
+
+    const body: { name?: string; email?: string; } = {};
+
+    if (userPrevName != userName) body.name = userName;
+    if (userPrevEmail != userEmail) body.email = userEmail;
+
+    const { error } = await updateUserProfile(token, body as User);
+
+    if (error) {
+      showMessage(error);
+      return;
+    }
+
+    showMessage('Perfil actualizado correctamente');
+
+    requestUserProfile();
+  };
+
+  const changePassword = async () => {
+    cleanErrors();
+
+    const validateFields = ChangePasswordSchema.safeParse({
+      newPassword: userNewPassword,
+      confirmPassword: userConfirmPassword,
+    });
+
+    if (!validateFields.success) {
+      const errors = validateFields.error.flatten().fieldErrors;
+
+      if (errors.newPassword) setPasswordErrorMsg(errors.newPassword[0]);
+      if (errors.confirmPassword) setConfirmPasswordErrorMsg(errors.confirmPassword[0]);
+
+      return;
+    }
+
+    const body: { password?: string } = { password: userNewPassword };
+
+    const { error } = await updateUserProfile(token, body as User);
+
+    if (error) {
+      showMessage(error);
+      return;
+    }
+
+    showMessage('Contraseña cambiada correctamente');
+  };
+
+  const logOut = () => {
+    setToken('');
+  };
+
 
   return (
     <DefaultLayout>
@@ -38,7 +137,7 @@ export default function ProfileScreen() {
         <View style={styles.profileCard}>
           <Ionicons name={'person'} color={COLORS.fntOverPrimary} size={64} />
           <View>
-            <Text style={styles.name}>{user ? user.name : 'Nombre usuario'}</Text>
+            <Text style={styles.name}>{userPrevName ? userPrevName : 'Nombre usuario'}</Text>
             <Text style={styles.nameSubtitle}>Dueño de mascota</Text>
           </View>
         </View>
@@ -50,25 +149,30 @@ export default function ProfileScreen() {
         setUserDataFormIsShown(false);
       }} style={styles.switchButton} firstLabel={'Datos personales'} secondLabel={'Contraseña'} />
 
-      {userDataFormIsShown ? <View style={[LIB.container, LIB.shadow, styles.form]}>
-        <InputField label={'Nombre completo'} placeholder={'Tu nombre completo'} value={''} setValue={() => {
-        }} />
-        <InputField label={'Correo electrónico'} placeholder={'Tu correo electrónico'} value={''} setValue={() => {
-        }} />
-        <TextButton onPress={() => {
-        }} text={'Guardar cambios'} variant={'primary'} />
-      </View> : <View style={[LIB.container, LIB.shadow, styles.form]}>
-        <InputField label={'Contraseña actual'} placeholder={'Tu contraseña actual'} value={''} setValue={() => {
-        }} isSecure={true} />
-        <InputField label={'Nueva contraseña'} placeholder={'Tu nueva contraseña'} value={''} setValue={() => {
-        }} isSecure={true} />
-        <InputField label={'Confirma nueva contraseña'} placeholder={'Confirma nueva contraseña'} value={''}
-                    setValue={() => {
-                    }} isSecure={true} />
+      {userDataFormIsShown ?
+        <View style={[LIB.container, LIB.shadow, styles.form]}>
+          <InputField label={'Nombre completo'} placeholder={'Tu nombre completo'} value={userName}
+                      setValue={setUserName} errorMsg={nameErrorMsg} />
+          <InputField label={'Correo electrónico'} placeholder={'Tu correo electrónico'} value={userEmail}
+                      setValue={setUserEmail} errorMsg={emailErrorMsg} />
 
-        <TextButton onPress={() => {
-        }} text={'Cambiar contraseña'} variant={'primary'} />
-      </View>}
+          <FadingText message={message} isVisible={isVisible} />
+          <TextButton onPress={updateProfile} text={'Guardar cambios'} variant={'primary'} />
+        </View>
+        :
+        <View style={[LIB.container, LIB.shadow, styles.form]}>
+          <InputField label={'Nueva contraseña'} placeholder={'Tu nueva contraseña'} value={userNewPassword}
+                      setValue={setUserNewPassword} isSecure={true} errorMsg={passwordErrorMsg} />
+          <InputField label={'Confirma nueva contraseña'} placeholder={'Confirma nueva contraseña'}
+                      value={userConfirmPassword}
+                      setValue={setUserConfirmPassword} isSecure={true} errorMsg={confirmPasswordErrorMsg} />
+
+          <FadingText message={message} isVisible={isVisible} />
+          <TextButton onPress={changePassword} text={'Cambiar contraseña'} variant={'primary'} />
+        </View>
+      }
+
+      <TextButton onPress={logOut} text={'Cerrar sesión'} variant={'secondary'} style={styles.logoutButton} />
     </DefaultLayout>
   );
 }
@@ -97,5 +201,12 @@ const styles = StyleSheet.create({
   },
   switchButton: {
     marginBottom: 20,
+  },
+  logoutButton: {
+    marginTop: 75,
+  },
+  apiResponseText: {
+    textAlign: 'center',
+    fontSize: MISC.smallFontSize,
   },
 });

@@ -6,14 +6,15 @@ interface Props {
   onPress: () => void;
   text: string;
   variant: 'primary' | 'secondary';
+  style?: any;
 }
 
-export default function TextButton({ onPress, text, variant }: Props) {
+export default function TextButton({ onPress, text, variant, style }: Props) {
   if (variant === 'primary') {
     return (
       <LinearGradient
         colors={[COLORS.primary, COLORS.accent]}
-        style={styles.container}
+        style={[styles.container, style]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}>
         <TouchableNativeFeedback onPress={onPress}>
@@ -26,7 +27,7 @@ export default function TextButton({ onPress, text, variant }: Props) {
   }
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, style]}>
       <TouchableNativeFeedback onPress={onPress}>
         <View style={[styles.default, styles.secondary]}>
           <Text style={[styles.text, styles.secondaryText]}>{text}</Text>
