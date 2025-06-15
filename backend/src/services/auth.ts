@@ -28,12 +28,19 @@ export class AuthServiceWithPG implements AuthService {
       passwordHash: await argon2.hash(password),
     };
 
-    const ownerId = await this.db
-      .insert(ownerTable)
-      .values(owner)
-      .returning({ insertedId: ownerTable.id });
+    try {
+      const ownerId = await this.db
+        .insert(ownerTable)
+        .values(owner)
+        .returning({ insertedId: ownerTable.id });
 
-    return ownerId[0].insertedId;
+      return ownerId[0].insertedId;
+    } catch (error: any) {
+      if (error.code === "23505") {
+        throw new Error("User already exists");
+      }
+      throw error;
+    }
   }
 
   async createSession(email: string, password: string): Promise<string> {
