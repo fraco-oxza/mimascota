@@ -1,3 +1,4 @@
+/// <reference path="../types/express.d.ts" />
 import express from "express";
 import { app } from "../services/app";
 
@@ -21,6 +22,32 @@ export async function createOwner(
       console.error(response);
       response.status(500).json({ error: "Internal server error" });
     }
+  }
+}
+
+export async function getOwnerProfile(
+  request: express.Request,
+  response: express.Response,
+) {
+  try {
+    const ownerId = request.user?.id;
+    
+    if (!ownerId) {
+      response.status(401).json({ error: "User not authenticated" });
+      return;
+    }
+
+    const ownerProfile = await request.app.locals.authService.getOwnerProfile(ownerId);
+    
+    if (!ownerProfile) {
+      response.status(404).json({ error: "Owner not found" });
+      return;
+    }
+
+    response.status(200).json(ownerProfile);
+  } catch (err: any) {
+    console.error(err);
+    response.status(500).json({ error: "Internal server error" });
   }
 }
 

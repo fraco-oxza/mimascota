@@ -7,5 +7,13 @@ declare global {
             authService: AuthService;
             petService: PetService;
         }
+        
+        interface Request {
+            user?: {
+                id: number;
+            };
+        }
     }
 }
+
+export {};
