@@ -10,7 +10,7 @@ export interface AuthService {
   createUser(email: string, password: string, name: string): Promise<number>;
   createSession(email: string, password: string): Promise<string>;
   getOwnerProfile(
-    ownerId: number,
+    ownerId: number
   ): Promise<{ id: number; name: string; email: string } | null>;
 }
 
@@ -18,7 +18,7 @@ export interface AuthService {
 export function authenticateToken(
   req: express.Request,
   res: express.Response,
-  next: express.NextFunction,
+  next: express.NextFunction
 ) {
   const authHeader = req.headers["authorization"];
   const token = authHeader && authHeader.split(" ")[1]; // Bearer TOKEN
@@ -51,7 +51,7 @@ export class AuthServiceWithPG implements AuthService {
   async createUser(
     email: string,
     password: string,
-    name: string,
+    name: string
   ): Promise<number> {
     const owner: typeof ownerTable.$inferInsert = {
       name,
@@ -91,13 +91,16 @@ export class AuthServiceWithPG implements AuthService {
       throw new Error("Invalid password");
     }
 
-    const token = jwt.sign({ sub: owner.id }, process.env.JWT_SECRET_KEY || "81fee6c53cb1546d6a80"); // FIXME: create an abstraction to the envs and add a expiration time
+    const token = jwt.sign(
+      { sub: owner.id },
+      process.env.JWT_SECRET_KEY || "81fee6c53cb1546d6a80"
+    ); // FIXME: create an abstraction to the envs and add a expiration time
 
     return token;
   }
 
   async getOwnerProfile(
-    ownerId: number,
+    ownerId: number
   ): Promise<{ id: number; name: string; email: string } | null> {
     const ownerResult = await this.db
       .select({
@@ -117,13 +120,14 @@ export class AuthServiceWithPG implements AuthService {
 }
 
 export class MockAuthService implements AuthService {
-  users: Map<string, { password: string; name: string; id: number }> = new Map();
+  users: Map<string, { password: string; name: string; id: number }> =
+    new Map();
   private currentId = 321;
 
   async createUser(
     email: string,
     password: string,
-    name: string,
+    name: string
   ): Promise<number> {
     if (this.users.has(email)) {
       throw new Error("User already exists");
@@ -146,7 +150,7 @@ export class MockAuthService implements AuthService {
   }
 
   async getOwnerProfile(
-    ownerId: number,
+    ownerId: number
   ): Promise<{ id: number; name: string; email: string } | null> {
     for (const [email, userData] of this.users.entries()) {
       if (userData.id === ownerId) {

@@ -2,12 +2,11 @@ import express from "express";
 import cors from "cors";
 import { authorize } from "../controllers/auth";
 import { createOwner, getOwnerProfile } from "../controllers/owner";
-import {createPet} from "../controllers/pet";
+import { createPet } from "../controllers/pet";
 import { getPetsByOwnerId } from "../controllers/pet";
 import { getAPetByPetId } from "../controllers/pet";
-import { deletePetById} from "../controllers/pet";
+import { deletePetById } from "../controllers/pet";
 import { authenticateToken } from "./auth";
-
 
 export const app = express();
 

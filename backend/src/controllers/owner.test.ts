@@ -72,21 +72,17 @@ describe("Owner related tests", () => {
   describe("GET /api/v1/owner/profile", () => {
     it("Should return owner profile when authenticated with valid token", async () => {
       // Create a user first
-      await request(app)
-        .post("/api/v1/owner")
-        .send({
-          email: "profile@test.com",
-          password: "password123",
-          name: "Profile User",
-        });
+      await request(app).post("/api/v1/owner").send({
+        email: "profile@test.com",
+        password: "password123",
+        name: "Profile User",
+      });
 
       // Login to get token
-      const loginResponse = await request(app)
-        .post("/api/v1/authorize")
-        .send({
-          email: "profile@test.com",
-          password: "password123",
-        });
+      const loginResponse = await request(app).post("/api/v1/authorize").send({
+        email: "profile@test.com",
+        password: "password123",
+      });
 
       const token = loginResponse.body.token;
 

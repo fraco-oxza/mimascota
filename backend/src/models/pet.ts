@@ -19,11 +19,13 @@ export const petTypeEnum = pgEnum("pet_type", [
   "OTHER",
 ]);
 
-petTypeEnum.enumValues
+petTypeEnum.enumValues;
 
 export const petTable = pgTable("pet", {
   id: integer().primaryKey().generatedByDefaultAsIdentity(),
-  ownerId: integer().notNull().references(() => ownerTable.id),
+  ownerId: integer()
+    .notNull()
+    .references(() => ownerTable.id),
   name: text().notNull(),
   birthday: date(),
   petType: petTypeEnum().notNull().default("OTHER"),
@@ -32,4 +34,3 @@ export const petTable = pgTable("pet", {
   chipNumber: text(),
   photo: text(),
 });
-

@@ -12,7 +12,7 @@ migrate(db, { migrationsFolder: "./drizzle" }).then(
   (err) => {
     console.error(err);
     process.exit(1);
-  },
+  }
 );
 
 app.locals.authService = new AuthServiceWithPG(db); // Caso real

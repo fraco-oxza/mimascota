@@ -11,7 +11,7 @@ describe.skip("Auth service related tests", () => {
     const ownerId = await authService.createUser(
       "macarena@gmail.com",
       "hola1234",
-      "Macarena",
+      "Macarena"
     );
 
     const owner = await db

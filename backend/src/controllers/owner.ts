@@ -4,11 +4,13 @@ import { app } from "../services/app";
 
 export async function createOwner(
   request: express.Request,
-  response: express.Response,
+  response: express.Response
 ) {
   const { email, password, name } = await request.body;
   if (!email || !password || !name) {
-    response.status(400).json({error: "Email, password and name is required"});
+    response
+      .status(400)
+      .json({ error: "Email, password and name is required" });
     return;
   }
 
@@ -27,18 +29,19 @@ export async function createOwner(
 
 export async function getOwnerProfile(
   request: express.Request,
-  response: express.Response,
+  response: express.Response
 ) {
   try {
     const ownerId = request.user?.id;
-    
+
     if (!ownerId) {
       response.status(401).json({ error: "User not authenticated" });
       return;
     }
 
-    const ownerProfile = await request.app.locals.authService.getOwnerProfile(ownerId);
-    
+    const ownerProfile =
+      await request.app.locals.authService.getOwnerProfile(ownerId);
+
     if (!ownerProfile) {
       response.status(404).json({ error: "Owner not found" });
       return;
@@ -50,4 +53,3 @@ export async function getOwnerProfile(
     response.status(500).json({ error: "Internal server error" });
   }
 }
-
