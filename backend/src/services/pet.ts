@@ -1,5 +1,4 @@
 import { petTable,petTypeEnum } from "../models/pet";
-import { ownerTable } from "../models/owner";
 import { NodePgDatabase } from "drizzle-orm/node-postgres/driver";
 import { eq, and } from "drizzle-orm";
 
