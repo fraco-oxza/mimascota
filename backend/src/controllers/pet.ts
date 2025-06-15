@@ -1,0 +1,109 @@
+import express from "express";
+import { app } from "../services/app";
+
+
+export async function createPet(
+  request: express.Request,
+  response: express.Response
+): Promise<void> {
+  try {
+    const { ownerId, name, birthday, type, breed, weight,chipNumber, photoUrl } = request.body;
+    
+    if (!name || !birthday || !type || !breed || !weight || !chipNumber || !photoUrl) {
+      response.status(400).json({ error: "All fields are required" });
+      return;
+    }
+
+    const id = await app.locals.petService.createPet(
+      ownerId,
+      name,
+      birthday,
+      type,
+      breed,
+      weight,
+      chipNumber,
+      photoUrl
+    );
+
+    response.status(200).json({
+      id,
+      ownerId,
+      name,
+      birthday,
+      type,
+      breed,
+      weight,
+      chipNumber,
+      photoUrl,
+    });
+  } catch (err: any) {
+    if (err.message === "Pet already exists") {
+      response.status(400).json({ error: err.message });
+    } else {
+      console.error("Error creating pet:", err);
+      response.status(500).json({ error: "Internal server error" });
+    }
+  }
+}
+
+export async function getPetsByOwnerId(
+  request: express.Request,
+  response: express.Response,
+): Promise<void> {
+  const { ownerId } = request.params;
+  if (!ownerId) {
+    response.status(400).json({ error: "Owner ID is required" });
+    return;
+  }
+  try {
+    const pets = await app.locals.petService.getPetsByOwnerId(Number(ownerId));
+    response.status(200).json(pets);
+  } catch (err: any) {
+    console.error("Error fetching pets:", err);
+    response.status(500).json({ error: "Internal server error" });
+  }
+}
+
+//solo una mascota
+export async function getAPetByPetId(
+  request: express.Request,
+  response: express.Response,
+):  Promise<void> {
+  const {petId} = request.params;
+  if(petId===null){
+    response.status(400).json({ error: "Pet ID is required"});
+    return;
+  }
+  try{
+    const pet =await app.locals.petService.getAPetByPetId(Number(petId));
+    response.status(200).json(pet);
+  }catch(err: any){
+    console.error("Error fetching a pet", err);
+    if (err.message === "Pet not found") {
+      response.status(404).json({ error: "Pet not found" });
+    } else {
+      response.status(500).json({ error: "Internal server error" });
+    }
+  }
+}
+export async function deletePetById(
+    request: express.Request,
+    response: express.Response
+  ): Promise<void> {
+  const {petId}=request.params;
+  if(petId === null){
+    response.status(400).json({ error: "Pet ID is required"});
+    return;
+  }
+  try{
+    const pet =await app.locals.petService.deletePetById(Number(petId));
+    response.status(200).json(pet);
+  }catch(err: any){
+    console.error("Error deletenig pet", err);
+    if (err.message === "Pet not found") {
+      response.status(404).json({ error: "Pet not found" });
+    } else {
+      response.status(500).json({ error: "Internal server error" });
+    }
+  }
+}

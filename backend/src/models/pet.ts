@@ -23,6 +23,7 @@ petTypeEnum.enumValues
 
 export const petTable = pgTable("pet", {
   id: integer().primaryKey().generatedByDefaultAsIdentity(),
+  ownerId: integer().notNull(),
   name: text().notNull(),
   birthday: date(),
   petType: petTypeEnum().notNull().default("OTHER"),
@@ -37,7 +38,7 @@ export const petOwnerTable = pgTable(
   {
     petId: integer()
       .notNull()
-      .references(() => petTable.id, { onDelete: "cascade" }),
+      .references(() => petTable.ownerId, { onDelete: "cascade" }),
     ownerId: integer()
       .notNull()
       .references(() => ownerTable.id, { onDelete: "cascade" }),
