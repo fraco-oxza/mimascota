@@ -127,14 +127,25 @@ describe("GET /api/v1/pets", () => {
 
 });
 describe("get a pet by ID", ()=>{
-    it("GET api/vi/pet/id > should return one pet for a given ID", async ()=>{
+    it("GET api/vi/pet/ownerId/pet/petId > should return one pet for a given ID", async ()=>{
+        const mockPetService = new MockPetService();
+        const petId1=await mockPetService.createPet(321, "Firulais", new Date("2020-01-01"), "DOG", "Labrador", 20, "1234567890", "http://example.com/firulais.jpg");
+        const petId2=await mockPetService.createPet(321, "Milo", new Date("2021-02-15"), "CAT", "Siamese", 2, "456", "http://example.com/milo.jpg");
+        app.locals.petService=mockPetService;
+        const response = await request(app)
+        .get(`/api/v1/pets/321/pet/${petId2}`)  
+        .expect(200)
+        .expect("Content-Type", /json/);
+
+    })
+    it("GET api/vi/pet/ownerId/pet/ > should return error", async ()=>{
         const mockPetService = new MockPetService();
         await mockPetService.createPet(321, "Firulais", new Date("2020-01-01"), "DOG", "Labrador", 20, "1234567890", "http://example.com/firulais.jpg");
         await mockPetService.createPet(321, "Milo", new Date("2021-02-15"), "CAT", "Siamese", 2, "456", "http://example.com/milo.jpg");
         app.locals.petService=mockPetService;
         const response=await request(app)
-        .get("/api/v1/pets/321/1")
-        .expect(200)
+        .get("/api/v1/pets/321/pet/555")
+        .expect(404)
         .expect("Content-Type", /json/);
     })
     
@@ -145,7 +156,7 @@ describe("delete pet by ID",()=>{
             const petId =await mockPetService.createPet(321, "Milo", new Date("2021-02-15"), "CAT", "Siamese", 2, "456", "http://example.com/milo.jpg");
             app.locals.petService=mockPetService;
             const response = await request(app)
-            .delete(`/api/v1/pets/${petId}`)
+            .delete(`/api/v1/pets/321/pet/${petId}`)
             .expect(200)
             .expect("Content-Type", /json/);
 
@@ -155,7 +166,7 @@ describe("delete pet by ID",()=>{
         app.locals.petService = mockPetService;
 
         const response = await request(app)
-        .delete("/api/v1/pets/999") 
+        .delete("/api/v1/pets/321/pet/999") 
         .expect(404)
         .expect("Content-Type", /json/);
 
