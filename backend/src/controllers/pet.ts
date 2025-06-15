@@ -17,16 +17,13 @@ export async function createPet(
       photoUrl,
     } = request.body;
 
-    if (
-      !name ||
-      !birthday ||
-      !type ||
-      !breed ||
-      !weight ||
-      !chipNumber ||
-      !photoUrl
-    ) {
-      response.status(400).json({ error: "All fields are required" });
+    if (!name || !type) {
+      response.status(400).json({ error: "name and type field are required" });
+      return;
+    }
+
+    if (ownerId != request.user?.id) {
+      response.status(403).json({ error: "Unauthorized" });
       return;
     }
 

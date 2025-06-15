@@ -5,7 +5,6 @@ import {
   text,
   date,
   pgEnum,
-  primaryKey,
 } from "drizzle-orm/pg-core";
 import { ownerTable } from "./owner";
 
@@ -31,6 +30,6 @@ export const petTable = pgTable("pet", {
   petType: petTypeEnum().notNull().default("OTHER"),
   breed: text(),
   weight: doublePrecision(),
-  chipNumber: text(),
+  chipNumber: text().unique(),
   photo: text(),
 });

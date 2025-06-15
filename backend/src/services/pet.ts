@@ -27,37 +27,38 @@ export class PetServiceWithPG implements PetService {
   async createPet(
     ownerId: number,
     name: string,
-    birthday: Date,
+    birthday: Date | null,
     type: (typeof petTypeEnum.enumValues)[number],
-    breed: string,
-    weight: number,
-    chipNumber: string,
-    photoUrl: string
+    breed: string | null,
+    weight: number | null,
+    chipNumber: string | null,
+    photoUrl: string | null
   ): Promise<number> {
-    const existingPet = await this.db
-      .select()
-      .from(petTable)
-      .where(and(eq(petTable.name, name), eq(petTable.chipNumber, chipNumber)))
-      .limit(1);
+    try {
+      const pet: typeof petTable.$inferInsert = {
+        ownerId,
+        name,
+        birthday: birthday?.toISOString(),
+        petType: type,
+        breed,
+        weight,
+        chipNumber,
+        photo: photoUrl,
+      };
 
-    if (existingPet.length > 0) {
-      throw new Error("Pet already exists");
+      const petId = await this.db
+        .insert(petTable)
+        .values(pet)
+        .returning({ insertedId: petTable.id });
+      return petId[0].insertedId;
+    } catch (error: any) {
+      if (error.code === "23505") {
+        throw new Error("Pet already exists");
+      } else {
+        console.error("Error creating pet:", error);
+        throw new Error("Internal server error");
+      }
     }
-    const pet: typeof petTable.$inferInsert = {
-      ownerId,
-      name,
-      birthday: birthday.toISOString(),
-      petType: type,
-      breed,
-      weight,
-      chipNumber,
-      photo: photoUrl,
-    };
-    const petId = await this.db
-      .insert(petTable)
-      .values(pet)
-      .returning({ insertedId: petTable.id });
-    return petId[0].insertedId;
   }
   async getPetsByOwnerId(
     ownerId: number
