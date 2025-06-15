@@ -16,7 +16,7 @@ app.use(express.json());
 app.post("/api/v1/authorize", authorize);
 app.post("/api/v1/owner", createOwner);
 app.get("/api/v1/owner/profile", authenticateToken, getOwnerProfile);
-app.post("/api/v1/pet", createPet);
+app.post("/api/v1/pet", authenticateToken, createPet);
 app.get("/api/v1/pets/:ownerId", getPetsByOwnerId);
 app.get("/api/v1/pets/:ownerId/pet/:petId", getAPetByPetId);
 app.delete("/api/v1/pets/:ownerId/pet/:petId", deletePetById);

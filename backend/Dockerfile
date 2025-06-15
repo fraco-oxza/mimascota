@@ -4,11 +4,10 @@ USER node
 
 WORKDIR /app
 COPY package.json ./
+RUN npm config set loglevel verbose
 RUN npm install
 
 COPY --chown=node:node . /app
-
-# RUN npm run generate-schema 
 
 CMD ["npm","run", "dev"]
 
