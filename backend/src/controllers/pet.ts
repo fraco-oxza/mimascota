@@ -76,6 +76,10 @@ export async function getAPetByPetId(
   }
   try{
     const pet =await app.locals.petService.getAPetByPetId(Number(petId));
+    if (!pet) {
+      response.status(404).json({ error: "Pet not found" });
+      return;
+    }
     response.status(200).json(pet);
   }catch(err: any){
     console.error("Error fetching a pet", err);
@@ -97,6 +101,10 @@ export async function deletePetById(
   }
   try{
     const pet =await app.locals.petService.deletePetById(Number(petId));
+    if (pet===false) {
+      response.status(404).json({ error: "Pet not found" });
+      return;
+    }
     response.status(200).json(pet);
   }catch(err: any){
     console.error("Error deletenig pet", err);

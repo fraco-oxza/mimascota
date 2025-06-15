@@ -6,7 +6,7 @@ export interface PetService {
     createPet(ownerId: number, name: string, birthday: Date, type: (typeof petTypeEnum.enumValues)[number], breed:string, weight: number,chipNumber: string, photoUrl:string): Promise<number>;
     getPetsByOwnerId(ownerId: number): Promise<typeof petTable.$inferSelect[]>;
     getAPetByPetId(petId: number): Promise<typeof petTable.$inferSelect | null>;
-    deletePetById(petId: number): Promise<void>
+    deletePetById(petId: number): Promise<boolean>;
 }
 
 export class PetServiceWithPG implements PetService{
@@ -78,7 +78,7 @@ export class PetServiceWithPG implements PetService{
             throw new Error("Pet not found");
           }
     }
-    async deletePetById(petId: number): Promise<void> {
+    async deletePetById(petId: number): Promise<boolean> {
         const pet = await this.db
         .select()
         .from(petTable)
@@ -87,12 +87,14 @@ export class PetServiceWithPG implements PetService{
         )
         .limit(1);
         if(pet.length === 0){
-          throw new Error("Pet not found");
+          return false;
         }
         await this.db
         .delete(petTable)
         .where(eq(petTable.id,petId));
+        return true;
     }
+  
 }
 export class MockPetService implements PetService {
   pets: Map<number, {
@@ -163,11 +165,13 @@ export class MockPetService implements PetService {
       photo: pet.photoUrl,
     };
   }
-  async deletePetById(petId: number): Promise<void> {
+
+  async deletePetById(petId: number): Promise<boolean> {
     if (!this.pets.has(petId)) {
-      throw new Error("Pet not found");
+      return false;
     }
     this.pets.delete(petId); 
+    return true;
   }
 }
 

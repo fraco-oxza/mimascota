@@ -18,4 +18,4 @@ app.post("/api/v1/owner", createOwner);
 app.post("/api/v1/pet", createPet);
 app.get("/api/v1/pets/:ownerId", getPetsByOwnerId);
 app.get("/api/v1/pets/:ownerId/pet/:petId", getAPetByPetId);
-app.delete("/api/v1/pets/:petId", deletePetById);
+app.delete("/api/v1/pets/:ownerId/pet/:petId", deletePetById);
