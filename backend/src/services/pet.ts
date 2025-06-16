@@ -27,7 +27,7 @@ export class PetServiceWithPG implements PetService {
   async createPet(
     ownerId: number,
     name: string,
-    birthday: Date,
+    birthday: Date | null,
     type: (typeof petTypeEnum.enumValues)[number],
     breed: string,
     weight: number,
@@ -46,7 +46,7 @@ export class PetServiceWithPG implements PetService {
     const pet: typeof petTable.$inferInsert = {
       ownerId,
       name,
-      birthday: birthday.toISOString(),
+      birthday: birthday?.toISOString(),
       petType: type,
       breed,
       weight,
