@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { router } from 'expo-router';
+import { Link, router } from 'expo-router';
 import React, { useState } from 'react';
 import DefaultLayout from '@/components/ui/DefaultLayout';
 import GradientText from '@/components/ui/GradientText';
@@ -80,7 +80,7 @@ export default function LoginScreen() {
 
         <RegisterText />
       </View>
-
+      <Link href={'/'}>Ir a home</Link>
     </DefaultLayout>
   );
 }

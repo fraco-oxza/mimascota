@@ -18,6 +18,11 @@ export const COLORS = {
   labelText: '#767676',
   gray: '#6D6D6D',
   transparent: 'transparent',
+  foodText: '#af8a4b',
+  eventText: '#A052B0',
+  healthContainer: '#F8D2D2',
+  ShowerContainer: '#D2EBFB',
+  rideContainer: '#CFF8D2',
 };
 
 export const MISC = {

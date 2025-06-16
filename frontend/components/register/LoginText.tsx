@@ -13,21 +13,19 @@ export default function LoginText() {
   );
 }
 
-const styles = StyleSheet.create(
-  {
-    accent: {
-      color: COLORS.primary,
-      fontWeight: 500,
-    },
-    text: {
-      textAlign: 'center',
-      fontSize: MISC.midFontSize,
-      color: COLORS.placeHolderText,
-    },
-    container: {
-      padding: 10,
-      marginTop: 'auto',
-      height: 'auto',
-    },
+const styles = StyleSheet.create({
+  accent: {
+    color: COLORS.primary,
+    fontWeight: 500,
   },
-);
+  text: {
+    textAlign: 'center',
+    fontSize: MISC.midFontSize,
+    color: COLORS.placeHolderText,
+  },
+  container: {
+    padding: 10,
+    marginTop: 'auto',
+    height: 'auto',
+  },
+});

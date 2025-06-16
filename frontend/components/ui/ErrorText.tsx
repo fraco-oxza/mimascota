@@ -9,7 +9,9 @@ interface Props {
 export default function ErrorText({ message, testId }: Props) {
   return (
     <View style={styles.container}>
-      <Text style={styles.text} testID={testId}>{message}</Text>
+      <Text style={styles.text} testID={testId}>
+        {message}
+      </Text>
     </View>
   );
 }

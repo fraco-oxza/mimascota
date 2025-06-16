@@ -8,7 +8,10 @@ import DateField from '@/components/ui/DateInputField';
 import ImagePicker from '@/components/pet-register/PetImagePicker';
 import TextButton from '@/components/ui/TextButton';
 import { useFocusEffect } from 'expo-router';
-import { FirstStepPetRegisterSchema, SecondStepPetRegisterSchema } from '@/constants/schemas';
+import {
+  FirstStepPetRegisterSchema,
+  SecondStepPetRegisterSchema,
+} from '@/constants/schemas';
 import PetTypeInput from '@/components/pet-register/PetTypeInput';
 
 export default function PetRegisterScreen() {
@@ -112,8 +115,7 @@ export default function PetRegisterScreen() {
     <DefaultLayout>
       <PetRegisterHeader text={'Añadir nueva mascota'} />
       <View style={[LIB.container, LIB.shadow, styles.form]}>
-
-        {!secondRegisterStep ?
+        {!secondRegisterStep ? (
           <>
             <ImagePicker setValue={setImage} value={image} />
             <InputField
@@ -142,7 +144,7 @@ export default function PetRegisterScreen() {
               variant={'secondary'}
             />
           </>
-          :
+        ) : (
           <>
             <InputField
               label={'Número de microchip'}
@@ -178,7 +180,7 @@ export default function PetRegisterScreen() {
               variant={'secondary'}
             />
           </>
-        }
+        )}
       </View>
     </DefaultLayout>
   );
