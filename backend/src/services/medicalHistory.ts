@@ -1,11 +1,14 @@
 import { petMedicalHistoryTable } from "../models/medicalHistory";
+import {petTable} from "../models/pet"
 import { NodePgDatabase } from "drizzle-orm/node-postgres/driver";
-import { eq, and } from "drizzle-orm";
+import {MockPetService} from "../services/pet"
+import { eq} from "drizzle-orm";
 
 export interface medicalHistory{
     createMedicalRegister(petId:number, nombre:string, tipo: string, visitDate: Date, detalles: string):Promise<number>;
     getMedicalHistoryByPetId(petId:number):Promise<typeof petMedicalHistoryTable.$inferSelect[] | null>;
     getOneMedicalHistory(id:number): Promise<typeof petMedicalHistoryTable.$inferSelect | null>;
+    getAPet(id: number): Promise<typeof petTable.$inferSelect | null>;
 }
 
 export class medicalHistoryWithPG implements medicalHistory{
@@ -54,9 +57,26 @@ export class medicalHistoryWithPG implements medicalHistory{
         .where(eq(petMedicalHistoryTable.id,id))
         return medicalHistory[0];
     }
+    async getAPet(id: number): Promise<typeof petTable.$inferSelect | null> {
+        const pet = await this.db
+            .select()
+            .from(petTable)
+            .where(eq(petTable.id, id))
+            .limit(1);
+        if (pet.length > 0) {
+            return pet[0];
+        } else {
+            throw new Error("Pet not found");
+        }
+    }
 }
 
-export class mockMedicalHistoryWithPG implements medicalHistory{
+export class MockMedicalHistory implements medicalHistory{
+    private petService: MockPetService;
+    private counter = 1;
+    constructor(petService: MockPetService) {
+        this.petService = petService;
+    }
     private registers: Map<
     number,
     {
@@ -67,7 +87,6 @@ export class mockMedicalHistoryWithPG implements medicalHistory{
         detalles:string
     }
     > = new Map();
-    private counter = 1;
     async createMedicalRegister(petId:number,
         nombre: string,      
         tipo: string,   
@@ -88,15 +107,11 @@ export class mockMedicalHistoryWithPG implements medicalHistory{
         });
         return id;
     }
-    async getMedicalHistoryByPetId(petId: number):Promise<typeof petMedicalHistoryTable.$inferSelect[] | null> {
-        const register = this.registers.get(petId);
-        if (!register) {
-            return null;
-        }
-        const listOfRegisters = [];
-        for (const [id, register] of this.registers.entries()) {
-            if (register.petId === petId) {
-                listOfRegisters.push({
+    async getMedicalHistoryByPetId(petId: number): Promise<typeof petMedicalHistoryTable.$inferSelect[] | null> {
+    const listOfRegisters = [];
+    for (const [id, register] of this.registers.entries()) {
+        if (register.petId === petId) {
+            listOfRegisters.push({
                 id,
                 petId: register.petId,
                 nombre: register.nombre ?? null,
@@ -106,11 +121,12 @@ export class mockMedicalHistoryWithPG implements medicalHistory{
                     : new Date(register.visitDate)
                 ).toISOString(),
                 detalles: register.detalles ?? null
-                });
-            }
+            });
         }
-        return listOfRegisters;
     }
+    return listOfRegisters.length > 0 ? listOfRegisters : null;
+}
+
     async getOneMedicalHistory(id: number): Promise<typeof petMedicalHistoryTable.$inferSelect | null> {
         const register = this.registers.get(id);
         if (!register) {
@@ -126,6 +142,27 @@ export class mockMedicalHistoryWithPG implements medicalHistory{
                 : new Date(register.visitDate)
             ).toISOString(),
             detalles: register.detalles ?? null
+        };
+    }
+    async getAPet(id: number): Promise<typeof petTable.$inferSelect | null> {
+        const pets = this.petService._getInternalPetsMap();
+        const pet = pets.get(id);
+        if (!pet) {
+        return null;
+        }
+        return {
+        id: id,
+        ownerId: pet.ownerId,
+        name: pet.name,
+        birthday: (pet.birthday instanceof Date
+            ? pet.birthday
+            : new Date(pet.birthday)
+        ).toISOString(),
+        petType: pet.type,
+        breed: pet.breed,
+        weight: pet.weight,
+        chipNumber: pet.chipNumber,
+        photo: pet.photoUrl,
         };
     }
 }

@@ -7,7 +7,9 @@ import { getPetsByOwnerId } from "../controllers/pet";
 import { getAPetByPetId } from "../controllers/pet";
 import { deletePetById } from "../controllers/pet";
 import { authenticateToken } from "./auth";
-
+import{createMedicalRegister} from "../controllers/medicalHistory"
+import{getMedicalHistoryByPetId} from "../controllers/medicalHistory"
+import{getOneMedicalHistory} from "../controllers/medicalHistory"
 export const app = express();
 
 app.use(cors());
@@ -21,3 +23,6 @@ app.post("/api/v1/pet", authenticateToken, createPet);
 app.get("/api/v1/pets/:ownerId", authenticateToken, getPetsByOwnerId);
 app.get("/api/v1/pet/:petId", authenticateToken, getAPetByPetId);
 app.delete("/api/v1/pet/:petId", authenticateToken, deletePetById);
+app.post("/api/v1/register", authenticateToken, createMedicalRegister);
+app.get("/api/v1/registers/:petId", authenticateToken, getMedicalHistoryByPetId);
+app.get("/api/v1/register/:petId/:registerId", authenticateToken, getOneMedicalHistory);

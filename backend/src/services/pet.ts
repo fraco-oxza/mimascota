@@ -3,7 +3,6 @@ import { NodePgDatabase } from "drizzle-orm/node-postgres/driver";
 import { eq, and } from "drizzle-orm";
 
 export interface PetService {
-  getPetById(arg0: number): unknown;
   createPet(
     ownerId: number,
     name: string,
@@ -115,7 +114,9 @@ export class MockPetService implements PetService {
     }
   > = new Map();
   private counter = 1;
-
+  public _getInternalPetsMap() {
+    return this.pets;
+  }
   async createPet(
     ownerId: number,
     name: string,

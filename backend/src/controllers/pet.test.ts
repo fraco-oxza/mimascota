@@ -19,6 +19,7 @@ describe("Pet related test", () => {
     token = await mockAuthService.createSession("test@example.com", "password123");
     
     app.locals.authService = mockAuthService;
+    app.locals.petService = mockPetService;
   });
 
   it("Should create a new pet and return the id", async () => {
@@ -39,6 +40,7 @@ describe("Pet related test", () => {
       }),
     };
     app.locals.authService = MockAuthService;
+    app.locals.petService = new MockPetService();
 
     const ownerResponse = await request(app)
       .post("/api/v1/owner")
@@ -73,6 +75,7 @@ describe("Pet related test", () => {
   });
 
   it("Should fail when trying to create a pet without name", async () => {
+    app.locals.petService = new MockPetService();
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
       createSession: jest.fn().mockResolvedValue("mocked-session-token"),
@@ -90,6 +93,7 @@ describe("Pet related test", () => {
       }),
     };
     app.locals.authService = MockAuthService;
+    app.locals.petService = new MockPetService();
 
     const ownerResponse = await request(app)
       .post("/api/v1/owner")
@@ -129,6 +133,8 @@ describe("Pet related test", () => {
   });
 
   it("Should fail when trying to create a pet with an existing name and chipNumber", async () => {
+    app.locals.petService = new MockPetService();
+    app.locals.petService = new MockPetService();
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
       createSession: jest.fn().mockResolvedValue("mocked-session-token"),
@@ -146,6 +152,8 @@ describe("Pet related test", () => {
       }),
     };
     app.locals.authService = MockAuthService;
+    app.locals.petService = new MockPetService();
+
     const ownerResponse = await request(app)
       .post("/api/v1/owner")
       .send({
@@ -207,9 +215,11 @@ describe("GET /api/v1/pets", () => {
     mockPetService = new MockPetService();
     
     app.locals.authService = mockAuthService;
+    app.locals.petService = mockPetService;
   });
 
   it("GET /api/v1/pets › should return all pets for a given owner", async () => {
+    app.locals.petService = new MockPetService();
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
       createSession: jest.fn().mockResolvedValue("mocked-session-token"),
@@ -302,6 +312,7 @@ describe("GET /api/v1/pets", () => {
 });
 describe("get a pet by ID", () => {
   it("GET api/vi/pet/petId > should return one pet for a given ID", async () => {
+    app.locals.petService = new MockPetService();
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
       createSession: jest.fn().mockResolvedValue("mocked-session-token"),
@@ -368,6 +379,7 @@ describe("get a pet by ID", () => {
   });
 
   it("GET api/vi/pet/ownerId/pet/ > should return error", async () => {
+    app.locals.petService = new MockPetService();
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
       createSession: jest.fn().mockResolvedValue("mocked-session-token"),
@@ -441,9 +453,11 @@ describe("delete pet by ID", () => {
     mockPetService = new MockPetService();
     
     app.locals.authService = mockAuthService;
+    app.locals.petService = mockPetService;
   });
 
   it("should delete a pet by ID", async () => {
+    app.locals.petService = new MockPetService();
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
       createSession: jest.fn().mockResolvedValue("mocked-session-token"),
@@ -496,6 +510,7 @@ describe("delete pet by ID", () => {
   });
 
   it("should return an error if the pet does not exist", async () => {
+    app.locals.petService = new MockPetService();
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
       createSession: jest.fn().mockResolvedValue("mocked-session-token"),
