@@ -215,7 +215,6 @@ describe("GET /api/v1/pets", () => {
     mockPetService = new MockPetService();
     
     app.locals.authService = mockAuthService;
-    app.locals.petService = mockPetService;
   });
 
   it("GET /api/v1/pets › should return all pets for a given owner", async () => {
