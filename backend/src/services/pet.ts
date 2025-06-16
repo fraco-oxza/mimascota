@@ -3,6 +3,7 @@ import { NodePgDatabase } from "drizzle-orm/node-postgres/driver";
 import { eq, and } from "drizzle-orm";
 
 export interface PetService {
+  getPetById(arg0: number): unknown;
   createPet(
     ownerId: number,
     name: string,
