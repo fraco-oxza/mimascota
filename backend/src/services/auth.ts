@@ -1,3 +1,4 @@
+/// <reference path="../types/express.d.ts" />
 import argon2 from "argon2";
 import express from "express";
 
