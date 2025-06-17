@@ -7,24 +7,20 @@ export async function createPet(
   response: express.Response
 ): Promise<void> {
   try {
-    const {
-      ownerId,
-      name,
-      birthday,
-      type,
-      breed,
-      weight,
-      chipNumber,
-      photoUrl,
-    } = request.body;
+    const { name, birthday, type, breed, weight, chipNumber, photoUrl } =
+      request.body;
 
-    if (!name || !type) {
-      response.status(400).json({ error: "Name and Type field are required" });
+    const ownerId = request.user?.id;
+
+    if (!ownerId) {
+      response
+        .status(403)
+        .json({ error: "Unauthorized: User ID not found in token" });
       return;
     }
 
-    if (ownerId !== request.user?.id) {
-      response.status(403).json({ error: "Unauthorized" });
+    if (!name || !type) {
+      response.status(400).json({ error: "Name and Type field are required" });
       return;
     }
 

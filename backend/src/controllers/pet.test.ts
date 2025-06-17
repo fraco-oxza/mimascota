@@ -13,11 +13,18 @@ describe("Pet related test", () => {
   beforeEach(async () => {
     mockAuthService = new MockAuthService();
     mockPetService = new MockPetService();
-    
+
     // Create a user and get token
-    await mockAuthService.createUser("test@example.com", "password123", "Test User");
-    token = await mockAuthService.createSession("test@example.com", "password123");
-    
+    await mockAuthService.createUser(
+      "test@example.com",
+      "password123",
+      "Test User"
+    );
+    token = await mockAuthService.createSession(
+      "test@example.com",
+      "password123"
+    );
+
     app.locals.authService = mockAuthService;
     app.locals.petService = mockPetService;
   });
@@ -26,13 +33,11 @@ describe("Pet related test", () => {
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
       createSession: jest.fn().mockResolvedValue("mocked-session-token"),
-      getOwnerProfile: jest
-        .fn()
-        .mockResolvedValue({
-          id: 321,
-          name: "Test Owner",
-          email: "testowner@gmail.com",
-        }),
+      getOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
       updateOwnerProfile: jest.fn().mockResolvedValue({
         id: 321,
         name: "Test Owner",
@@ -61,7 +66,6 @@ describe("Pet related test", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
@@ -79,13 +83,11 @@ describe("Pet related test", () => {
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
       createSession: jest.fn().mockResolvedValue("mocked-session-token"),
-      getOwnerProfile: jest
-        .fn()
-        .mockResolvedValue({
-          id: 321,
-          name: "Test Owner",
-          email: "testowner@gmail.com",
-        }),
+      getOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
       updateOwnerProfile: jest.fn().mockResolvedValue({
         id: 321,
         name: "Test Owner",
@@ -113,7 +115,6 @@ describe("Pet related test", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        onwerId: ownerId,
         name: "",
         birthday: "2020-01-01",
         type: "DOG",
@@ -138,13 +139,11 @@ describe("Pet related test", () => {
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
       createSession: jest.fn().mockResolvedValue("mocked-session-token"),
-      getOwnerProfile: jest
-        .fn()
-        .mockResolvedValue({
-          id: 321,
-          name: "Test Owner",
-          email: "testowner@gmail.com",
-        }),
+      getOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
       updateOwnerProfile: jest.fn().mockResolvedValue({
         id: 321,
         name: "Test Owner",
@@ -172,7 +171,6 @@ describe("Pet related test", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
@@ -186,7 +184,6 @@ describe("Pet related test", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
@@ -213,7 +210,7 @@ describe("GET /api/v1/pets", () => {
   beforeEach(() => {
     mockAuthService = new MockAuthService();
     mockPetService = new MockPetService();
-    
+
     app.locals.authService = mockAuthService;
   });
 
@@ -222,13 +219,11 @@ describe("GET /api/v1/pets", () => {
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
       createSession: jest.fn().mockResolvedValue("mocked-session-token"),
-      getOwnerProfile: jest
-        .fn()
-        .mockResolvedValue({
-          id: 321,
-          name: "Test Owner",
-          email: "testowner@gmail.com",
-        }),
+      getOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
       updateOwnerProfile: jest.fn().mockResolvedValue({
         id: 321,
         name: "Test Owner",
@@ -254,7 +249,6 @@ describe("GET /api/v1/pets", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
@@ -267,7 +261,6 @@ describe("GET /api/v1/pets", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Milo",
         birthday: "2021-02-15",
         type: "CAT",
@@ -315,13 +308,11 @@ describe("get a pet by ID", () => {
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
       createSession: jest.fn().mockResolvedValue("mocked-session-token"),
-      getOwnerProfile: jest
-        .fn()
-        .mockResolvedValue({
-          id: 321,
-          name: "Test Owner",
-          email: "testowner@gmail.com",
-        }),
+      getOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
       updateOwnerProfile: jest.fn().mockResolvedValue({
         id: 321,
         name: "Test Owner",
@@ -347,7 +338,6 @@ describe("get a pet by ID", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
@@ -360,7 +350,6 @@ describe("get a pet by ID", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Buddy",
         birthday: "2021-02-15",
         type: "DOG",
@@ -382,13 +371,11 @@ describe("get a pet by ID", () => {
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
       createSession: jest.fn().mockResolvedValue("mocked-session-token"),
-      getOwnerProfile: jest
-        .fn()
-        .mockResolvedValue({
-          id: 321,
-          name: "Test Owner",
-          email: "testowner@gmail.com",
-        }),
+      getOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
       updateOwnerProfile: jest.fn().mockResolvedValue({
         id: 321,
         name: "Test Owner",
@@ -414,7 +401,6 @@ describe("get a pet by ID", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
@@ -427,7 +413,6 @@ describe("get a pet by ID", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Milo",
         birthday: "2021-02-15",
         type: "CAT",
@@ -450,7 +435,7 @@ describe("delete pet by ID", () => {
   beforeEach(() => {
     mockAuthService = new MockAuthService();
     mockPetService = new MockPetService();
-    
+
     app.locals.authService = mockAuthService;
     app.locals.petService = mockPetService;
   });
@@ -460,13 +445,11 @@ describe("delete pet by ID", () => {
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
       createSession: jest.fn().mockResolvedValue("mocked-session-token"),
-      getOwnerProfile: jest
-        .fn()
-        .mockResolvedValue({
-          id: 321,
-          name: "Test Owner",
-          email: "testowner@gmail.com",
-        }),
+      getOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
       updateOwnerProfile: jest.fn().mockResolvedValue({
         id: 321,
         name: "Test Owner",
@@ -492,7 +475,6 @@ describe("delete pet by ID", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
@@ -513,13 +495,11 @@ describe("delete pet by ID", () => {
     const MockAuthService = {
       createUser: jest.fn().mockResolvedValue(1),
       createSession: jest.fn().mockResolvedValue("mocked-session-token"),
-      getOwnerProfile: jest
-        .fn()
-        .mockResolvedValue({
-          id: 321,
-          name: "Test Owner",
-          email: "testowner@gmail.com",
-        }),
+      getOwnerProfile: jest.fn().mockResolvedValue({
+        id: 321,
+        name: "Test Owner",
+        email: "testowner@gmail.com",
+      }),
       updateOwnerProfile: jest.fn().mockResolvedValue({
         id: 321,
         name: "Test Owner",
@@ -545,7 +525,6 @@ describe("delete pet by ID", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
