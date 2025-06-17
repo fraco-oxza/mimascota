@@ -7,18 +7,9 @@ export async function createPet(
   response: express.Response
 ): Promise<void> {
   try {
-    const {
-      // ownerId, <--- Remove this
-      name,
-      birthday,
-      type,
-      breed,
-      weight,
-      chipNumber,
-      photoUrl,
-    } = request.body;
+    const { name, birthday, type, breed, weight, chipNumber, photoUrl } =
+      request.body;
 
-    // The new ownerId
     const ownerId = request.user?.id;
 
     if (!ownerId) {
@@ -33,14 +24,8 @@ export async function createPet(
       return;
     }
 
-    // Remove this block:
-    // if (ownerId !== request.user?.id) {
-    //   response.status(403).json({ error: "Unauthorized" });
-    //   return;
-    // }
-
     const id = await app.locals.petService.createPet(
-      ownerId, // Use the ownerId from token
+      ownerId,
       name,
       birthday,
       type,
@@ -52,7 +37,7 @@ export async function createPet(
 
     response.status(200).json({
       id,
-      ownerId, // Use ownerId from token here as well
+      ownerId,
       name,
       birthday,
       type,
