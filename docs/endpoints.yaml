@@ -24,7 +24,7 @@ paths:
                 format: password
                 description: The password of the user
     responses:
-      '200':
+      "200":
         description: Successful response
         content:
           application/json:
@@ -34,7 +34,7 @@ paths:
                 token:
                   type: string
                   description: The JWT token
-      '401':
+      "401":
         description: Unauthorized
         content:
           application/json:
@@ -53,14 +53,14 @@ paths:
 
     post:
       summary: Create a new owner
-  
+
   /api/v1/pets:
     tags:
       - pets
     get:
       summary: Get all pets ids
       responses:
-        '200':
+        "200":
           description: Successful response
           content:
             application/json:
@@ -73,16 +73,10 @@ paths:
         required: true
         content:
           application/json:
-  /api/v1/pet/{id}: 
+  /api/v1/pet/{id}:
     tags:
       - pets
     get:
     delete:
     patch:
     put:
-
-
-    
-
-
-

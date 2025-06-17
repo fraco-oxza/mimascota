@@ -56,7 +56,6 @@ export default function LoginScreen() {
       router.replace({
         pathname: `/`,
       });
-
     } catch (e) {
       showMessage('Algo pasó :$');
     }
@@ -64,19 +63,34 @@ export default function LoginScreen() {
 
   return (
     <DefaultLayout>
-
       <View style={styles.container}>
-        <GradientText colors={[COLORS.primary, COLORS.accent]} style={[LIB.title, styles.title]}>
+        <GradientText
+          colors={[COLORS.primary, COLORS.accent]}
+          style={[LIB.title, styles.title]}>
           MiMascota
         </GradientText>
-        <InputField placeholder={'Ingrese su correo electrónico'} value={email} setValue={setEmail}
-                    errorMsg={emailErrorMsg} />
-        <InputField placeholder={'Ingrese su contraseña'} value={password} setValue={setPassword}
-                    isSecure={true} errorMsg={passwordErrorMsg} />
+        <InputField
+          placeholder={'Ingrese su correo electrónico'}
+          value={email}
+          setValue={setEmail}
+          errorMsg={emailErrorMsg}
+        />
+        <InputField
+          placeholder={'Ingrese su contraseña'}
+          value={password}
+          setValue={setPassword}
+          isSecure={true}
+          errorMsg={passwordErrorMsg}
+        />
 
         <FadingText message={message} isVisible={isVisible} />
 
-        <TextButton text={'Iniciar sesión'} variant={'primary'} onPress={handleLogin} style={styles.button} />
+        <TextButton
+          text={'Iniciar sesión'}
+          variant={'primary'}
+          onPress={handleLogin}
+          style={styles.button}
+        />
 
         <RegisterText />
       </View>
@@ -86,16 +100,15 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-    container: {
-      gap: 10,
-      marginTop: 180,
-      height: '100%',
-    },
-    title: {
-      marginBottom: 20,
-    },
-    button: {
-      marginTop: 20,
-    },
+  container: {
+    gap: 10,
+    marginTop: 180,
+    height: '100%',
   },
-);
+  title: {
+    marginBottom: 20,
+  },
+  button: {
+    marginTop: 20,
+  },
+});

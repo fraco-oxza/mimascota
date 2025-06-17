@@ -1,4 +1,10 @@
-import { StyleSheet, Text, TouchableOpacity, View, ScrollView } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  ScrollView,
+} from 'react-native';
 import React, { useEffect, useState } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { COLORS, LIB, MISC } from '@/constants/styles';
@@ -25,7 +31,7 @@ export default function FeedBlock() {
   useEffect(() => {
     fetchRegisters();
   }, [selectedPetId]);
-//AKI TENGO QUE PENSAR SI AGREGO O NO UNA VENTANA APARTE PARA CREAR ESE REGISTRO O EN VD SOLO UNA VENTANA FLOTANTE
+  //AKI TENGO QUE PENSAR SI AGREGO O NO UNA VENTANA APARTE PARA CREAR ESE REGISTRO O EN VD SOLO UNA VENTANA FLOTANTE
   const goToFeedRegister = () => {
     router.push('/feed-register');
   };
@@ -47,7 +53,9 @@ export default function FeedBlock() {
                 <Text style={styles.label}>{reg.name}</Text>
                 <Text style={styles.time}>{reg.description}</Text>
               </View>
-              <Text style={styles.amount}>{reg.createdAt?.slice(0, 10) ?? 'Sin fecha'}</Text>
+              <Text style={styles.amount}>
+                {reg.createdAt?.slice(0, 10) ?? 'Sin fecha'}
+              </Text>
             </View>
           ))
         ) : (
@@ -74,7 +82,7 @@ const styles = StyleSheet.create({
   title: {
     color: COLORS.foodText,
     fontWeight: 'bold',
-    fontSize: MISC.midFontSize ,
+    fontSize: MISC.midFontSize,
   },
   plusButton: {
     backgroundColor: COLORS.background,

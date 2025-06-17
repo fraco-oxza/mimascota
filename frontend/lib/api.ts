@@ -129,7 +129,11 @@ export async function loginUser(
   return fetchAPI('api/v1/authorize', 'POST', { body });
 }
 
-export async function createUser(email: string, password: string, name: string): Promise<any | null> {
+export async function createUser(
+  email: string,
+  password: string,
+  name: string,
+): Promise<any | null> {
   const body = {
     email,
     password,
@@ -139,12 +143,20 @@ export async function createUser(email: string, password: string, name: string):
   return fetchAPI('api/v1/owner', 'POST', { body });
 }
 
-export async function updateUserProfile(token: string, user: User): Promise<any | null> {
-  return fetchAPI('api/v1/owner/profile', 'PUT', { body: user, headers: createTokenHeader(token) });
+export async function updateUserProfile(
+  token: string,
+  user: User,
+): Promise<any | null> {
+  return fetchAPI('api/v1/owner/profile', 'PUT', {
+    body: user,
+    headers: createTokenHeader(token),
+  });
 }
 
 export async function getUserProfile(token: string): Promise<any | null> {
-  return fetchAPI(`api/v1/owner/profile`, 'GET', { headers: createTokenHeader(token) });
+  return fetchAPI(`api/v1/owner/profile`, 'GET', {
+    headers: createTokenHeader(token),
+  });
 }
 
 function createTokenHeader(token: string) {
@@ -153,8 +165,13 @@ function createTokenHeader(token: string) {
   };
 }
 
-
-export async function addRegister(token: string, name: string, description: string, type: string, petId: number): Promise<any | null> {
+export async function addRegister(
+  token: string,
+  name: string,
+  description: string,
+  type: string,
+  petId: number,
+): Promise<any | null> {
   return fetchAPI(`api/v1/pet/${petId}/register`, 'POST', {
     headers: createTokenHeader(token),
     body: {
@@ -173,8 +190,3 @@ export async function getRegister(
     headers: createTokenHeader(token),
   });
 }
-
-
-
-
-

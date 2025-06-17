@@ -9,12 +9,7 @@ interface Props {
 export default function FadingText({ message, isVisible }: Props) {
   if (!message) return null;
 
-  return (
-    <>
-      {isVisible &&
-        <Text style={styles.text}>{message}</Text>}
-    </>
-  );
+  return <>{isVisible && <Text style={styles.text}>{message}</Text>}</>;
 }
 
 const styles = StyleSheet.create({

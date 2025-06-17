@@ -238,7 +238,7 @@ export class MockAuthService implements AuthService {
       if (this.users.has(updates.email)) {
         throw new Error("Email already exists");
       }
-      
+
       // Remove old email entry and add new one
       this.users.delete(userEmail);
       this.users.set(updates.email, {

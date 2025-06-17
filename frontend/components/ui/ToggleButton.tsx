@@ -9,18 +9,21 @@ interface ButtonProps {
 }
 
 function Button({ onPress, text, isPressed }: ButtonProps) {
-  const buttonStyle = isPressed ?
-    {
-      backgroundColor: COLORS.primary,
-      flex: 1,
-    } : {
-      backgroundColor: COLORS.tertiary,
-      flex: 1,
-    };
+  const buttonStyle = isPressed
+    ? {
+        backgroundColor: COLORS.primary,
+        flex: 1,
+      }
+    : {
+        backgroundColor: COLORS.tertiary,
+        flex: 1,
+      };
 
-  const buttonTextStyle = isPressed ? { color: COLORS.fntOverPrimary } : {
-    color: COLORS.placeHolderText,
-  };
+  const buttonTextStyle = isPressed
+    ? { color: COLORS.fntOverPrimary }
+    : {
+        color: COLORS.placeHolderText,
+      };
 
   return (
     <View style={[styles.container, buttonStyle]}>
@@ -41,7 +44,13 @@ interface Props {
   style?: any;
 }
 
-export default function ToggleButton({ firstOnPress, secondOnPress, firstLabel, secondLabel, style }: Props) {
+export default function ToggleButton({
+  firstOnPress,
+  secondOnPress,
+  firstLabel,
+  secondLabel,
+  style,
+}: Props) {
   const [isFirstPressed, setIsFirstPressed] = useState(true);
 
   const handlePress = (onPress: () => void, isPressed: boolean) => {
@@ -54,9 +63,16 @@ export default function ToggleButton({ firstOnPress, secondOnPress, firstLabel, 
 
   return (
     <View style={[styles.buttonsContainer, style]}>
-      <Button onPress={() => handlePress(firstOnPress, isFirstPressed)} text={firstLabel} isPressed={isFirstPressed} />
-      <Button onPress={() => handlePress(secondOnPress, !isFirstPressed)} text={secondLabel}
-              isPressed={!isFirstPressed} />
+      <Button
+        onPress={() => handlePress(firstOnPress, isFirstPressed)}
+        text={firstLabel}
+        isPressed={isFirstPressed}
+      />
+      <Button
+        onPress={() => handlePress(secondOnPress, !isFirstPressed)}
+        text={secondLabel}
+        isPressed={!isFirstPressed}
+      />
     </View>
   );
 }

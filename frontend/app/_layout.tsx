@@ -35,14 +35,16 @@ export default function RootLayout() {
   }
 
   return (
-    <AuthContext.Provider value={{
-      token: userToken,
-      setToken: setUserToken,
-    }}>
-      <PetContext.Provider value={{
-        selectedPetId,
-        setSelectedPetId,
+    <AuthContext.Provider
+      value={{
+        token: userToken,
+        setToken: setUserToken,
       }}>
+      <PetContext.Provider
+        value={{
+          selectedPetId,
+          setSelectedPetId,
+        }}>
         <Stack>
           <Stack.Screen name="login" options={{ headerShown: false }} />
           <Stack.Screen name="register" options={{ headerShown: false }} />

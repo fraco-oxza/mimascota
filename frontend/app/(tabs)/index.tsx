@@ -31,10 +31,8 @@ export default function HomeScreen() {
   <Link href={'/login'}>Ir a login</Link>
 </View>
 */}
-
     </DefaultLayout>
   );
-
 }
 
 const styles = StyleSheet.create({

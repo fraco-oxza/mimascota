@@ -29,7 +29,8 @@ export default function ProfileScreen() {
   const [emailErrorMsg, setEmailErrorMsg] = useState<string>('');
   const [nameErrorMsg, setNameErrorMsg] = useState<string>('');
   const [passwordErrorMsg, setPasswordErrorMsg] = useState<string>('');
-  const [confirmPasswordErrorMsg, setConfirmPasswordErrorMsg] = useState<string>('');
+  const [confirmPasswordErrorMsg, setConfirmPasswordErrorMsg] =
+    useState<string>('');
 
   const cleanErrors = () => {
     setEmailErrorMsg('');
@@ -58,7 +59,6 @@ export default function ProfileScreen() {
       if (!token) return;
 
       requestUserProfile();
-
     }, [token]),
   );
 
@@ -79,7 +79,7 @@ export default function ProfileScreen() {
       return;
     }
 
-    const body: { name?: string; email?: string; } = {};
+    const body: { name?: string; email?: string } = {};
 
     if (userPrevName != userName) body.name = userName;
     if (userPrevEmail != userEmail) body.email = userEmail;
@@ -108,7 +108,8 @@ export default function ProfileScreen() {
       const errors = validateFields.error.flatten().fieldErrors;
 
       if (errors.newPassword) setPasswordErrorMsg(errors.newPassword[0]);
-      if (errors.confirmPassword) setConfirmPasswordErrorMsg(errors.confirmPassword[0]);
+      if (errors.confirmPassword)
+        setConfirmPasswordErrorMsg(errors.confirmPassword[0]);
 
       return;
     }
@@ -129,7 +130,6 @@ export default function ProfileScreen() {
     setToken('');
   };
 
-
   return (
     <DefaultLayout>
       <TextHeader text={'MiPerfil'} />
@@ -137,42 +137,84 @@ export default function ProfileScreen() {
         <View style={styles.profileCard}>
           <Ionicons name={'person'} color={COLORS.fntOverPrimary} size={64} />
           <View>
-            <Text style={styles.name}>{userPrevName ? userPrevName : 'Nombre usuario'}</Text>
+            <Text style={styles.name}>
+              {userPrevName ? userPrevName : 'Nombre usuario'}
+            </Text>
             <Text style={styles.nameSubtitle}>Dueño de mascota</Text>
           </View>
         </View>
       </GradientBackground>
 
-      <ToggleButton firstOnPress={() => {
-        setUserDataFormIsShown(true);
-      }} secondOnPress={() => {
-        setUserDataFormIsShown(false);
-      }} style={styles.switchButton} firstLabel={'Datos personales'} secondLabel={'Contraseña'} />
+      <ToggleButton
+        firstOnPress={() => {
+          setUserDataFormIsShown(true);
+        }}
+        secondOnPress={() => {
+          setUserDataFormIsShown(false);
+        }}
+        style={styles.switchButton}
+        firstLabel={'Datos personales'}
+        secondLabel={'Contraseña'}
+      />
 
-      {userDataFormIsShown ?
+      {userDataFormIsShown ? (
         <View style={[LIB.container, LIB.shadow, styles.form]}>
-          <InputField label={'Nombre completo'} placeholder={'Tu nombre completo'} value={userName}
-                      setValue={setUserName} errorMsg={nameErrorMsg} />
-          <InputField label={'Correo electrónico'} placeholder={'Tu correo electrónico'} value={userEmail}
-                      setValue={setUserEmail} errorMsg={emailErrorMsg} />
+          <InputField
+            label={'Nombre completo'}
+            placeholder={'Tu nombre completo'}
+            value={userName}
+            setValue={setUserName}
+            errorMsg={nameErrorMsg}
+          />
+          <InputField
+            label={'Correo electrónico'}
+            placeholder={'Tu correo electrónico'}
+            value={userEmail}
+            setValue={setUserEmail}
+            errorMsg={emailErrorMsg}
+          />
 
           <FadingText message={message} isVisible={isVisible} />
-          <TextButton onPress={updateProfile} text={'Guardar cambios'} variant={'primary'} />
+          <TextButton
+            onPress={updateProfile}
+            text={'Guardar cambios'}
+            variant={'primary'}
+          />
         </View>
-        :
+      ) : (
         <View style={[LIB.container, LIB.shadow, styles.form]}>
-          <InputField label={'Nueva contraseña'} placeholder={'Tu nueva contraseña'} value={userNewPassword}
-                      setValue={setUserNewPassword} isSecure={true} errorMsg={passwordErrorMsg} />
-          <InputField label={'Confirma nueva contraseña'} placeholder={'Confirma nueva contraseña'}
-                      value={userConfirmPassword}
-                      setValue={setUserConfirmPassword} isSecure={true} errorMsg={confirmPasswordErrorMsg} />
+          <InputField
+            label={'Nueva contraseña'}
+            placeholder={'Tu nueva contraseña'}
+            value={userNewPassword}
+            setValue={setUserNewPassword}
+            isSecure={true}
+            errorMsg={passwordErrorMsg}
+          />
+          <InputField
+            label={'Confirma nueva contraseña'}
+            placeholder={'Confirma nueva contraseña'}
+            value={userConfirmPassword}
+            setValue={setUserConfirmPassword}
+            isSecure={true}
+            errorMsg={confirmPasswordErrorMsg}
+          />
 
           <FadingText message={message} isVisible={isVisible} />
-          <TextButton onPress={changePassword} text={'Cambiar contraseña'} variant={'primary'} />
+          <TextButton
+            onPress={changePassword}
+            text={'Cambiar contraseña'}
+            variant={'primary'}
+          />
         </View>
-      }
+      )}
 
-      <TextButton onPress={logOut} text={'Cerrar sesión'} variant={'secondary'} style={styles.logoutButton} />
+      <TextButton
+        onPress={logOut}
+        text={'Cerrar sesión'}
+        variant={'secondary'}
+        style={styles.logoutButton}
+      />
     </DefaultLayout>
   );
 }

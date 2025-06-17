@@ -1,7 +1,11 @@
 import express from "express";
 import cors from "cors";
 import { authorize } from "../controllers/auth";
-import { createOwner, getOwnerProfile, updateOwnerProfile } from "../controllers/owner";
+import {
+  createOwner,
+  getOwnerProfile,
+  updateOwnerProfile,
+} from "../controllers/owner";
 import { createPet } from "../controllers/pet";
 import { getPetsByOwnerId } from "../controllers/pet";
 import { getAPetByPetId } from "../controllers/pet";

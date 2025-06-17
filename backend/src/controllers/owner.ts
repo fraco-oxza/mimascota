@@ -70,8 +70,8 @@ export async function updateOwnerProfile(
 
     // Validate that at least one field is provided
     if (!name && !email && !password) {
-      response.status(400).json({ 
-        error: "At least one field (name, email, or password) must be provided" 
+      response.status(400).json({
+        error: "At least one field (name, email, or password) must be provided",
       });
       return;
     }
@@ -84,8 +84,8 @@ export async function updateOwnerProfile(
 
     // Validate password length if provided
     if (password && password.length < 8) {
-      response.status(400).json({ 
-        error: "Password must be at least 8 characters long" 
+      response.status(400).json({
+        error: "Password must be at least 8 characters long",
       });
       return;
     }
@@ -95,10 +95,8 @@ export async function updateOwnerProfile(
     if (email) updates.email = email;
     if (password) updates.password = password;
 
-    const updatedProfile = await request.app.locals.authService.updateOwnerProfile(
-      ownerId,
-      updates
-    );
+    const updatedProfile =
+      await request.app.locals.authService.updateOwnerProfile(ownerId, updates);
 
     if (!updatedProfile) {
       response.status(404).json({ error: "Owner not found" });

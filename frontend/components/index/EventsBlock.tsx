@@ -24,7 +24,7 @@ export default function EventsBlock() {
 
     const { data, error } = await getRegister(token, selectedPetId);
     if (!error && data) {
-      const filteredEvents = data.filter((r) => r.type === 'evento');
+      const filteredEvents = data.filter(r => r.type === 'evento');
       setEvents(filteredEvents);
     }
   };
@@ -46,13 +46,17 @@ export default function EventsBlock() {
       <View style={styles.header}>
         <Text style={styles.title}>Próximos eventos</Text>
         <TouchableOpacity style={styles.plusButton} onPress={goToEventRegister}>
-          <Ionicons name="add" size={MISC.smallIconSize} color={COLORS.eventText} />
+          <Ionicons
+            name="add"
+            size={MISC.smallIconSize}
+            color={COLORS.eventText}
+          />
         </TouchableOpacity>
       </View>
 
       <ScrollView style={{ maxHeight: 200 }}>
         {events.length > 0 ? (
-          events.map((event) => (
+          events.map(event => (
             <View key={event.id} style={styles.eventItem}>
               <Ionicons
                 name="time-outline"

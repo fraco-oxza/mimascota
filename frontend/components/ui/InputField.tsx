@@ -1,4 +1,10 @@
-import { InputModeOptions, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  InputModeOptions,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { COLORS, MISC } from '@/constants/styles';
 import React, { useState } from 'react';
 import IconButton from '@/components/ui/IconButton';
@@ -18,39 +24,44 @@ type InputFieldProps = {
 };
 
 export default function InputField({
-                                     label,
-                                     placeholder,
-                                     inputMode,
-                                     isSecure = false,
-                                     value,
-                                     setValue,
-                                     small = false,
-                                     editable = true,
-                                     errorMsg,
-                                     optional = false,
-                                     labelStyle,
-                                   }: InputFieldProps) {
+  label,
+  placeholder,
+  inputMode,
+  isSecure = false,
+  value,
+  setValue,
+  small = false,
+  editable = true,
+  errorMsg,
+  optional = false,
+  labelStyle,
+}: InputFieldProps) {
   const inputModeText = (inputMode ?? 'text') as InputModeOptions;
   const [showPassword, setShowPassword] = useState(false);
 
   return (
     <View style={styles.container}>
-
       <View style={styles.labelContainer}>
         {label && <Text style={[styles.label, labelStyle]}>{label}</Text>}
         {optional && <Text style={styles.optional}>(Opcional)</Text>}
       </View>
       <View>
         <View>
-          {isSecure &&
-            <IconButton iconColor={COLORS.accent} iconName={showPassword ? 'eye-off' : 'eye'} iconSize={'small'}
-                        onPress={() => setShowPassword(!showPassword)} style={styles.showPassword} />}
+          {isSecure && (
+            <IconButton
+              iconColor={COLORS.accent}
+              iconName={showPassword ? 'eye-off' : 'eye'}
+              iconSize={'small'}
+              onPress={() => setShowPassword(!showPassword)}
+              style={styles.showPassword}
+            />
+          )}
           <TextInput
             placeholder={placeholder}
             inputMode={inputModeText}
             style={[styles.textField, small ? styles.smallField : null]}
             maxLength={40}
-            secureTextEntry={isSecure && !(showPassword)}
+            secureTextEntry={isSecure && !showPassword}
             value={value}
             onChangeText={setValue}
             editable={editable}
@@ -110,8 +121,6 @@ const styles = StyleSheet.create({
     top: '50%',
     right: 0,
     marginRight: 5,
-    transform: [
-      { translateY: '-40%' },
-    ],
+    transform: [{ translateY: '-40%' }],
   },
 });

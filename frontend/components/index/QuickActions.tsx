@@ -14,21 +14,41 @@ export default function QuickActions() {
       <Text style={styles.title}>Acciones rápidas</Text>
       <View style={styles.actionsRow}>
         <TouchableOpacity
-          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.healthContainer }]}
+          style={[
+            styles.card,
+            LIB.shadow,
+            { backgroundColor: COLORS.healthContainer },
+          ]}
           onPress={() => handlePress('salud')}>
-          <FontAwesome name="heartbeat" size={MISC.largeIconSize} color="#941515" />
+          <FontAwesome
+            name="heartbeat"
+            size={MISC.largeIconSize}
+            color="#941515"
+          />
           <Text style={[styles.label, { color: '#941515' }]}>Salud</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.ShowerContainer }]}
+          style={[
+            styles.card,
+            LIB.shadow,
+            { backgroundColor: COLORS.ShowerContainer },
+          ]}
           onPress={() => handlePress('baño')}>
-          <FontAwesome5 name="shower" size={MISC.largeIconSize} color="#1D5B82" />
+          <FontAwesome5
+            name="shower"
+            size={MISC.largeIconSize}
+            color="#1D5B82"
+          />
           <Text style={[styles.label, { color: '#1D5B82' }]}>Baño</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.rideContainer }]}
+          style={[
+            styles.card,
+            LIB.shadow,
+            { backgroundColor: COLORS.rideContainer },
+          ]}
           onPress={() => handlePress('paseo')}>
           <FontAwesome5 name="tree" size={MISC.largeIconSize} color="#207325" />
           <Text style={[styles.label, { color: '#207325' }]}>Paseo</Text>

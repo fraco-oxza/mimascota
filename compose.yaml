@@ -1,6 +1,6 @@
 services:
   api:
-    build: ./backend 
+    build: ./backend
     develop:
       watch:
         - action: sync
@@ -20,12 +20,12 @@ services:
       db:
         condition: service_healthy
         restart: true
- 
+
   db:
     image: postgres:alpine
     restart: always
     environment:
-      POSTGRES_DB: app 
+      POSTGRES_DB: app
       POSTGRES_USER: app
       POSTGRES_PASSWORD: app
     volumes:
@@ -39,4 +39,3 @@ services:
 
 volumes:
   db-data:
-
