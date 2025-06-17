@@ -18,6 +18,11 @@ export const COLORS = {
   labelText: '#767676',
   gray: '#6D6D6D',
   transparent: 'transparent',
+  foodText: '#af8a4b',
+  eventText: '#A052B0',
+  healthContainer: '#F8D2D2',
+  ShowerContainer: '#D2EBFB',
+  rideContainer: '#CFF8D2',
 };
 
 export const MISC = {
@@ -45,6 +50,7 @@ export const LIB = StyleSheet.create({
     boxShadow: 'inset 0 3 5 3 rgba(181,181,181,0.20)',
   },
   container: {
+    width: '100%',
     minWidth: 300,
     padding: 12,
     backgroundColor: COLORS.background,

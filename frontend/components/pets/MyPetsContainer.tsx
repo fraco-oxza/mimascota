@@ -9,13 +9,24 @@ interface Props {
   setSelectedPetId: (petId: string) => void;
 }
 
-export default function MyPetsContainer({ pets, selectedPetId, setSelectedPetId }: Props) {
-
+export default function MyPetsContainer({
+  pets,
+  selectedPetId,
+  setSelectedPetId,
+}: Props) {
   return (
     <View style={styles.myPetsContainer}>
-      {pets?.map(({ id, photoUrl, name }) => <SelectPetButton isPressable={true} imageUrl={photoUrl} name={name}
-                                                              key={id} small={true} isActive={id == selectedPetId}
-                                                              onPress={() => setSelectedPetId(id)} />)}
+      {pets?.map(({ id, photoUrl, name }) => (
+        <SelectPetButton
+          isPressable={true}
+          imageUrl={photoUrl}
+          name={name}
+          key={id}
+          small={true}
+          isActive={id == selectedPetId}
+          onPress={() => setSelectedPetId(id)}
+        />
+      ))}
     </View>
   );
 }
@@ -29,5 +40,3 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
 });
-
-

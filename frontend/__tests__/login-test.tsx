@@ -3,7 +3,9 @@ import LoginScreen from '@/app/login';
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 
 test('Login working correctly', async () => {
-  const { getByText, getByPlaceholderText, getByTestId } = render(<LoginScreen />);
+  const { getByText, getByPlaceholderText, getByTestId } = render(
+    <LoginScreen />,
+  );
 
   await act(async () => {
     fireEvent.changeText(
@@ -11,10 +13,7 @@ test('Login working correctly', async () => {
       'admin',
     );
 
-    fireEvent.changeText(
-      getByPlaceholderText('Ingrese su contraseña'),
-      '1234',
-    );
+    fireEvent.changeText(getByPlaceholderText('Ingrese su contraseña'), '1234');
 
     fireEvent.press(getByText('Iniciar sesión'));
   });

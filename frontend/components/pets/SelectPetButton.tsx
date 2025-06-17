@@ -1,4 +1,10 @@
-import { Image, StyleSheet, Text, TouchableNativeFeedback, View } from 'react-native';
+import {
+  Image,
+  StyleSheet,
+  Text,
+  TouchableNativeFeedback,
+  View,
+} from 'react-native';
 import { COLORS, LIB, MISC } from '@/constants/styles';
 import { PawPrint } from 'lucide-react-native';
 import React from 'react';
@@ -12,7 +18,14 @@ interface Props {
   isActive: boolean;
 }
 
-export default function SelectPetButton({ name, isPressable, onPress, imageUrl, small = false, isActive }: Props) {
+export default function SelectPetButton({
+  name,
+  isPressable,
+  onPress,
+  imageUrl,
+  small = false,
+  isActive,
+}: Props) {
   const buttonSize = small ? 80 : 125;
 
   return (
@@ -30,20 +43,25 @@ export default function SelectPetButton({ name, isPressable, onPress, imageUrl, 
                   height: buttonSize,
                   borderRadius: buttonSize,
                 },
-                isActive ? { borderColor: COLORS.accent } : { borderColor: COLORS.primary },
+                isActive
+                  ? { borderColor: COLORS.accent }
+                  : { borderColor: COLORS.primary },
               ]}
             />
           ) : (
-            <View style={[
-              styles.image,
-              styles.imageNotFound,
-              {
-                width: buttonSize,
-                height: buttonSize,
-                borderRadius: buttonSize,
-              },
-              isActive ? { borderColor: COLORS.accent } : { borderColor: COLORS.primary },
-            ]}>
+            <View
+              style={[
+                styles.image,
+                styles.imageNotFound,
+                {
+                  width: buttonSize,
+                  height: buttonSize,
+                  borderRadius: buttonSize,
+                },
+                isActive
+                  ? { borderColor: COLORS.accent }
+                  : { borderColor: COLORS.primary },
+              ]}>
               <PawPrint
                 color={COLORS.placeHolderText}
                 size={MISC.largerIconSize}
@@ -53,13 +71,20 @@ export default function SelectPetButton({ name, isPressable, onPress, imageUrl, 
           )}
         </TouchableNativeFeedback>
       </View>
-      {name && <Text style={[styles.text,
-        isActive ? { color: COLORS.accent } : { color: COLORS.placeHolderText },
-      ]}>{name}</Text>}
+      {name && (
+        <Text
+          style={[
+            styles.text,
+            isActive
+              ? { color: COLORS.accent }
+              : { color: COLORS.placeHolderText },
+          ]}>
+          {name}
+        </Text>
+      )}
     </View>
   );
 }
-
 
 const styles = StyleSheet.create({
   image: {

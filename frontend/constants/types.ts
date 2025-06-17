@@ -27,4 +27,18 @@ export const PET_TYPES_KEYS = Object.keys(PET_TYPES) as [
 export interface User {
   name: string;
   email: string;
+  password?: string;
+}
+
+export interface PetRegister {
+  id: number;
+  name: string;
+  description: string;
+  type: string;
+  createdAt: string;
+}
+export interface PetRegisterResponse {
+  data: PetRegister[] | null;
+  error: string | null;
+  statusCode: number;
 }

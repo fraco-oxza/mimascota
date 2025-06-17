@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
-import { Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import {
+  Platform,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { COLORS, MISC } from '@/constants/styles';
@@ -14,13 +21,13 @@ interface DatePickerFieldProps {
 }
 
 export default function DatePickerField({
-                                          label,
-                                          value,
-                                          setValue,
-                                          placeholder = 'dd / mm / aaaa',
-                                          errorMsg,
-                                          optional = false,
-                                        }: DatePickerFieldProps) {
+  label,
+  value,
+  setValue,
+  placeholder = 'dd / mm / aaaa',
+  errorMsg,
+  optional = false,
+}: DatePickerFieldProps) {
   const [showPicker, setShowPicker] = useState(false);
 
   const handleOpenPicker = () => {

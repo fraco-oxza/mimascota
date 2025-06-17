@@ -10,8 +10,10 @@ type TabBarProps = {
 export default function TabBar({ state, navigation }: TabBarProps) {
   return (
     <View style={styles.tabBar}>
-      {['profile', 'index', 'pets'].map((routeName) => {
-        const routeIndex = state.routes.findIndex((route: { name: string; }) => route.name === routeName);
+      {['profile', 'index', 'pets'].map(routeName => {
+        const routeIndex = state.routes.findIndex(
+          (route: { name: string }) => route.name === routeName,
+        );
 
         if (routeIndex === -1) return null;
 
@@ -50,7 +52,9 @@ export default function TabBar({ state, navigation }: TabBarProps) {
             <View style={styles.androidButtonWrapper}>
               <IconButton
                 onPress={onPress}
-                iconName={tabConfig[route.name as keyof typeof tabConfig].iconName}
+                iconName={
+                  tabConfig[route.name as keyof typeof tabConfig].iconName
+                }
                 style={[isFocused ? styles.pressed : null, styles.tabButton]}
                 rippleColor={COLORS.secondary}
                 iconColor={COLORS.accent}

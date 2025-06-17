@@ -9,7 +9,7 @@ describe("Auth related tests", () => {
     const userId = await app.locals.authService.createUser(
       "fraco@oxza.cl",
       "543287523",
-      "Francisco Carvajal",
+      "Francisco Carvajal"
     );
 
     const response = await request(app)
@@ -34,7 +34,7 @@ describe("Auth related tests", () => {
     await app.locals.authService.createUser(
       "fraco@oxza.cl",
       "543287523",
-      "Francisco Carvajal",
+      "Francisco Carvajal"
     );
 
     const response = await request(app)

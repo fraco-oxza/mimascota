@@ -1,6 +1,7 @@
-import { Pet } from '@/constants/types';
+import { Pet, User } from '@/constants/types';
+import { PetRegisterResponse } from './types';
 
-const API_URL = 'API_URL';
+const API_URL = 'https://mimascota.oza.cl';
 
 interface ApiOptions {
   headers?: Record<string, string>;
@@ -31,15 +32,19 @@ export async function fetchAPI<T = any>(
       method,
       signal: controller.signal,
       headers: {
-        'Accept': 'application/json',
+        Accept: 'application/json',
         ...headers,
       },
     };
 
     if (['POST', 'PUT', 'PATCH'].includes(method) && body !== undefined) {
       if (!headers['Content-Type'] && !headers['content-type']) {
-        fetchOptions.headers = { ...fetchOptions.headers, 'Content-Type': 'application/json' };
-        fetchOptions.body = typeof body === 'string' ? body : JSON.stringify(body);
+        fetchOptions.headers = {
+          ...fetchOptions.headers,
+          'Content-Type': 'application/json',
+        };
+        fetchOptions.body =
+          typeof body === 'string' ? body : JSON.stringify(body);
       } else {
         fetchOptions.body = body;
       }
@@ -48,30 +53,30 @@ export async function fetchAPI<T = any>(
     const response = await fetch(url, fetchOptions);
     clearTimeout(timeoutId);
 
-    if (!response.ok) {
-      return {
-        data: null,
-        error: response.statusText,
-        statusCode: response.status,
-      };
-    }
-
     const contentType = response.headers.get('content-type');
     const data = contentType?.includes('application/json')
       ? await response.json()
       : await response.text();
 
-    return { data, error: null, statusCode: response.status };
+    if (!response.ok) {
+      return {
+        data: null,
+        error: data.error,
+        statusCode: response.status,
+      };
+    }
 
+    return { data, error: null, statusCode: response.status };
   } catch (error) {
     clearTimeout(timeoutId);
 
     if (error instanceof Error) {
       return {
         data: null,
-        error: error.name === 'AbortError'
-          ? `Request timeout (${timeout}ms)`
-          : error.message,
+        error:
+          error.name === 'AbortError'
+            ? `Request timeout (${timeout}ms)`
+            : error.message,
         statusCode: 500,
       };
     }
@@ -84,31 +89,62 @@ export async function getAllPetsIDs(token: string): Promise<any | null> {
   return fetchAPI(`api/v1/pets`, 'GET', { headers: createTokenHeader(token) });
 }
 
-export async function createPet(petData: Pet, token: string): Promise<any | null> {
-  return fetchAPI(`api/v1/pets`, 'POST', {
-    body: petData, headers: createTokenHeader(token),
+export async function createPet(
+  petData: Pet,
+  token: string,
+): Promise<any | null> {
+  return fetchAPI(`api/v1/pet`, 'POST', {
+    body: petData,
+    headers: createTokenHeader(token),
   });
 }
 
-export async function getPetFromID(petId: string, token: string): Promise<any | null> {
-  return fetchAPI(`api/v1/pet/${petId}`, 'GET', { headers: createTokenHeader(token) });
+export async function getPetFromID(
+  petId: string,
+  token: string,
+): Promise<any | null> {
+  return fetchAPI(`api/v1/pet/${petId}`, 'GET', {
+    headers: createTokenHeader(token),
+  });
 }
 
-export async function deletePetWithID(petId: string, token: string): Promise<any | null> {
-  return fetchAPI(`api/v1/pet/${petId}`, 'DELETE', { headers: createTokenHeader(token) });
+export async function deletePetWithID(
+  petId: string,
+  token: string,
+): Promise<any | null> {
+  return fetchAPI(`api/v1/pet/${petId}`, 'DELETE', {
+    headers: createTokenHeader(token),
+  });
 }
 
-export async function loginUser(email: string, password: string): Promise<any | null> {
+export async function loginUser(
+  email: string,
+  password: string,
+): Promise<any | null> {
   const body = {
-    email: email,
-    password: password,
+    email,
+    password,
   };
 
   return fetchAPI('api/v1/authorize', 'POST', { body });
 }
 
+export async function createUser(email: string, password: string, name: string): Promise<any | null> {
+  const body = {
+    email,
+    password,
+    name,
+  };
+
+  return fetchAPI('api/v1/owner', 'POST', { body });
+}
+
+export async function updateUserProfile(token: string, user: User): Promise<any | null> {
+  return fetchAPI('api/v1/owner/profile', 'PUT', { body: user, headers: createTokenHeader(token) });
+}
+
 export async function getUserProfile(token: string): Promise<any | null> {
-  return fetchAPI(`api/v1/owner`, 'GET', { headers: createTokenHeader(token) });
+  return fetchAPI(`api/v1/owner/profile`, 'GET', { headers: createTokenHeader(token) });
 }
 
 function createTokenHeader(token: string) {
@@ -116,3 +152,29 @@ function createTokenHeader(token: string) {
     Authorization: `Bearer ${token}`,
   };
 }
+
+
+export async function addRegister(token: string, name: string, description: string, type: string, petId: number): Promise<any | null> {
+  return fetchAPI(`api/v1/pet/${petId}/register`, 'POST', {
+    headers: createTokenHeader(token),
+    body: {
+      name,
+      description,
+      type,
+    },
+  });
+}
+
+export async function getRegister(
+  token: string,
+  petId: number,
+): Promise<PetRegisterResponse> {
+  return fetchAPI(`api/v1/pet/${petId}/register`, 'GET', {
+    headers: createTokenHeader(token),
+  });
+}
+
+
+
+
+

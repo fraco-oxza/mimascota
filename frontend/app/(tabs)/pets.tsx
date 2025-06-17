@@ -44,7 +44,6 @@ export default function PetsScreen() {
       if (!selectedPetId) return;
 
       requestPet();
-
     }, [selectedPetId]),
   );
 
@@ -52,30 +51,45 @@ export default function PetsScreen() {
     <DefaultLayout>
       <TextHeader text={'MisMascotas'} />
 
-      {isPetError ?
+      {isPetError ? (
         <View style={styles.page}>
           <SelectedPet imageUrl={selectedPet?.photoUrl} />
           <ContentCard label={'MisMascotas'}>
-            <MyPetsContainer pets={allUserPets} selectedPetId={selectedPetId} setSelectedPetId={setSelectedPetId} />
+            <MyPetsContainer
+              pets={allUserPets}
+              selectedPetId={selectedPetId}
+              setSelectedPetId={setSelectedPetId}
+            />
           </ContentCard>
           <ContentCard label={'MiDetalle'}>
             <PetInfoContainer pet={selectedPet} />
           </ContentCard>
-          <TextButton onPress={() => {
-          }} text={'Cerrar sesión'} variant={'secondary'} />
-        </View> :
+          <TextButton
+            onPress={() => {}}
+            text={'Cerrar sesión'}
+            variant={'secondary'}
+          />
+        </View>
+      ) : (
         <View style={styles.page}>
           <View style={styles.notPetIcon}>
             <Ionicons name={'paw'} color={COLORS.primary} size={75} />
           </View>
-          <Text style={styles.notPetTitle}>Tu primera mascota te está esperando</Text>
-          <Text style={styles.notPetSubtitle}>Añade a tu fiel compañero para comenzar a llevar un seguimiento
-            completo de su salud, alimentación y
-            bienestar</Text>
+          <Text style={styles.notPetTitle}>
+            Tu primera mascota te está esperando
+          </Text>
+          <Text style={styles.notPetSubtitle}>
+            Añade a tu fiel compañero para comenzar a llevar un seguimiento
+            completo de su salud, alimentación y bienestar
+          </Text>
 
-          <TextButton onPress={goToPetRegister} text={'Añadir mi primera mascota'} variant={'primary'} />
+          <TextButton
+            onPress={goToPetRegister}
+            text={'Añadir mi primera mascota'}
+            variant={'primary'}
+          />
         </View>
-      }
+      )}
     </DefaultLayout>
   );
 }
@@ -113,5 +127,4 @@ const styles = StyleSheet.create({
     width: '100%',
     color: COLORS.gray,
   },
-
 });

@@ -41,19 +41,21 @@ export default function InputField({
         {optional && <Text style={styles.optional}>(Opcional)</Text>}
       </View>
       <View>
-        {isSecure &&
-          <IconButton iconColor={COLORS.accent} iconName={showPassword ? 'eye-off' : 'eye'} iconSize={'small'}
-                      onPress={() => setShowPassword(!showPassword)} style={styles.showPassword} />}
-        <TextInput
-          placeholder={placeholder}
-          inputMode={inputModeText}
-          style={[styles.textField, small ? styles.smallField : null]}
-          maxLength={40}
-          secureTextEntry={isSecure && !(showPassword)}
-          value={value}
-          onChangeText={setValue}
-          editable={editable}
-        />
+        <View>
+          {isSecure &&
+            <IconButton iconColor={COLORS.accent} iconName={showPassword ? 'eye-off' : 'eye'} iconSize={'small'}
+                        onPress={() => setShowPassword(!showPassword)} style={styles.showPassword} />}
+          <TextInput
+            placeholder={placeholder}
+            inputMode={inputModeText}
+            style={[styles.textField, small ? styles.smallField : null]}
+            maxLength={40}
+            secureTextEntry={isSecure && !(showPassword)}
+            value={value}
+            onChangeText={setValue}
+            editable={editable}
+          />
+        </View>
         {errorMsg && <Text style={styles.errorText}>{errorMsg}</Text>}
       </View>
     </View>

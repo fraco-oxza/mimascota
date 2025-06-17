@@ -8,5 +8,5 @@ export const ownerTable = pgTable(
     email: text().unique().notNull(),
     passwordHash: text().notNull(),
   },
-  (table) => [index("idx_owner_email").using("hash", table.email)],
+  (table) => [index("idx_owner_email").using("hash", table.email)]
 );

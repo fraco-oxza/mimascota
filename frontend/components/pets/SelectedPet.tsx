@@ -10,9 +10,16 @@ interface Props {
 export default function SelectedPet({ imageUrl }: Props) {
   return (
     <View style={styles.container}>
-      <SelectPetButton imageUrl={imageUrl} isPressable={false} isActive={true} />
-      <TextButton onPress={() => {
-      }} text={'Quitar mascota'} variant={'secondary'} />
+      <SelectPetButton
+        imageUrl={imageUrl}
+        isPressable={false}
+        isActive={true}
+      />
+      <TextButton
+        onPress={() => {}}
+        text={'Quitar mascota'}
+        variant={'secondary'}
+      />
     </View>
   );
 }
