@@ -47,7 +47,7 @@ export async function createPet(
       breed,
       weight,
       chipNumber,
-      photoUrl
+      photoUrl,
     });
   } catch (err: any) {
     if (err.message === "Pet already exists") {
