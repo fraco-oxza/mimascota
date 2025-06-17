@@ -7,7 +7,8 @@ export async function createPet(
   response: express.Response
 ): Promise<void> {
   try {
-    const { // ownerId, <--- Remove this
+    const {
+      // ownerId, <--- Remove this
       name,
       birthday,
       type,
@@ -21,7 +22,9 @@ export async function createPet(
     const ownerId = request.user?.id;
 
     if (!ownerId) {
-      response.status(403).json({ error: "Unauthorized: User ID not found in token" });
+      response
+        .status(403)
+        .json({ error: "Unauthorized: User ID not found in token" });
       return;
     }
 
