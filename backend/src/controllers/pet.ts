@@ -7,8 +7,7 @@ export async function createPet(
   response: express.Response
 ): Promise<void> {
   try {
-    const {
-      ownerId,
+    const { // ownerId, <--- Remove this
       name,
       birthday,
       type,
@@ -18,18 +17,27 @@ export async function createPet(
       photoUrl,
     } = request.body;
 
+    // The new ownerId
+    const ownerId = request.user?.id;
+
+    if (!ownerId) {
+      response.status(403).json({ error: "Unauthorized: User ID not found in token" });
+      return;
+    }
+
     if (!name || !type) {
       response.status(400).json({ error: "Name and Type field are required" });
       return;
     }
 
-    if (ownerId !== request.user?.id) {
-      response.status(403).json({ error: "Unauthorized" });
-      return;
-    }
+    // Remove this block:
+    // if (ownerId !== request.user?.id) {
+    //   response.status(403).json({ error: "Unauthorized" });
+    //   return;
+    // }
 
     const id = await app.locals.petService.createPet(
-      ownerId,
+      ownerId, // Use the ownerId from token
       name,
       birthday,
       type,
@@ -41,7 +49,7 @@ export async function createPet(
 
     response.status(200).json({
       id,
-      ownerId,
+      ownerId, // Use ownerId from token here as well
       name,
       birthday,
       type,

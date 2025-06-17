@@ -61,7 +61,6 @@ describe("Pet related test", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
@@ -113,7 +112,6 @@ describe("Pet related test", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        onwerId: ownerId,
         name: "",
         birthday: "2020-01-01",
         type: "DOG",
@@ -172,7 +170,6 @@ describe("Pet related test", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
@@ -186,7 +183,6 @@ describe("Pet related test", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
@@ -254,7 +250,6 @@ describe("GET /api/v1/pets", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
@@ -267,7 +262,6 @@ describe("GET /api/v1/pets", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Milo",
         birthday: "2021-02-15",
         type: "CAT",
@@ -347,7 +341,6 @@ describe("get a pet by ID", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
@@ -360,7 +353,6 @@ describe("get a pet by ID", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Buddy",
         birthday: "2021-02-15",
         type: "DOG",
@@ -414,7 +406,6 @@ describe("get a pet by ID", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
@@ -427,7 +418,6 @@ describe("get a pet by ID", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Milo",
         birthday: "2021-02-15",
         type: "CAT",
@@ -492,7 +482,6 @@ describe("delete pet by ID", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
@@ -545,7 +534,6 @@ describe("delete pet by ID", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        ownerId: ownerId,
         name: "Firulais",
         birthday: "2020-01-01",
         type: "DOG",
