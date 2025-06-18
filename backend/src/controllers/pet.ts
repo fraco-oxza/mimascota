@@ -65,7 +65,9 @@ export async function getPetsByOwnerId(
   let targetOwnerId: number;
 
   if (!sessionOwnerId) {
-    response.status(401).json({ error: "Unauthorized: User session not found" });
+    response
+      .status(401)
+      .json({ error: "Unauthorized: User session not found" });
     return;
   }
 
@@ -76,7 +78,9 @@ export async function getPetsByOwnerId(
       return;
     }
     if (numericBodyOwnerId !== sessionOwnerId) {
-      response.status(403).json({ error: "Forbidden: Provided ownerId does not match session ownerId" });
+      response.status(403).json({
+        error: "Forbidden: Provided ownerId does not match session ownerId",
+      });
       return;
     }
     targetOwnerId = numericBodyOwnerId;

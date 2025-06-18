@@ -294,7 +294,9 @@ describe("GET /api/v1/pets", () => {
       .expect(403)
       .expect("Content-Type", /json/);
 
-    expect(response.body.error).toBe("Forbidden: Provided ownerId does not match session ownerId");
+    expect(response.body.error).toBe(
+      "Forbidden: Provided ownerId does not match session ownerId"
+    );
   });
 
   it("should return 401 if user is not authenticated and no ownerId in body", async () => {
@@ -349,7 +351,6 @@ describe("GET /api/v1/pets", () => {
 
     expect(response.body.message).toBe("No pets found for this owner");
   });
-
 });
 describe("get a pet by ID", () => {
   it("GET api/vi/pet/petId > should return one pet for a given ID", async () => {
