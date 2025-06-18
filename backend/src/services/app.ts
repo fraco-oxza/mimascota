@@ -24,7 +24,7 @@ app.post("/api/v1/owner", createOwner);
 app.get("/api/v1/owner/profile", authenticateToken, getOwnerProfile);
 app.put("/api/v1/owner/profile", authenticateToken, updateOwnerProfile);
 app.post("/api/v1/pet", authenticateToken, createPet);
-app.get("/api/v1/pets/:ownerId", authenticateToken, getPetsByOwnerId);
+app.get("/api/v1/pets", authenticateToken, getPetsByOwnerId);
 app.get("/api/v1/pet/:petId", authenticateToken, getAPetByPetId);
 app.delete("/api/v1/pet/:petId", authenticateToken, deletePetById);
 app.post("/api/v1/register", authenticateToken, createMedicalRegister);

@@ -60,14 +60,37 @@ export async function getPetsByOwnerId(
   request: express.Request,
   response: express.Response
 ): Promise<void> {
-  const { ownerId } = request.params;
-  if (Number(ownerId) !== request.user?.id) {
-    response.status(403).json({ error: "Unauthorized" });
+  const { ownerId: bodyOwnerId } = request.body;
+  const sessionOwnerId = request.user?.id;
+  let targetOwnerId: number;
+
+  if (!sessionOwnerId) {
+    response.status(401).json({ error: "Unauthorized: User session not found" });
     return;
   }
+
+  if (bodyOwnerId !== undefined) {
+    const numericBodyOwnerId = Number(bodyOwnerId);
+    if (isNaN(numericBodyOwnerId)) {
+      response.status(400).json({ error: "Invalid ownerId format in body" });
+      return;
+    }
+    if (numericBodyOwnerId !== sessionOwnerId) {
+      response.status(403).json({ error: "Forbidden: Provided ownerId does not match session ownerId" });
+      return;
+    }
+    targetOwnerId = numericBodyOwnerId;
+  } else {
+    targetOwnerId = sessionOwnerId;
+  }
+
   try {
-    const pets = await app.locals.petService.getPetsByOwnerId(Number(ownerId));
-    response.status(200).json(pets);
+    const pets = await app.locals.petService.getPetsByOwnerId(targetOwnerId);
+    if (pets && pets.length > 0) {
+      response.status(200).json(pets);
+    } else if (pets && pets.length === 0) {
+      response.status(404).json({ message: "No pets found for this owner" });
+    }
   } catch (err: any) {
     console.error("Error fetching pets:", err);
     response.status(500).json({ error: "Internal server error" });
