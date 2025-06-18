@@ -28,10 +28,10 @@ export default function PetInfoContainer({ pet }: Props) {
   const weightText = pet?.weight ? `${pet?.weight} kg` : '';
   const birthdayText = pet?.birthday
     ? pet?.birthday.toLocaleDateString('es', {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    })
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      })
     : '';
 
   return (

@@ -11,19 +11,19 @@ interface ButtonProps {
 function Button({ onPress, text, isPressed }: ButtonProps) {
   const buttonStyle = isPressed
     ? {
-      backgroundColor: COLORS.primary,
-      flex: 1,
-    }
+        backgroundColor: COLORS.primary,
+        flex: 1,
+      }
     : {
-      backgroundColor: COLORS.tertiary,
-      flex: 1,
-    };
+        backgroundColor: COLORS.tertiary,
+        flex: 1,
+      };
 
   const buttonTextStyle = isPressed
     ? { color: COLORS.fntOverPrimary }
     : {
-      color: COLORS.placeHolderText,
-    };
+        color: COLORS.placeHolderText,
+      };
 
   return (
     <View style={[styles.container, buttonStyle]}>
@@ -45,12 +45,12 @@ interface Props {
 }
 
 export default function ToggleButton({
-                                       firstOnPress,
-                                       secondOnPress,
-                                       firstLabel,
-                                       secondLabel,
-                                       style,
-                                     }: Props) {
+  firstOnPress,
+  secondOnPress,
+  firstLabel,
+  secondLabel,
+  style,
+}: Props) {
   const [isFirstPressed, setIsFirstPressed] = useState(true);
 
   const handlePress = (onPress: () => void, isPressed: boolean) => {

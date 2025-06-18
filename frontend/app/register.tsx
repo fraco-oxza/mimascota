@@ -21,7 +21,8 @@ export default function RegisterScreen() {
   const [emailErrorMsg, setEmailErrorMsg] = useState<string>('');
   const [nameErrorMsg, setNameErrorMsg] = useState<string>('');
   const [passwordErrorMsg, setPasswordErrorMsg] = useState<string>('');
-  const [confirmPasswordErrorMsg, setConfirmPasswordErrorMsg] = useState<string>('');
+  const [confirmPasswordErrorMsg, setConfirmPasswordErrorMsg] =
+    useState<string>('');
   const { setToken } = useAuthContext();
   const { message, isVisible, showMessage } = useFadingText(2500);
 
@@ -47,7 +48,8 @@ export default function RegisterScreen() {
       if (errors.email) setEmailErrorMsg(errors.email[0]);
       if (errors.name) setNameErrorMsg(errors.name[0]);
       if (errors.password) setPasswordErrorMsg(errors.password[0]);
-      if (errors.confirmPassword) setConfirmPasswordErrorMsg(errors.confirmPassword[0]);
+      if (errors.confirmPassword)
+        setConfirmPasswordErrorMsg(errors.confirmPassword[0]);
 
       return;
     }
