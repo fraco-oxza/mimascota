@@ -1,37 +1,31 @@
 import React, { useEffect, useState } from 'react';
-import {
-  StyleSheet,
-  Text,
-  View,
-  TouchableOpacity,
-  ScrollView,
-} from 'react-native';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { COLORS, MISC, LIB } from '@/constants/styles';
+import { COLORS, LIB, MISC } from '@/constants/styles';
 import { router } from 'expo-router';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { usePetContext } from '@/contexts/PetContext';
 import { getRegister } from '@/lib/api';
-import { PetRegisterResponse } from '@/lib/types';
+import { PetRegisterResponse } from '@/constants/types';
 
 export default function EventsBlock() {
   const { token } = useAuthContext();
-  const { selectedPetId } = usePetContext();
+  const { selectedPet } = usePetContext();
   const [events, setEvents] = useState<PetRegisterResponse['data']>([]);
 
   const fetchEvents = async () => {
-    if (!selectedPetId) return;
+    if (!selectedPet?.id) return;
 
-    const { data, error } = await getRegister(token, selectedPetId);
+    const { data, error } = await getRegister(token, selectedPet.id);
     if (!error && data) {
-      const filteredEvents = data.filter((r) => r.type === 'evento');
+      const filteredEvents = data.filter(r => r.type === 'evento');
       setEvents(filteredEvents);
     }
   };
 
   useEffect(() => {
     fetchEvents();
-  }, [selectedPetId]);
+  }, [selectedPet]);
 
   const goToEventRegister = () => {
     router.push('/event-register');
@@ -46,13 +40,17 @@ export default function EventsBlock() {
       <View style={styles.header}>
         <Text style={styles.title}>Próximos eventos</Text>
         <TouchableOpacity style={styles.plusButton} onPress={goToEventRegister}>
-          <Ionicons name="add" size={MISC.smallIconSize} color={COLORS.eventText} />
+          <Ionicons
+            name="add"
+            size={MISC.smallIconSize}
+            color={COLORS.eventText}
+          />
         </TouchableOpacity>
       </View>
 
       <ScrollView style={{ maxHeight: 200 }}>
         {events.length > 0 ? (
-          events.map((event) => (
+          events.map(event => (
             <View key={event.id} style={styles.eventItem}>
               <Ionicons
                 name="time-outline"

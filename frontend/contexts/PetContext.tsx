@@ -1,8 +1,9 @@
 import { createContext, useContext } from 'react';
+import { Pet } from '@/constants/types';
 
 interface PetContextType {
-  selectedPetId: string | null;
-  setSelectedPetId: (selectedPetId: string | null) => void;
+  selectedPet: Pet | null;
+  setSelectedPet: (selectedPet: Pet | null) => void;
 }
 
 export const PetContext = createContext<PetContextType | undefined>(undefined);

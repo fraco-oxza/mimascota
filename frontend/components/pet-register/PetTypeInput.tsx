@@ -1,14 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import PetTypeButton from '@/components/pet-register/PetTypeButton';
-import {
-  Bird,
-  Cat,
-  Dog,
-  Fish,
-  PawPrint,
-  Rat,
-  Turtle,
-} from 'lucide-react-native';
+import { Bird, Cat, Dog, Fish, PawPrint, Rat, Turtle } from 'lucide-react-native';
 import { COLORS, MISC } from '@/constants/styles';
 import { PET_TYPES } from '@/constants/types';
 import React from 'react';

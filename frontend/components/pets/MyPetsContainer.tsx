@@ -2,29 +2,26 @@ import { StyleSheet, View } from 'react-native';
 import SelectPetButton from '@/components/pets/SelectPetButton';
 import React from 'react';
 import { Pet } from '@/constants/types';
+import { usePetContext } from '@/contexts/PetContext';
 
 interface Props {
   pets: Pet[] | null;
-  selectedPetId: string | null;
-  setSelectedPetId: (petId: string) => void;
 }
 
-export default function MyPetsContainer({
-  pets,
-  selectedPetId,
-  setSelectedPetId,
-}: Props) {
+export default function MyPetsContainer({ pets }: Props) {
+  const { selectedPet, setSelectedPet } = usePetContext();
+
   return (
     <View style={styles.myPetsContainer}>
-      {pets?.map(({ id, photoUrl, name }) => (
+      {pets?.map((pet: Pet) => (
         <SelectPetButton
           isPressable={true}
-          imageUrl={photoUrl}
-          name={name}
-          key={id}
+          imageUrl={pet.photoUrl}
+          name={pet.name}
+          key={pet.id}
           small={true}
-          isActive={id == selectedPetId}
-          onPress={() => setSelectedPetId(id)}
+          isActive={pet.id === selectedPet?.id}
+          onPress={() => setSelectedPet(pet)}
         />
       ))}
     </View>

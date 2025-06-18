@@ -1,25 +1,20 @@
 import React, { useEffect, useState } from 'react';
-import {
-  StyleSheet,
-  Text,
-  View,
-  ScrollView,
-} from 'react-native';
-import { FontAwesome5, Entypo } from '@expo/vector-icons';
-import { COLORS, MISC, LIB } from '@/constants/styles';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Entypo, FontAwesome5 } from '@expo/vector-icons';
+import { COLORS, LIB, MISC } from '@/constants/styles';
 import { getRegister } from '@/lib/api';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { usePetContext } from '@/contexts/PetContext';
-import { PetRegisterResponse } from '@/lib/types';
+import { PetRegisterResponse } from '@/constants/types';
 
 export default function RecentActivity() {
   const { token } = useAuthContext();
-  const { selectedPetId } = usePetContext();
+  const { selectedPet } = usePetContext();
   const [activities, setActivities] = useState<PetRegisterResponse['data']>([]);
 
   const fetchActivities = async () => {
-    if (!selectedPetId) return;
-    const { data, error } = await getRegister(token, selectedPetId);
+    if (!selectedPet?.id) return;
+    const { data, error } = await getRegister(token, selectedPet.id);
     if (!error && data) {
       setActivities(data);
     }
@@ -27,18 +22,32 @@ export default function RecentActivity() {
 
   useEffect(() => {
     fetchActivities();
-  }, [selectedPetId]);
+  }, [selectedPet]);
 
   const getIcon = (type: string) => {
     switch (type.toLowerCase()) {
       case 'comida':
-        return <FontAwesome5 name="utensils" size={MISC.midIconSize} color="#B89017" />;
+        return (
+          <FontAwesome5
+            name="utensils"
+            size={MISC.midIconSize}
+            color="#B89017"
+          />
+        );
       case 'agua':
-        return <FontAwesome5 name="tint" size={MISC.midIconSize} color="#1D5B82" />;
+        return (
+          <FontAwesome5 name="tint" size={MISC.midIconSize} color="#1D5B82" />
+        );
       case 'paseo':
         return <Entypo name="tree" size={MISC.midIconSize} color="#207325" />;
       default:
-        return <FontAwesome5 name="dot-circle" size={MISC.midIconSize} color={COLORS.gray} />;
+        return (
+          <FontAwesome5
+            name="dot-circle"
+            size={MISC.midIconSize}
+            color={COLORS.gray}
+          />
+        );
     }
   };
 
@@ -47,13 +56,15 @@ export default function RecentActivity() {
       <Text style={styles.title}>Actividad reciente</Text>
       <ScrollView style={styles.scroll} contentContainerStyle={{ gap: 12 }}>
         {activities.length > 0 ? (
-          activities.map((activity) => (
+          activities.map(activity => (
             <View key={activity.id} style={[styles.card, LIB.shadow]}>
               <View style={styles.left}>
                 {getIcon(activity.type)}
                 <View style={styles.textContainer}>
                   <Text style={styles.label}>{activity.name}</Text>
-                  <Text style={styles.time}>{activity.description || 'Sin descripción'}</Text>
+                  <Text style={styles.time}>
+                    {activity.description || 'Sin descripción'}
+                  </Text>
                 </View>
               </View>
               <Text style={styles.value}>

@@ -1,21 +1,21 @@
-import { StyleSheet, Text, TouchableOpacity, View, ScrollView } from 'react-native';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { COLORS, LIB, MISC } from '@/constants/styles';
 import { usePetContext } from '@/contexts/PetContext';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { getRegister } from '@/lib/api';
-import { PetRegisterResponse } from '@/lib/types';
+import { PetRegisterResponse } from '@/constants/types';
 import { router } from 'expo-router';
 
 export default function FeedBlock() {
-  const { selectedPetId } = usePetContext();
+  const { selectedPet } = usePetContext();
   const { token } = useAuthContext();
   const [registers, setRegisters] = useState<PetRegisterResponse['data']>([]);
 
   const fetchRegisters = async () => {
-    if (!selectedPetId) return;
-    const { data, error } = await getRegister(token, selectedPetId);
+    if (!selectedPet?.id) return;
+    const { data, error } = await getRegister(token, selectedPet?.id);
 
     if (!error && data) {
       setRegisters(data);
@@ -24,8 +24,8 @@ export default function FeedBlock() {
 
   useEffect(() => {
     fetchRegisters();
-  }, [selectedPetId]);
-//AKI TENGO QUE PENSAR SI AGREGO O NO UNA VENTANA APARTE PARA CREAR ESE REGISTRO O EN VD SOLO UNA VENTANA FLOTANTE
+  }, [selectedPet]);
+  //AKI TENGO QUE PENSAR SI AGREGO O NO UNA VENTANA APARTE PARA CREAR ESE REGISTRO O EN VD SOLO UNA VENTANA FLOTANTE
   const goToFeedRegister = () => {
     router.push('/feed-register');
   };
@@ -47,7 +47,9 @@ export default function FeedBlock() {
                 <Text style={styles.label}>{reg.name}</Text>
                 <Text style={styles.time}>{reg.description}</Text>
               </View>
-              <Text style={styles.amount}>{reg.createdAt?.slice(0, 10) ?? 'Sin fecha'}</Text>
+              <Text style={styles.amount}>
+                {reg.createdAt?.slice(0, 10) ?? 'Sin fecha'}
+              </Text>
             </View>
           ))
         ) : (
@@ -74,7 +76,7 @@ const styles = StyleSheet.create({
   title: {
     color: COLORS.foodText,
     fontWeight: 'bold',
-    fontSize: MISC.midFontSize ,
+    fontSize: MISC.midFontSize,
   },
   plusButton: {
     backgroundColor: COLORS.background,

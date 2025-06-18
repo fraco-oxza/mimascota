@@ -1,6 +1,5 @@
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
-import { Link } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
 import DefaultLayout from '@/components/ui/DefaultLayout';
 import IndexHeader from '@/components/index/IndexHeader';
 import FeedBlock from '@/components/index/FeedBlock';
@@ -31,10 +30,8 @@ export default function HomeScreen() {
   <Link href={'/login'}>Ir a login</Link>
 </View>
 */}
-
     </DefaultLayout>
   );
-
 }
 
 const styles = StyleSheet.create({

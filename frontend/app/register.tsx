@@ -72,7 +72,6 @@ export default function RegisterScreen() {
       router.replace({
         pathname: `/`,
       });
-
     } catch (e) {
       showMessage('Algo pasó :$');
     }
@@ -81,27 +80,56 @@ export default function RegisterScreen() {
   return (
     <DefaultLayout>
       <View style={styles.container}>
-        <GradientText colors={[COLORS.primary, COLORS.accent]} style={[LIB.title, styles.title]}>
+        <GradientText
+          colors={[COLORS.primary, COLORS.accent]}
+          style={[LIB.title, styles.title]}>
           MiMascota
         </GradientText>
-        <InputField label={'Ingrese un correo'} placeholder={'Correo electrónico o email'} value={email}
-                    setValue={setEmail} labelStyle={{ color: COLORS.labelText, fontWeight: 500 }}
-                    errorMsg={emailErrorMsg} />
-        <InputField label={'Introduzca su nombre'} placeholder={'Nombre y apellido'} value={name} setValue={setName}
-                    labelStyle={{ color: COLORS.labelText, fontWeight: 500 }} errorMsg={nameErrorMsg} />
-        <InputField label={'Ingrese una contraseña válida'} placeholder={'Contraseña'} value={password}
-                    labelStyle={{ color: COLORS.labelText, fontWeight: 500 }}
-                    setValue={setPassword}
-                    isSecure={true} errorMsg={passwordErrorMsg} />
-        <InputField label={''} placeholder={'Repita la contraseña'} value={confirmPassword}
-                    setValue={setConfirmPassword}
-                    isSecure={true} errorMsg={confirmPasswordErrorMsg} />
-        <Text style={styles.text}>Utiliza un mínimo de 8 caracteres con una combinación de letras, números y
-          símbolos </Text>
+        <InputField
+          label={'Ingrese un correo'}
+          placeholder={'Correo electrónico o email'}
+          value={email}
+          setValue={setEmail}
+          labelStyle={{ color: COLORS.labelText, fontWeight: 500 }}
+          errorMsg={emailErrorMsg}
+        />
+        <InputField
+          label={'Introduzca su nombre'}
+          placeholder={'Nombre y apellido'}
+          value={name}
+          setValue={setName}
+          labelStyle={{ color: COLORS.labelText, fontWeight: 500 }}
+          errorMsg={nameErrorMsg}
+        />
+        <InputField
+          label={'Ingrese una contraseña válida'}
+          placeholder={'Contraseña'}
+          value={password}
+          labelStyle={{ color: COLORS.labelText, fontWeight: 500 }}
+          setValue={setPassword}
+          isSecure={true}
+          errorMsg={passwordErrorMsg}
+        />
+        <InputField
+          label={''}
+          placeholder={'Repita la contraseña'}
+          value={confirmPassword}
+          setValue={setConfirmPassword}
+          isSecure={true}
+          errorMsg={confirmPasswordErrorMsg}
+        />
+        <Text style={styles.text}>
+          Utiliza un mínimo de 8 caracteres con una combinación de letras,
+          números y símbolos{' '}
+        </Text>
 
         <FadingText message={message} isVisible={isVisible} />
 
-        <TextButton text={'Registrar'} variant={'primary'} onPress={handleRegister} />
+        <TextButton
+          text={'Registrar'}
+          variant={'primary'}
+          onPress={handleRegister}
+        />
 
         <LoginText />
       </View>
@@ -109,19 +137,17 @@ export default function RegisterScreen() {
   );
 }
 
-const styles = StyleSheet.create(
-  {
-    container: {
-      gap: 10,
-      marginTop: 50,
-      height: '100%',
-    },
-    title: {
-      marginBottom: 20,
-    },
-    text: {
-      color: COLORS.gray,
-      marginBottom: 20,
-    },
+const styles = StyleSheet.create({
+  container: {
+    gap: 10,
+    marginTop: 50,
+    height: '100%',
   },
-);
+  title: {
+    marginBottom: 20,
+  },
+  text: {
+    color: COLORS.gray,
+    marginBottom: 20,
+  },
+});

@@ -9,10 +9,10 @@ export enum PET_TYPES {
 }
 
 export interface Pet {
-  id: string;
+  id?: string;
   name: string;
   birthday?: Date;
-  petType: typeof PET_TYPES;
+  type: typeof PET_TYPES;
   breed?: string;
   weight?: number;
   chipNumber?: string;
@@ -37,6 +37,7 @@ export interface PetRegister {
   type: string;
   createdAt: string;
 }
+
 export interface PetRegisterResponse {
   data: PetRegister[] | null;
   error: string | null;

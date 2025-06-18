@@ -6,13 +6,14 @@ import { useEffect, useState } from 'react';
 import 'react-native-reanimated';
 import { AuthContext } from '@/contexts/AuthContext';
 import { PetContext } from '@/contexts/PetContext';
+import { Pet } from '@/constants/types';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [userToken, setUserToken] = useState<string>('');
-  const [selectedPetId, setSelectedPetId] = useState<string | null>(null);
+  const [selectedPet, setSelectedPet] = useState<Pet | null>(null);
   const router = useRouter();
   const [loaded] = useFonts({
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
@@ -35,14 +36,16 @@ export default function RootLayout() {
   }
 
   return (
-    <AuthContext.Provider value={{
-      token: userToken,
-      setToken: setUserToken,
-    }}>
-      <PetContext.Provider value={{
-        selectedPetId,
-        setSelectedPetId,
+    <AuthContext.Provider
+      value={{
+        token: userToken,
+        setToken: setUserToken,
       }}>
+      <PetContext.Provider
+        value={{
+          selectedPet,
+          setSelectedPet,
+        }}>
         <Stack>
           <Stack.Screen name="login" options={{ headerShown: false }} />
           <Stack.Screen name="register" options={{ headerShown: false }} />

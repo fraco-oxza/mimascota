@@ -7,30 +7,32 @@ import InputField from '@/components/ui/InputField';
 import DateField from '@/components/ui/DateInputField';
 import ImagePicker from '@/components/pet-register/PetImagePicker';
 import TextButton from '@/components/ui/TextButton';
-import { useFocusEffect } from 'expo-router';
-import {
-  FirstStepPetRegisterSchema,
-  SecondStepPetRegisterSchema,
-} from '@/constants/schemas';
+import { router, useFocusEffect } from 'expo-router';
+import { FirstStepPetRegisterSchema, SecondStepPetRegisterSchema } from '@/constants/schemas';
 import PetTypeInput from '@/components/pet-register/PetTypeInput';
+import { useAuthContext } from '@/contexts/AuthContext';
+import useFadingText from '@/hooks/useFadingText';
+import FadingText from '@/components/ui/FadingText';
+import { createPet } from '@/lib/api';
+import { Pet, PET_TYPES } from '@/constants/types';
 
 export default function PetRegisterScreen() {
-  const [image, setImage] = useState<string | null>(null);
+  const [image, setImage] = useState<string | undefined>(undefined);
   const [petName, setPetName] = useState<string>('');
   const [petType, setPetType] = useState<string>('');
   const [petBreed, setPetBreed] = useState<string>('');
   const [petChipNum, setPetChipNum] = useState<string>('');
   const [secondRegisterStep, setSecondRegisterStep] = useState<boolean>(false);
   const [weight, setWeight] = useState<number>(0.0);
-  const [birthdate, setBirthdate] = useState<Date | null>(null);
-
+  const [birthdate, setBirthdate] = useState<Date | undefined>(undefined);
   const [petNameError, setPetNameError] = useState<string>('');
   const [petTypeError, setPetTypeError] = useState<string>('');
   const [petBreedError, setPetBreedError] = useState<string>('');
   const [petChipError, setPetChipError] = useState<string>('');
   const [petWeightError, setPetWeightError] = useState<string>('');
   const [petBirthdateError, setPetBirthdateError] = useState<string>('');
-  const [error, setError] = useState<boolean>(false);
+  const { token } = useAuthContext();
+  const { message, isVisible, showMessage } = useFadingText(2500);
 
   useFocusEffect(
     useCallback(() => {
@@ -39,8 +41,8 @@ export default function PetRegisterScreen() {
       setPetName('');
       setPetBreed('');
       setPetChipNum('');
-      setBirthdate(null);
-      setImage(null);
+      setBirthdate(undefined);
+      setImage(undefined);
       setPetType('');
       setWeight(0.0);
       setSecondRegisterStep(false);
@@ -54,7 +56,6 @@ export default function PetRegisterScreen() {
     setPetChipError('');
     setPetWeightError('');
     setPetBirthdateError('');
-    setError(false);
   };
 
   const handleFirstStep = () => {
@@ -69,8 +70,6 @@ export default function PetRegisterScreen() {
     if (!validateFields.success) {
       const errors = validateFields.error.flatten().fieldErrors;
 
-      setError(true);
-
       if (errors.name) setPetNameError(errors.name[0]);
       if (errors.type) setPetTypeError(errors.type[0]);
       if (errors.breed) setPetBreedError(errors.breed[0]);
@@ -81,7 +80,7 @@ export default function PetRegisterScreen() {
     setSecondRegisterStep(true);
   };
 
-  const handleSecondStep = () => {
+  const handleSecondStep = async () => {
     cleanAllErrors();
 
     const validateFields = SecondStepPetRegisterSchema.safeParse({
@@ -93,8 +92,6 @@ export default function PetRegisterScreen() {
     if (!validateFields.success) {
       const errors = validateFields.error.flatten().fieldErrors;
 
-      setError(true);
-
       if (errors.microchip) setPetChipError(errors.microchip[0]);
       if (errors.weight) setPetWeightError(errors.weight[0]);
       if (errors.birthdate) setPetBirthdateError(errors.birthdate[0]);
@@ -102,9 +99,23 @@ export default function PetRegisterScreen() {
       return;
     }
 
-    if (!error) {
-      //API call
+    const newPet: Pet = {
+      name: petName,
+      birthday: birthdate,
+      type: petType as unknown as typeof PET_TYPES,
+      breed: petBreed,
+      weight: weight,
+      chipNumber: petChipNum,
+    };
+
+    const { data, error } = await createPet(newPet, token);
+
+    if (error || data == null) {
+      showMessage(error);
+      return;
     }
+
+    router.replace('/');
   };
 
   const goBackFirstStep = () => {
@@ -169,6 +180,9 @@ export default function PetRegisterScreen() {
               errorMsg={petBirthdateError}
               optional={true}
             />
+
+            <FadingText message={message} isVisible={isVisible} />
+
             <TextButton
               onPress={handleSecondStep}
               text={'Añadir mascota'}

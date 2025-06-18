@@ -1,33 +1,26 @@
 import React, { useState } from 'react';
-import {
-  Platform,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { COLORS, MISC } from '@/constants/styles';
 
 interface DatePickerFieldProps {
   label: string;
-  value: Date | null;
-  setValue: React.Dispatch<React.SetStateAction<Date | null>>;
+  value: Date | undefined;
+  setValue: React.Dispatch<React.SetStateAction<Date | undefined>>;
   placeholder?: string;
   errorMsg?: string;
   optional?: boolean;
 }
 
 export default function DatePickerField({
-  label,
-  value,
-  setValue,
-  placeholder = 'dd / mm / aaaa',
-  errorMsg,
-  optional = false,
-}: DatePickerFieldProps) {
+                                          label,
+                                          value,
+                                          setValue,
+                                          placeholder = 'dd / mm / aaaa',
+                                          errorMsg,
+                                          optional = false,
+                                        }: DatePickerFieldProps) {
   const [showPicker, setShowPicker] = useState(false);
 
   const handleOpenPicker = () => {
