@@ -7,7 +7,7 @@ export async function createPet(
   response: express.Response
 ): Promise<void> {
   try {
-    const { name, birthday, type, breed, weight, chipNumber, photoUrl } =
+    const { name, birthday: birthdayString, type, breed, weight, chipNumber, photoUrl } =
       request.body;
 
     const ownerId = request.user?.id;
@@ -24,6 +24,8 @@ export async function createPet(
       return;
     }
 
+    const birthday = birthdayString ? new Date(birthdayString) : null;
+
     const id = await app.locals.petService.createPet(
       ownerId,
       name,
@@ -39,7 +41,7 @@ export async function createPet(
       id,
       ownerId,
       name,
-      birthday,
+      birthday: birthday?.toISOString(), // Ensure birthday is sent back in ISO format
       type,
       breed,
       weight,
