@@ -76,14 +76,20 @@ export default function EventsBlock() {
         'Evento',
         `${description.trim()} - ${formatDate(selectedDate)}`,
         'evento',
-        selectedPet.id
+        selectedPet.id,
       );
 
       if (error) {
         Alert.alert('Error', 'No se pudo agregar el evento');
       } else {
         Alert.alert('Éxito', 'Evento agregado con éxito', [
-          { text: 'OK', onPress: () => { closeModal(); fetchEvents(); } },
+          {
+            text: 'OK',
+            onPress: () => {
+              closeModal();
+              fetchEvents();
+            },
+          },
         ]);
       }
     } catch {
@@ -107,11 +113,16 @@ export default function EventsBlock() {
         <View style={styles.header}>
           <Text style={styles.title}>Próximos eventos</Text>
           <TouchableOpacity style={styles.plusButton} onPress={openModal}>
-            <Ionicons name="add" size={MISC.smallIconSize} color={COLORS.eventText} />
+            <Ionicons
+              name="add"
+              size={MISC.smallIconSize}
+              color={COLORS.eventText}
+            />
           </TouchableOpacity>
         </View>
 
-        <ScrollView style={showAll ? styles.scrollExpanded : styles.scrollCompact}>
+        <ScrollView
+          style={showAll ? styles.scrollExpanded : styles.scrollCompact}>
           {events.length > 0 ? (
             events.map(event => (
               <View key={event.id} style={styles.eventItem}>
@@ -135,17 +146,17 @@ export default function EventsBlock() {
         </ScrollView>
 
         <TouchableOpacity onPress={() => setShowAll(!showAll)}>
-          <Text style={styles.linkText}>{showAll ? 'Ver menos' : 'Ver todos'}</Text>
+          <Text style={styles.linkText}>
+            {showAll ? 'Ver menos' : 'Ver todos'}
+          </Text>
         </TouchableOpacity>
       </View>
-
 
       <Modal
         animationType="slide"
         transparent={true}
         visible={modalVisible}
-        onRequestClose={closeModal}
-      >
+        onRequestClose={closeModal}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
@@ -168,10 +179,15 @@ export default function EventsBlock() {
               <Text style={styles.inputLabel}>Fecha</Text>
               <TouchableOpacity
                 style={styles.dateButton}
-                onPress={() => setShowDatePicker(true)}
-              >
-                <Text style={styles.dateButtonText}>{formatDate(selectedDate)}</Text>
-                <Ionicons name="calendar-outline" size={20} color={COLORS.gray} />
+                onPress={() => setShowDatePicker(true)}>
+                <Text style={styles.dateButtonText}>
+                  {formatDate(selectedDate)}
+                </Text>
+                <Ionicons
+                  name="calendar-outline"
+                  size={20}
+                  color={COLORS.gray}
+                />
               </TouchableOpacity>
 
               {showDatePicker && (
@@ -186,14 +202,15 @@ export default function EventsBlock() {
             </View>
 
             <View style={styles.modalFooter}>
-              <TouchableOpacity style={styles.cancelButton} onPress={closeModal}>
+              <TouchableOpacity
+                style={styles.cancelButton}
+                onPress={closeModal}>
                 <Text style={styles.cancelButtonText}>Cancelar</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.addButton, loading && styles.addButtonDisabled]}
                 onPress={handleAddEvent}
-                disabled={loading}
-              >
+                disabled={loading}>
                 <Text style={styles.addButtonText}>
                   {loading ? 'Guardando...' : 'Agregar'}
                 </Text>

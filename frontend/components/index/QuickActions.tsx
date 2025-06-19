@@ -22,12 +22,16 @@ export default function QuickActions() {
   const { selectedPet } = usePetContext();
 
   const [modalVisible, setModalVisible] = useState(false);
-  const [actionType, setActionType] = useState<'salud' | 'baño' | 'paseo' | null>(null);
+  const [actionType, setActionType] = useState<
+    'salud' | 'baño' | 'paseo' | null
+  >(null);
   const [description, setDescription] = useState('');
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [bathOption, setBathOption] = useState<'baño' | 'baño antipulgas'>('baño');
+  const [bathOption, setBathOption] = useState<'baño' | 'baño antipulgas'>(
+    'baño',
+  );
 
   const openModal = (type: 'salud' | 'baño' | 'paseo') => {
     setActionType(type);
@@ -89,7 +93,7 @@ export default function QuickActions() {
         actionType!.charAt(0).toUpperCase() + actionType!.slice(1),
         `${finalDescription} - ${formatDate(selectedDate)}`,
         finalType,
-        selectedPet.id
+        selectedPet.id,
       );
 
       if (error) {
@@ -136,34 +140,62 @@ export default function QuickActions() {
       <Text style={styles.title}>Acciones rápidas</Text>
       <View style={styles.actionsRow}>
         <TouchableOpacity
-          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.healthContainer }]}
-          onPress={() => openModal('salud')}
-        >
-          <FontAwesome name="heartbeat" size={MISC.largeIconSize} color={COLORS.healthText} />
-          <Text style={[styles.label, { color: COLORS.healthText }]}>Salud</Text>
+          style={[
+            styles.card,
+            LIB.shadow,
+            { backgroundColor: COLORS.healthContainer },
+          ]}
+          onPress={() => openModal('salud')}>
+          <FontAwesome
+            name="heartbeat"
+            size={MISC.largeIconSize}
+            color={COLORS.healthText}
+          />
+          <Text style={[styles.label, { color: COLORS.healthText }]}>
+            Salud
+          </Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.ShowerContainer }]}
-          onPress={() => openModal('baño')}
-        >
-          <FontAwesome5 name="shower" size={MISC.largeIconSize} color={COLORS.showerText} />
+          style={[
+            styles.card,
+            LIB.shadow,
+            { backgroundColor: COLORS.ShowerContainer },
+          ]}
+          onPress={() => openModal('baño')}>
+          <FontAwesome5
+            name="shower"
+            size={MISC.largeIconSize}
+            color={COLORS.showerText}
+          />
           <Text style={[styles.label, { color: COLORS.showerText }]}>Baño</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.rideContainer }]}
-          onPress={() => openModal('paseo')}
-        >
-          <FontAwesome5 name="tree" size={MISC.largeIconSize} color={COLORS.rideText} />
+          style={[
+            styles.card,
+            LIB.shadow,
+            { backgroundColor: COLORS.rideContainer },
+          ]}
+          onPress={() => openModal('paseo')}>
+          <FontAwesome5
+            name="tree"
+            size={MISC.largeIconSize}
+            color={COLORS.rideText}
+          />
           <Text style={[styles.label, { color: COLORS.rideText }]}>Paseo</Text>
         </TouchableOpacity>
       </View>
 
       {/* Modal */}
-      <Modal animationType="slide" transparent={true} visible={modalVisible} onRequestClose={closeModal}>
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={closeModal}>
         <View style={styles.modalOverlay}>
-          <View style={[styles.modalContent, { backgroundColor: getModalColor() }]}>
+          <View
+            style={[styles.modalContent, { backgroundColor: getModalColor() }]}>
             <Text style={[styles.modalTitle, { color: getTextColor() }]}>
               Registrar {actionType}
             </Text>
@@ -179,7 +211,7 @@ export default function QuickActions() {
 
             {actionType === 'baño' && (
               <View style={styles.selector}>
-                {['Baño', 'Baño antipulgas'].map((option) => (
+                {['Baño', 'Baño antipulgas'].map(option => (
                   <TouchableOpacity
                     key={option}
                     style={[
@@ -193,17 +225,18 @@ export default function QuickActions() {
                         borderWidth: 1,
                       },
                     ]}
-                    onPress={() => setBathOption(option as 'baño' | 'baño antipulgas')}
-                  >
+                    onPress={() =>
+                      setBathOption(option as 'baño' | 'baño antipulgas')
+                    }>
                     <Text
                       style={{
-                        color: bathOption === option
-                          ? COLORS.ShowerContainer
-                          : COLORS.showerText,
+                        color:
+                          bathOption === option
+                            ? COLORS.ShowerContainer
+                            : COLORS.showerText,
                         fontWeight: 'bold',
                         textAlign: 'center',
-                      }}
-                    >
+                      }}>
                       {option}
                     </Text>
                   </TouchableOpacity>
@@ -213,8 +246,7 @@ export default function QuickActions() {
 
             <TouchableOpacity
               style={styles.dateButton}
-              onPress={() => setShowDatePicker(true)}
-            >
+              onPress={() => setShowDatePicker(true)}>
               <Text style={styles.dateButtonText}>
                 {formatDate(selectedDate)}
               </Text>
@@ -232,7 +264,9 @@ export default function QuickActions() {
             )}
 
             <View style={styles.modalFooter}>
-              <TouchableOpacity onPress={closeModal} style={styles.cancelButton}>
+              <TouchableOpacity
+                onPress={closeModal}
+                style={styles.cancelButton}>
                 <Text style={styles.cancelText}>Cancelar</Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -245,8 +279,7 @@ export default function QuickActions() {
                       : getTextColor(),
                   },
                 ]}
-                disabled={loading}
-              >
+                disabled={loading}>
                 <Text style={[styles.saveText, { color: COLORS.base }]}>
                   {loading ? 'Guardando...' : 'Guardar'}
                 </Text>
