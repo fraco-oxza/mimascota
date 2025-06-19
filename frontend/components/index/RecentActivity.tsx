@@ -1,22 +1,29 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Entypo, FontAwesome5 } from '@expo/vector-icons';
+import { Entypo, FontAwesome5, MaterialCommunityIcons } from '@expo/vector-icons';
 import { COLORS, LIB, MISC } from '@/constants/styles';
 import { getRegister } from '@/lib/api';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { usePetContext } from '@/contexts/PetContext';
-import { PetRegisterResponse } from '@/constants/types';
+import { PetRegister } from '@/constants/types';
 
 export default function RecentActivity() {
   const { token } = useAuthContext();
   const { selectedPet } = usePetContext();
-  const [activities, setActivities] = useState<PetRegisterResponse['data']>([]);
+  const [activities, setActivities] = useState<PetRegister[]>([]);
 
   const fetchActivities = async () => {
     if (!selectedPet?.id) return;
-    const { data, error } = await getRegister(token, selectedPet.id);
+    const { data, error } = await getRegister(token, selectedPet.id.toString());
     if (!error && data) {
-      setActivities(data);
+      const sorted = [...data].sort((a, b) => {
+        const dateA = new Date(a.visitDate || '').getTime();
+        const dateB = new Date(b.visitDate || '').getTime();
+        return dateB - dateA;
+      });
+      setActivities(sorted);
+    } else {
+      setActivities([]);
     }
   };
 
@@ -27,6 +34,7 @@ export default function RecentActivity() {
   const getIcon = (type: string) => {
     switch (type.toLowerCase()) {
       case 'comida':
+      case 'alimentación':
         return (
           <FontAwesome5
             name="utensils"
@@ -40,6 +48,18 @@ export default function RecentActivity() {
         );
       case 'paseo':
         return <Entypo name="tree" size={MISC.midIconSize} color="#207325" />;
+      case 'salud':
+        return (
+          <MaterialCommunityIcons
+            name="medical-bag"
+            size={MISC.midIconSize}
+            color="#D33E43"
+          />
+        );
+      case 'baño':
+        return (
+          <FontAwesome5 name="shower" size={MISC.midIconSize} color="#3A82B1" />
+        );
       default:
         return (
           <FontAwesome5
@@ -51,6 +71,16 @@ export default function RecentActivity() {
     }
   };
 
+  const formatDate = (dateStr: string) => {
+    if (!dateStr) return '';
+    const date = new Date(dateStr);
+    return date.toLocaleDateString('es-CL', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    });
+  };
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Actividad reciente</Text>
@@ -59,16 +89,16 @@ export default function RecentActivity() {
           activities.map(activity => (
             <View key={activity.id} style={[styles.card, LIB.shadow]}>
               <View style={styles.left}>
-                {getIcon(activity.type)}
+                {getIcon(activity.tipo)}
                 <View style={styles.textContainer}>
-                  <Text style={styles.label}>{activity.name}</Text>
+                  <Text style={styles.label}>{activity.nombre}</Text>
                   <Text style={styles.time}>
-                    {activity.description || 'Sin descripción'}
+                    {activity.detalles || 'Sin detalles'}
                   </Text>
                 </View>
               </View>
               <Text style={styles.value}>
-                {activity.createdAt?.slice(0, 10) || ''}
+                {formatDate(activity.visitDate ?? '')}
               </Text>
             </View>
           ))

@@ -167,26 +167,27 @@ function createTokenHeader(token: string) {
 
 export async function addRegister(
   token: string,
-  name: string,
-  description: string,
-  type: string,
   petId: number,
-): Promise<any | null> {
-  return fetchAPI(`api/v1/pet/${petId}/register`, 'POST', {
+  nombre: string,
+  tipo: string,
+  visitDate: string,
+  detalles: string,
+): Promise<PetRegisterResponse> {
+  return fetchAPI(`api/v1/pet/${petId}/medical-history`, 'POST', {
     headers: createTokenHeader(token),
     body: {
-      name,
-      description,
-      type,
+      nombre,
+      tipo,
+      visitDate,
+      detalles,
     },
   });
 }
-
 export async function getRegister(
   token: string,
   petId: string,
 ): Promise<PetRegisterResponse> {
-  return fetchAPI(`api/v1/pet/${petId}/register`, 'GET', {
+  return fetchAPI(`api/v1/pet/${petId}/medical-history`, 'GET', {
     headers: createTokenHeader(token),
   });
 }
