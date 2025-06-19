@@ -54,10 +54,10 @@ describe("Pet related test", () => {
         password: "password123",
         name: "Test Owner",
       })
-      .set("Content-Type", "application/json")
+      .set("Content-petType", "application/json")
       .set("Accept", "application/json")
       .expect(200)
-      .expect("Content-Type", /json/);
+      .expect("Content-petType", /json/);
 
     const ownerId = ownerResponse.body.id;
     const mockToken = jwt.sign({ sub: ownerId }, "81fee6c53cb1546d6a80");
@@ -68,11 +68,11 @@ describe("Pet related test", () => {
       .send({
         name: "Firulais",
         birthday: "2020-01-01",
-        type: "DOG",
+        petType: "DOG",
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
-        photoUrl: "http://example.com/firulais.jpg",
+        photo: "http://example.com/firulais.jpg",
       })
       .expect(200)
       .expect("Content-Type", /json/);
@@ -121,7 +121,7 @@ describe("Pet related test", () => {
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
-        photoUrl: "http://example.com/firulais.jpg",
+        photo: "http://example.com/firulais.jpg",
       })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -177,7 +177,7 @@ describe("Pet related test", () => {
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
-        photoUrl: "http://example.com/firulais.jpg",
+        photo: "http://example.com/firulais.jpg",
       });
 
     const response = await request(app)
@@ -190,7 +190,7 @@ describe("Pet related test", () => {
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
-        photoUrl: "http://example.com/firulais.jpg",
+        photo: "http://example.com/firulais.jpg",
       })
       .set("Content-Type", "application/json")
       .set("Accept", "application/json")
@@ -255,7 +255,7 @@ describe("GET /api/v1/pets", () => {
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
-        photoUrl: "http://example.com/firulais.jpg",
+        photo: "http://example.com/firulais.jpg",
       });
     const postResponse2 = await request(app)
       .post("/api/v1/pet")
@@ -267,14 +267,14 @@ describe("GET /api/v1/pets", () => {
         breed: "Siamese",
         weight: 2,
         chipNumber: "456",
-        photoUrl: "http://example.com/milo.jpg",
+        photo: "http://example.com/milo.jpg",
       });
 
     const response = await request(app)
       .get("/api/v1/pets")
       .set("Authorization", `Bearer ${mockToken}`)
       .expect(200)
-      .expect("Content-Type", /json/);
+      .expect("Content-petType", /json/);
 
     expect(response.body).toEqual([
       {
@@ -282,7 +282,7 @@ describe("GET /api/v1/pets", () => {
         id: 1,
         name: "Firulais",
         birthday: "2020-01-01T00:00:00.000Z",
-        petType: "DOG",
+        petpetType: "DOG",
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
@@ -293,7 +293,7 @@ describe("GET /api/v1/pets", () => {
         id: 2,
         name: "Milo",
         birthday: "2021-02-15T00:00:00.000Z",
-        petType: "CAT",
+        petpetType: "CAT",
         breed: "Siamese",
         weight: 2,
         chipNumber: "456",
@@ -327,10 +327,10 @@ describe("get a pet by ID", () => {
         password: "password123",
         name: "Test Owner",
       })
-      .set("Content-Type", "application/json")
+      .set("Content-petType", "application/json")
       .set("Accept", "application/json")
       .expect(200)
-      .expect("Content-Type", /json/);
+      .expect("Content-petType", /json/);
 
     const ownerId = ownerResponse.body.id;
     const mockToken = jwt.sign({ sub: ownerId }, "81fee6c53cb1546d6a80");
@@ -340,11 +340,11 @@ describe("get a pet by ID", () => {
       .send({
         name: "Firulais",
         birthday: "2020-01-01",
-        type: "DOG",
+        petType: "DOG",
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
-        photoUrl: "http://example.com/firulais.jpg",
+        photo: "http://example.com/firulais.jpg",
       });
     const postResponse2 = await request(app)
       .post("/api/v1/pet")
@@ -352,18 +352,18 @@ describe("get a pet by ID", () => {
       .send({
         name: "Buddy",
         birthday: "2021-02-15",
-        type: "DOG",
+        petType: "DOG",
         breed: "NA",
         weight: 3,
         chipNumber: "1234",
-        photoUrl: "http://example.com/buddy.jpg",
+        photo: "http://example.com/buddy.jpg",
       });
     const petId = postResponse2.body.id;
     const response = await request(app)
       .get(`/api/v1/pet/${petId}`)
       .set("Authorization", `Bearer ${mockToken}`)
       .expect(200)
-      .expect("Content-Type", /json/);
+      .expect("Content-petType", /json/);
   });
 
   it("GET api/vi/pet/ownerId/pet/ > should return error", async () => {
@@ -390,10 +390,10 @@ describe("get a pet by ID", () => {
         password: "password123",
         name: "Test Owner",
       })
-      .set("Content-Type", "application/json")
+      .set("Content-petType", "application/json")
       .set("Accept", "application/json")
       .expect(200)
-      .expect("Content-Type", /json/);
+      .expect("Content-petType", /json/);
 
     const ownerId = ownerResponse.body.id;
     const mockToken = jwt.sign({ sub: ownerId }, "81fee6c53cb1546d6a80");
@@ -403,11 +403,11 @@ describe("get a pet by ID", () => {
       .send({
         name: "Firulais",
         birthday: "2020-01-01",
-        type: "DOG",
+        petType: "DOG",
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
-        photoUrl: "http://example.com/firulais.jpg",
+        photo: "http://example.com/firulais.jpg",
       });
     const postResponse2 = await request(app)
       .post("/api/v1/pet")
@@ -415,17 +415,17 @@ describe("get a pet by ID", () => {
       .send({
         name: "Milo",
         birthday: "2021-02-15",
-        type: "CAT",
+        petType: "CAT",
         breed: "Siamese",
         weight: 2,
         chipNumber: "456",
-        photoUrl: "http://example.com/milo.jpg",
+        photo: "http://example.com/milo.jpg",
       });
     const response = await request(app)
       .get("/api/v1/pet/555")
       .set("Authorization", `Bearer ${mockToken}`)
       .expect(404)
-      .expect("Content-Type", /json/);
+      .expect("Content-petType", /json/);
   });
 });
 describe("delete pet by ID", () => {
@@ -464,10 +464,10 @@ describe("delete pet by ID", () => {
         password: "password123",
         name: "Test Owner",
       })
-      .set("Content-Type", "application/json")
+      .set("Content-petType", "application/json")
       .set("Accept", "application/json")
       .expect(200)
-      .expect("Content-Type", /json/);
+      .expect("Content-petType", /json/);
 
     const ownerId = ownerResponse.body.id;
     const mockToken = jwt.sign({ sub: ownerId }, "81fee6c53cb1546d6a80");
@@ -477,17 +477,17 @@ describe("delete pet by ID", () => {
       .send({
         name: "Firulais",
         birthday: "2020-01-01",
-        type: "DOG",
+        petType: "DOG",
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
-        photoUrl: "http://example.com/firulais.jpg",
+        photo: "http://example.com/firulais.jpg",
       });
     const response = await request(app)
       .delete(`/api/v1/pet/${postResponse.body.id}`)
       .set("Authorization", `Bearer ${mockToken}`)
       .expect(200)
-      .expect("Content-Type", /json/);
+      .expect("Content-petType", /json/);
   });
 
   it("should return an error if the pet does not exist", async () => {
@@ -514,10 +514,10 @@ describe("delete pet by ID", () => {
         password: "password123",
         name: "Test Owner",
       })
-      .set("Content-Type", "application/json")
+      .set("Content-petType", "application/json")
       .set("Accept", "application/json")
       .expect(200)
-      .expect("Content-Type", /json/);
+      .expect("Content-petType", /json/);
 
     const ownerId = ownerResponse.body.id;
     const mockToken = jwt.sign({ sub: ownerId }, "81fee6c53cb1546d6a80");
@@ -527,17 +527,17 @@ describe("delete pet by ID", () => {
       .send({
         name: "Firulais",
         birthday: "2020-01-01",
-        type: "DOG",
+        petType: "DOG",
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
-        photoUrl: "http://example.com/firulais.jpg",
+        photo: "http://example.com/firulais.jpg",
       });
     const response = await request(app)
       .delete("/api/v1/pet/999")
       .set("Authorization", `Bearer ${mockToken}`)
       .expect(404)
-      .expect("Content-Type", /json/);
+      .expect("Content-petType", /json/);
 
     expect(response.body).toEqual({
       error: "Pet not found",

@@ -7,7 +7,7 @@ export async function createPet(
   response: express.Response
 ): Promise<void> {
   try {
-    const { name, birthday, type, breed, weight, chipNumber, photoUrl } =
+    const { name, birthday, petType, breed, weight, chipNumber, photo } =
       request.body;
 
     const ownerId = request.user?.id;
@@ -19,7 +19,7 @@ export async function createPet(
       return;
     }
 
-    if (!name || !type) {
+    if (!name || !petType) {
       response.status(400).json({ error: "Name and Type field are required" });
       return;
     }
@@ -28,11 +28,11 @@ export async function createPet(
       ownerId,
       name,
       birthday,
-      type,
+      petType,
       breed,
       weight,
       chipNumber,
-      photoUrl
+      photo
     );
 
     response.status(200).json({
@@ -40,11 +40,11 @@ export async function createPet(
       ownerId,
       name,
       birthday,
-      type,
+      petType,
       breed,
       weight,
       chipNumber,
-      photoUrl,
+      photo
     });
   } catch (err: any) {
     if (err.message === "Pet already exists") {
