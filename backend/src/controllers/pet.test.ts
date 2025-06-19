@@ -54,10 +54,10 @@ describe("Pet related test", () => {
         password: "password123",
         name: "Test Owner",
       })
-      .set("Content-petType", "application/json")
+      .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(200)
-      .expect("Content-petType", /json/);
+      .expect("Content-Type", /json/);
 
     const ownerId = ownerResponse.body.id;
     const mockToken = jwt.sign({ sub: ownerId }, "81fee6c53cb1546d6a80");
@@ -274,11 +274,11 @@ describe("GET /api/v1/pets", () => {
       .get("/api/v1/pets")
       .set("Authorization", `Bearer ${mockToken}`)
       .expect(200)
-      .expect("Content-petType", /json/);
+      .expect("Content-Type", /json/);
 
     expect(response.body).toEqual([
       {
-        ownerId:1,
+        ownerId: 1,
         id: 1,
         name: "Firulais",
         birthday: "2020-01-01T00:00:00.000Z",
@@ -289,7 +289,7 @@ describe("GET /api/v1/pets", () => {
         photo: "http://example.com/firulais.jpg",
       },
       {
-        ownerId:1,
+        ownerId: 1,
         id: 2,
         name: "Milo",
         birthday: "2021-02-15T00:00:00.000Z",
@@ -327,10 +327,10 @@ describe("get a pet by ID", () => {
         password: "password123",
         name: "Test Owner",
       })
-      .set("Content-petType", "application/json")
+      .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(200)
-      .expect("Content-petType", /json/);
+      .expect("Content-Type", /json/);
 
     const ownerId = ownerResponse.body.id;
     const mockToken = jwt.sign({ sub: ownerId }, "81fee6c53cb1546d6a80");
@@ -363,7 +363,7 @@ describe("get a pet by ID", () => {
       .get(`/api/v1/pet/${petId}`)
       .set("Authorization", `Bearer ${mockToken}`)
       .expect(200)
-      .expect("Content-petType", /json/);
+      .expect("Content-Type", /json/);
   });
 
   it("GET api/vi/pet/ownerId/pet/ > should return error", async () => {
@@ -390,10 +390,10 @@ describe("get a pet by ID", () => {
         password: "password123",
         name: "Test Owner",
       })
-      .set("Content-petType", "application/json")
+      .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(200)
-      .expect("Content-petType", /json/);
+      .expect("Content-Type", /json/);
 
     const ownerId = ownerResponse.body.id;
     const mockToken = jwt.sign({ sub: ownerId }, "81fee6c53cb1546d6a80");
@@ -425,7 +425,7 @@ describe("get a pet by ID", () => {
       .get("/api/v1/pet/555")
       .set("Authorization", `Bearer ${mockToken}`)
       .expect(404)
-      .expect("Content-petType", /json/);
+      .expect("Content-Type", /json/);
   });
 });
 describe("delete pet by ID", () => {
@@ -464,10 +464,10 @@ describe("delete pet by ID", () => {
         password: "password123",
         name: "Test Owner",
       })
-      .set("Content-petType", "application/json")
+      .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(200)
-      .expect("Content-petType", /json/);
+      .expect("Content-Type", /json/);
 
     const ownerId = ownerResponse.body.id;
     const mockToken = jwt.sign({ sub: ownerId }, "81fee6c53cb1546d6a80");
@@ -487,7 +487,7 @@ describe("delete pet by ID", () => {
       .delete(`/api/v1/pet/${postResponse.body.id}`)
       .set("Authorization", `Bearer ${mockToken}`)
       .expect(200)
-      .expect("Content-petType", /json/);
+      .expect("Content-Type", /json/);
   });
 
   it("should return an error if the pet does not exist", async () => {
@@ -514,10 +514,10 @@ describe("delete pet by ID", () => {
         password: "password123",
         name: "Test Owner",
       })
-      .set("Content-petType", "application/json")
+      .set("Content-Type", "application/json")
       .set("Accept", "application/json")
       .expect(200)
-      .expect("Content-petType", /json/);
+      .expect("Content-Type", /json/);
 
     const ownerId = ownerResponse.body.id;
     const mockToken = jwt.sign({ sub: ownerId }, "81fee6c53cb1546d6a80");
@@ -537,7 +537,7 @@ describe("delete pet by ID", () => {
       .delete("/api/v1/pet/999")
       .set("Authorization", `Bearer ${mockToken}`)
       .expect(404)
-      .expect("Content-petType", /json/);
+      .expect("Content-Type", /json/);
 
     expect(response.body).toEqual({
       error: "Pet not found",
