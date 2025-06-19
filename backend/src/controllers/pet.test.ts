@@ -271,14 +271,14 @@ describe("GET /api/v1/pets", () => {
       });
 
     const response = await request(app)
-      .get("/api/v1/pets/1")
+      .get("/api/v1/pets")
       .set("Authorization", `Bearer ${mockToken}`)
       .expect(200)
       .expect("Content-Type", /json/);
 
     expect(response.body).toEqual([
       {
-        ownerId: ownerId,
+        ownerId:1,
         id: 1,
         name: "Firulais",
         birthday: "2020-01-01T00:00:00.000Z",
@@ -289,7 +289,7 @@ describe("GET /api/v1/pets", () => {
         photo: "http://example.com/firulais.jpg",
       },
       {
-        ownerId: ownerId,
+        ownerId:1,
         id: 2,
         name: "Milo",
         birthday: "2021-02-15T00:00:00.000Z",

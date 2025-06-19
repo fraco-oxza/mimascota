@@ -29,8 +29,11 @@ export default function PetsScreen() {
       return;
     }
 
-    setAllUserPets(data);
-    setSelectedPet(data[0]);
+    setIsPetError(false);
+
+    setAllUserPets(data as Pet[]);
+
+    if (!selectedPet) setSelectedPet(data[0]);
   };
 
   const goToPetRegister = () => {
@@ -40,7 +43,7 @@ export default function PetsScreen() {
   useFocusEffect(
     useCallback(() => {
       requestAllPets();
-    }, []),
+    }, [selectedPet]),
   );
 
   return (
