@@ -1,10 +1,12 @@
 import { Image, StyleSheet, Text, TouchableNativeFeedback, View } from 'react-native';
 import { COLORS, LIB, MISC } from '@/constants/styles';
-import { PawPrint } from 'lucide-react-native';
+import { Bird, Cat, Dog, Fish, PawPrint, Rat, Turtle } from 'lucide-react-native';
 import React from 'react';
+import { PET_TYPES } from '@/constants/types';
 
 interface Props {
   name?: string;
+  type: typeof PET_TYPES | undefined;
   isPressable: boolean;
   onPress?: () => void;
   imageUrl?: string;
@@ -14,6 +16,7 @@ interface Props {
 
 export default function SelectPetButton({
                                           name,
+                                          type,
                                           isPressable,
                                           onPress,
                                           imageUrl,
@@ -21,6 +24,37 @@ export default function SelectPetButton({
                                           isActive,
                                         }: Props) {
   const buttonSize = small ? 80 : 125;
+  let petIcon;
+
+  switch (type) {
+    case 'DOG': {
+      petIcon = <Dog color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      break;
+    }
+    case 'CAT': {
+      petIcon = <Cat color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      break;
+    }
+    case 'FISH': {
+      petIcon = <Fish color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      break;
+    }
+    case 'BIRD': {
+      petIcon = <Bird color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      break;
+    }
+    case 'REPTILE': {
+      petIcon = <Turtle color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      break;
+    }
+    case 'RODENT': {
+      petIcon = <Rat color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      break;
+    }
+    default: {
+      petIcon = <PawPrint color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+    }
+  }
 
   return (
     <View style={styles.container}>
@@ -56,11 +90,7 @@ export default function SelectPetButton({
                   ? { borderColor: COLORS.accent }
                   : { borderColor: COLORS.primary },
               ]}>
-              <PawPrint
-                color={COLORS.placeHolderText}
-                size={MISC.largerIconSize}
-                style={styles.icon}
-              />
+              {petIcon}
             </View>
           )}
         </TouchableNativeFeedback>
@@ -89,9 +119,7 @@ const styles = StyleSheet.create({
   imageNotFound: {
     backgroundColor: COLORS.base,
   },
-  icon: {
-    transform: [{ rotateZ: '-55deg' }],
-  },
+  icon: {},
   buttonContainer: {
     overflow: 'hidden',
   },

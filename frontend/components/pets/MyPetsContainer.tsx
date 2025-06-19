@@ -15,6 +15,7 @@ export default function MyPetsContainer({ pets }: Props) {
     <View style={styles.myPetsContainer}>
       {pets?.map((pet: Pet) => (
         <SelectPetButton
+          type={pet?.petType}
           isPressable={true}
           imageUrl={pet.photoUrl}
           name={pet.name}

@@ -37,6 +37,7 @@ export default function SelectedPet({ imageUrl }: Props) {
   return (
     <View style={styles.container}>
       <SelectPetButton
+        type={selectedPet?.petType}
         imageUrl={imageUrl}
         isPressable={false}
         isActive={true}
