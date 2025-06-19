@@ -12,7 +12,7 @@ export interface Pet {
   id?: string;
   name: string;
   birthday?: Date;
-  type: typeof PET_TYPES;
+  petType: typeof PET_TYPES;
   breed?: string;
   weight?: number;
   chipNumber?: string;

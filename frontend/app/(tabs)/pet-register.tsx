@@ -102,7 +102,7 @@ export default function PetRegisterScreen() {
     const newPet: Pet = {
       name: petName,
       birthday: birthdate,
-      type: petType as unknown as typeof PET_TYPES,
+      petType: petType as unknown as typeof PET_TYPES,
       breed: petBreed,
       weight: weight,
       chipNumber: petChipNum,
