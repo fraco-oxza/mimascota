@@ -7,8 +7,15 @@ export async function createPet(
   response: express.Response
 ): Promise<void> {
   try {
-    const { name, birthday: birthdayString, type, breed, weight, chipNumber, photoUrl } =
-      request.body;
+    const {
+      name,
+      birthday: birthdayString,
+      type,
+      breed,
+      weight,
+      chipNumber,
+      photoUrl,
+    } = request.body;
 
     const ownerId = request.user?.id;
 
