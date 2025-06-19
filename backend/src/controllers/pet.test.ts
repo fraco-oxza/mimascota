@@ -278,7 +278,7 @@ describe("GET /api/v1/pets", () => {
 
     expect(response.body).toEqual([
       {
-        ownerId:1,
+        ownerId: 1,
         id: 1,
         name: "Firulais",
         birthday: "2020-01-01T00:00:00.000Z",
@@ -289,7 +289,7 @@ describe("GET /api/v1/pets", () => {
         photo: "http://example.com/firulais.jpg",
       },
       {
-        ownerId:1,
+        ownerId: 1,
         id: 2,
         name: "Milo",
         birthday: "2021-02-15T00:00:00.000Z",
