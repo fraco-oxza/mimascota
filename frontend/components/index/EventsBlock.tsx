@@ -1,21 +1,35 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  Modal,
+  TextInput,
+  Alert,
+} from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import DateTimePicker from '@react-native-community/datetimepicker';
 import { COLORS, LIB, MISC } from '@/constants/styles';
-import { router } from 'expo-router';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { usePetContext } from '@/contexts/PetContext';
-import { getRegister } from '@/lib/api';
+import { getRegister, addRegister } from '@/lib/api';
 import { PetRegisterResponse } from '@/constants/types';
 
 export default function EventsBlock() {
   const { token } = useAuthContext();
   const { selectedPet } = usePetContext();
   const [events, setEvents] = useState<PetRegisterResponse['data']>([]);
+  const [modalVisible, setModalVisible] = useState(false);
+  const [description, setDescription] = useState('');
+  const [selectedDate, setSelectedDate] = useState(new Date());
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [showAll, setShowAll] = useState(false); // NUEVO
 
   const fetchEvents = async () => {
     if (!selectedPet?.id) return;
-
     const { data, error } = await getRegister(token, selectedPet.id);
     if (!error && data) {
       const filteredEvents = data.filter(r => r.type === 'evento');
@@ -27,54 +41,168 @@ export default function EventsBlock() {
     fetchEvents();
   }, [selectedPet]);
 
-  const goToEventRegister = () => {
-    router.push('/event-register');
+  const openModal = () => {
+    setModalVisible(true);
+    setDescription('');
+    setSelectedDate(new Date());
   };
 
-  const goToAllEvents = () => {
-    router.push('/events');
+  const closeModal = () => {
+    setModalVisible(false);
+    setDescription('');
+    setSelectedDate(new Date());
+  };
+
+  const handleDateChange = (event: any, date?: Date) => {
+    setShowDatePicker(false);
+    if (date) setSelectedDate(date);
+  };
+
+  const handleAddEvent = async () => {
+    if (!description.trim()) {
+      Alert.alert('Error', 'Por favor ingresa una descripción');
+      return;
+    }
+
+    if (!selectedPet?.id) {
+      Alert.alert('Error', 'No hay mascota seleccionada');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const { error } = await addRegister(
+        token,
+        'Evento',
+        `${description.trim()} - ${formatDate(selectedDate)}`,
+        'evento',
+        selectedPet.id
+      );
+
+      if (error) {
+        Alert.alert('Error', 'No se pudo agregar el evento');
+      } else {
+        Alert.alert('Éxito', 'Evento agregado con éxito', [
+          { text: 'OK', onPress: () => { closeModal(); fetchEvents(); } },
+        ]);
+      }
+    } catch {
+      Alert.alert('Error', 'Ocurrió un error inesperado');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const formatDate = (date: Date) => {
+    return date.toLocaleDateString('es-ES', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    });
   };
 
   return (
-    <View style={[styles.card, LIB.shadow]}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Próximos eventos</Text>
-        <TouchableOpacity style={styles.plusButton} onPress={goToEventRegister}>
-          <Ionicons
-            name="add"
-            size={MISC.smallIconSize}
-            color={COLORS.eventText}
-          />
+    <>
+      <View style={[styles.card, LIB.shadow]}>
+        <View style={styles.header}>
+          <Text style={styles.title}>Próximos eventos</Text>
+          <TouchableOpacity style={styles.plusButton} onPress={openModal}>
+            <Ionicons name="add" size={MISC.smallIconSize} color={COLORS.eventText} />
+          </TouchableOpacity>
+        </View>
+
+        <ScrollView style={showAll ? styles.scrollExpanded : styles.scrollCompact}>
+          {events.length > 0 ? (
+            events.map(event => (
+              <View key={event.id} style={styles.eventItem}>
+                <Ionicons
+                  name="time-outline"
+                  size={MISC.smallIconSize}
+                  color={COLORS.primary}
+                  style={{ marginRight: 8 }}
+                />
+                <View style={styles.eventTextContainer}>
+                  <Text style={styles.eventTitle}>{event.name}</Text>
+                  <Text style={styles.eventDate}>
+                    {event.description || 'Sin descripción'}
+                  </Text>
+                </View>
+              </View>
+            ))
+          ) : (
+            <Text style={styles.placeholder}>No hay eventos registrados.</Text>
+          )}
+        </ScrollView>
+
+        <TouchableOpacity onPress={() => setShowAll(!showAll)}>
+          <Text style={styles.linkText}>{showAll ? 'Ver menos' : 'Ver todos'}</Text>
         </TouchableOpacity>
       </View>
 
-      <ScrollView style={{ maxHeight: 200 }}>
-        {events.length > 0 ? (
-          events.map(event => (
-            <View key={event.id} style={styles.eventItem}>
-              <Ionicons
-                name="time-outline"
-                size={MISC.smallIconSize}
-                color={COLORS.primary}
-                style={{ marginRight: 8 }}
-              />
-              <View style={styles.eventTextContainer}>
-                <Text style={styles.eventTitle}>{event.name}</Text>
-                <Text style={styles.eventDate}>
-                  {event.description || 'Sin descripción'}
-                </Text>
-              </View>
-            </View>
-          ))
-        ) : (
-          <Text style={styles.placeholder}>No hay eventos registrados.</Text>
-        )}
-      </ScrollView>
 
-      <TouchableOpacity onPress={goToAllEvents}>
-        <Text style={styles.linkText}>Ver todos</Text>
-      </TouchableOpacity>
-    </View>
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={closeModal}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Registrar Evento</Text>
+              <TouchableOpacity onPress={closeModal}>
+                <Ionicons name="close" size={24} color={COLORS.gray} />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.modalBody}>
+              <Text style={styles.inputLabel}>Descripción</Text>
+              <TextInput
+                style={styles.textInput}
+                placeholder="Ej: Control veterinario"
+                value={description}
+                onChangeText={setDescription}
+                multiline
+              />
+
+              <Text style={styles.inputLabel}>Fecha</Text>
+              <TouchableOpacity
+                style={styles.dateButton}
+                onPress={() => setShowDatePicker(true)}
+              >
+                <Text style={styles.dateButtonText}>{formatDate(selectedDate)}</Text>
+                <Ionicons name="calendar-outline" size={20} color={COLORS.gray} />
+              </TouchableOpacity>
+
+              {showDatePicker && (
+                <DateTimePicker
+                  value={selectedDate}
+                  mode="date"
+                  display="default"
+                  onChange={handleDateChange}
+                  minimumDate={new Date()}
+                />
+              )}
+            </View>
+
+            <View style={styles.modalFooter}>
+              <TouchableOpacity style={styles.cancelButton} onPress={closeModal}>
+                <Text style={styles.cancelButtonText}>Cancelar</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.addButton, loading && styles.addButtonDisabled]}
+                onPress={handleAddEvent}
+                disabled={loading}
+              >
+                <Text style={styles.addButtonText}>
+                  {loading ? 'Guardando...' : 'Agregar'}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
+    </>
   );
 }
 
@@ -99,6 +227,12 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.background,
     borderRadius: MISC.borderInnerRadius,
     padding: 6,
+  },
+  scrollCompact: {
+    maxHeight: 200,
+  },
+  scrollExpanded: {
+    maxHeight: '80%',
   },
   eventItem: {
     flexDirection: 'row',
@@ -130,5 +264,98 @@ const styles = StyleSheet.create({
     fontSize: MISC.smallFontSize,
     textAlign: 'center',
     textDecorationLine: 'underline',
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    backgroundColor: COLORS.background,
+    borderRadius: MISC.borderRadius,
+    width: '90%',
+    maxWidth: 400,
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 20,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.baseDk,
+  },
+  modalTitle: {
+    fontSize: MISC.largeFontSize,
+    fontWeight: 'bold',
+    color: COLORS.primary,
+  },
+  modalBody: {
+    padding: 20,
+  },
+  inputLabel: {
+    fontSize: MISC.smallFontSize,
+    fontWeight: '600',
+    marginBottom: 8,
+    color: COLORS.primary,
+  },
+  textInput: {
+    borderWidth: 1,
+    borderColor: COLORS.baseDk,
+    borderRadius: MISC.borderInnerRadius,
+    padding: 12,
+    fontSize: MISC.smallFontSize,
+    marginBottom: 16,
+    minHeight: 60,
+    textAlignVertical: 'top',
+  },
+  dateButton: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: COLORS.baseDk,
+    borderRadius: MISC.borderInnerRadius,
+    padding: 12,
+    marginBottom: 16,
+  },
+  dateButtonText: {
+    fontSize: MISC.smallFontSize ?? 12,
+    color: COLORS.gray,
+  },
+  modalFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: 20,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.baseDk,
+    gap: 12,
+  },
+  cancelButton: {
+    flex: 1,
+    backgroundColor: COLORS.base,
+    padding: 14,
+    borderRadius: MISC.borderInnerRadius,
+    alignItems: 'center',
+  },
+  cancelButtonText: {
+    fontSize: MISC.smallFontSize,
+    fontWeight: '600',
+    color: COLORS.gray,
+  },
+  addButton: {
+    flex: 1,
+    backgroundColor: COLORS.primaryDk,
+    padding: 14,
+    borderRadius: MISC.borderInnerRadius,
+    alignItems: 'center',
+  },
+  addButtonDisabled: {
+    backgroundColor: COLORS.placeHolderText,
+  },
+  addButtonText: {
+    fontSize: MISC.smallFontSize,
+    fontWeight: '600',
+    color: COLORS.secondary,
   },
 });

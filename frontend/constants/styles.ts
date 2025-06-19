@@ -21,8 +21,11 @@ export const COLORS = {
   foodText: '#af8a4b',
   eventText: '#A052B0',
   healthContainer: '#F8D2D2',
+  healthText: '#941515',
   ShowerContainer: '#D2EBFB',
+  showerText: '#1D5B82',
   rideContainer: '#CFF8D2',
+  rideText:'#207325'
 };
 
 export const MISC = {
