@@ -1,4 +1,13 @@
-import {ScrollView, StyleSheet, Text, TouchableOpacity, View, Modal, TextInput, Alert } from 'react-native';
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  Modal,
+  TextInput,
+  Alert,
+} from 'react-native';
 import React, { useEffect, useState } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -77,25 +86,24 @@ export default function FeedBlock() {
         'Alimentación',
         'food',
         selectedDate.toISOString(),
-        description.trim()
+        description.trim(),
       );
 
       if (response.error) {
-        Alert.alert('Error', response.error || 'No se pudo agregar el registro');
-      } else {
         Alert.alert(
-          'Éxito',
-          'Registro agregado con éxito',
-          [
-            {
-              text: 'OK',
-              onPress: () => {
-                closeModal();
-                fetchRegisters();
-              }
-            }
-          ]
+          'Error',
+          response.error || 'No se pudo agregar el registro',
         );
+      } else {
+        Alert.alert('Éxito', 'Registro agregado con éxito', [
+          {
+            text: 'OK',
+            onPress: () => {
+              closeModal();
+              fetchRegisters();
+            },
+          },
+        ]);
       }
     } catch (error) {
       console.error('Error adding register:', error);
@@ -109,7 +117,7 @@ export default function FeedBlock() {
     return date.toLocaleDateString('es-ES', {
       day: '2-digit',
       month: '2-digit',
-      year: 'numeric'
+      year: 'numeric',
     });
   };
 
@@ -146,12 +154,13 @@ export default function FeedBlock() {
         animationType="slide"
         transparent={true}
         visible={modalVisible}
-        onRequestClose={closeModal}
-      >
+        onRequestClose={closeModal}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Agregar Registro de Alimentación</Text>
+              <Text style={styles.modalTitle}>
+                Agregar Registro de Alimentación
+              </Text>
               <TouchableOpacity onPress={closeModal} style={styles.closeButton}>
                 <Ionicons name="close" size={24} color={COLORS.gray} />
               </TouchableOpacity>
@@ -171,10 +180,15 @@ export default function FeedBlock() {
               <Text style={styles.inputLabel}>Fecha</Text>
               <TouchableOpacity
                 style={styles.dateButton}
-                onPress={() => setShowDatePicker(true)}
-              >
-                <Text style={styles.dateButtonText}>{formatDate(selectedDate)}</Text>
-                <Ionicons name="calendar-outline" size={20} color={COLORS.gray} />
+                onPress={() => setShowDatePicker(true)}>
+                <Text style={styles.dateButtonText}>
+                  {formatDate(selectedDate)}
+                </Text>
+                <Ionicons
+                  name="calendar-outline"
+                  size={20}
+                  color={COLORS.gray}
+                />
               </TouchableOpacity>
 
               {showDatePicker && (
@@ -192,16 +206,14 @@ export default function FeedBlock() {
               <TouchableOpacity
                 style={styles.cancelButton}
                 onPress={closeModal}
-                disabled={loading}
-              >
+                disabled={loading}>
                 <Text style={styles.cancelButtonText}>Cancelar</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
                 style={[styles.addButton, loading && styles.addButtonDisabled]}
                 onPress={handleAddRegister}
-                disabled={loading}
-              >
+                disabled={loading}>
                 <Text style={styles.addButtonText}>
                   {loading ? 'Agregando...' : 'Agregar'}
                 </Text>

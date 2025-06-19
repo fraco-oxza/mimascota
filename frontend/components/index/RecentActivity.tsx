@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Entypo, FontAwesome5, MaterialCommunityIcons } from '@expo/vector-icons';
+import {
+  Entypo,
+  FontAwesome5,
+  MaterialCommunityIcons,
+} from '@expo/vector-icons';
 import { COLORS, LIB, MISC } from '@/constants/styles';
 import { getRegister } from '@/lib/api';
 import { useAuthContext } from '@/contexts/AuthContext';
