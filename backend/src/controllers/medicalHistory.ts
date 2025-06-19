@@ -87,7 +87,6 @@ export async function getOneMedicalHistory(
 ): Promise<void> {
   const { petId } = request.params;
   const { registerId } = request.params;
-  console.log(request.params);
   if (!registerId) {
     response.status(400).json({ error: "petId is required" });
     return;

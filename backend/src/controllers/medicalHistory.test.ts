@@ -70,11 +70,11 @@ describe("Medical history related a pet", () => {
         ownerId: ownerId,
         name: "Milo",
         birthday: "2021-02-15",
-        type: "CAT",
+        petType: "CAT",
         breed: "Siamese",
         weight: 2,
         chipNumber: "456",
-        photoUrl: "http://example.com/milo.jpg",
+        photo: "http://example.com/milo.jpg",
       });
     const postResponse1 = await request(app)
       .post("/api/v1/register")
@@ -129,11 +129,11 @@ describe("Medical history related a pet", () => {
         ownerId: ownerId,
         name: "Milo",
         birthday: "2021-02-15",
-        type: "CAT",
+        petType: "CAT",
         breed: "Siamese",
         weight: 2,
         chipNumber: "456",
-        photoUrl: "http://example.com/milo.jpg",
+        photo: "http://example.com/milo.jpg",
       });
     const postResponse1 = await request(app)
       .post("/api/v1/register")
@@ -216,11 +216,11 @@ describe("Get all medical register related a one pet", () => {
         ownerId: ownerId,
         name: "Milo",
         birthday: "2021-02-15",
-        type: "CAT",
+        petType: "CAT",
         breed: "Siamese",
         weight: 2,
         chipNumber: "456",
-        photoUrl: "http://example.com/milo.jpg",
+        photo: "http://example.com/milo.jpg",
       });
 
     const responseRegister1 = await request(app)
@@ -294,11 +294,11 @@ describe("Get all medical register related a one pet", () => {
         ownerId: ownerId,
         name: "Milo",
         birthday: "2021-02-15",
-        type: "CAT",
+        petType: "CAT",
         breed: "Siamese",
         weight: 2,
         chipNumber: "456",
-        photoUrl: "http://example.com/milo.jpg",
+        photo: "http://example.com/milo.jpg",
       });
 
     const responseRegister1 = await request(app)
@@ -400,11 +400,11 @@ describe("Get one medical register related a one pet", () => {
         ownerId: ownerId,
         name: "Milo",
         birthday: "2021-02-15",
-        type: "CAT",
+        petType: "CAT",
         breed: "Siamese",
         weight: 2,
         chipNumber: "456",
-        photoUrl: "http://example.com/milo.jpg",
+        photo: "http://example.com/milo.jpg",
       });
 
     const responseRegister1 = await request(app)
