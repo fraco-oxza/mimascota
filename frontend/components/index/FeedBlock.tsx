@@ -20,10 +20,17 @@ export default function FeedBlock() {
 
   const fetchRegisters = async () => {
     if (!selectedPet?.id) return;
-    const { data, error } = await getRegister(token, selectedPet?.id);
 
-    if (!error && data) {
-      setRegisters(data);
+    try {
+      const response = await getRegister(token, selectedPet.id.toString());
+
+      if (!response.error && response.data) {
+        setRegisters(response.data);
+      } else {
+        console.error('Error fetching registers:', response.error);
+      }
+    } catch (error) {
+      console.error('Error fetching registers:', error);
     }
   };
 
@@ -64,16 +71,17 @@ export default function FeedBlock() {
     setLoading(true);
 
     try {
-      const { data, error } = await addRegister(
+      const response = await addRegister(
         token,
+        Number(selectedPet.id),
         'Alimentación',
-        description.trim(),
         'food',
-        selectedPet.id
+        selectedDate.toISOString(),
+        description.trim()
       );
 
-      if (error) {
-        Alert.alert('Error', 'No se pudo agregar el registro');
+      if (response.error) {
+        Alert.alert('Error', response.error || 'No se pudo agregar el registro');
       } else {
         Alert.alert(
           'Éxito',
@@ -90,6 +98,7 @@ export default function FeedBlock() {
         );
       }
     } catch (error) {
+      console.error('Error adding register:', error);
       Alert.alert('Error', 'Ocurrió un error inesperado');
     } finally {
       setLoading(false);
@@ -115,9 +124,9 @@ export default function FeedBlock() {
         </View>
 
         <ScrollView style={{ maxHeight: 200 }}>
-          {registers.length > 0 ? (
+          {registers && registers.length > 0 ? (
             registers.map((reg, index) => (
-              <View key={index} style={styles.item}>
+              <View key={reg.id || index} style={styles.item}>
                 <View>
                   <Text style={styles.label}>{reg.name}</Text>
                   <Text style={styles.time}>{reg.description}</Text>

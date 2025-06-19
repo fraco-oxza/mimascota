@@ -73,10 +73,11 @@ export default function EventsBlock() {
     try {
       const { error } = await addRegister(
         token,
+        Number(selectedPet.id),
         'Evento',
-        `${description.trim()} - ${formatDate(selectedDate)}`,
         'evento',
-        selectedPet.id
+        selectedDate.toISOString(),
+        description.trim()
       );
 
       if (error) {

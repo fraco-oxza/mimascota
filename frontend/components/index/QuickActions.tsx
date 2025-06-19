@@ -86,10 +86,11 @@ export default function QuickActions() {
     try {
       const { error } = await addRegister(
         token,
+        Number(selectedPet.id),
         actionType!.charAt(0).toUpperCase() + actionType!.slice(1),
-        `${finalDescription} - ${formatDate(selectedDate)}`,
         finalType,
-        selectedPet.id
+        selectedDate.toISOString(),
+        finalDescription
       );
 
       if (error) {
@@ -160,7 +161,6 @@ export default function QuickActions() {
         </TouchableOpacity>
       </View>
 
-      {/* Modal */}
       <Modal animationType="slide" transparent={true} visible={modalVisible} onRequestClose={closeModal}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalContent, { backgroundColor: getModalColor() }]}>
