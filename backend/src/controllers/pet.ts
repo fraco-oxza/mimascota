@@ -60,8 +60,8 @@ export async function getPetsByOwnerId(
   request: express.Request,
   response: express.Response
 ): Promise<void> {
-  const { ownerId } = request.params;
-  if (Number(ownerId) !== request.user?.id) {
+  const ownerId = request.user?.id;
+  if (!ownerId) {
     response.status(403).json({ error: "Unauthorized" });
     return;
   }
