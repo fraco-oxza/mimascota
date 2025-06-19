@@ -1,6 +1,20 @@
-import { Image, StyleSheet, Text, TouchableNativeFeedback, View } from 'react-native';
+import {
+  Image,
+  StyleSheet,
+  Text,
+  TouchableNativeFeedback,
+  View,
+} from 'react-native';
 import { COLORS, LIB, MISC } from '@/constants/styles';
-import { Bird, Cat, Dog, Fish, PawPrint, Rat, Turtle } from 'lucide-react-native';
+import {
+  Bird,
+  Cat,
+  Dog,
+  Fish,
+  PawPrint,
+  Rat,
+  Turtle,
+} from 'lucide-react-native';
 import React from 'react';
 import { PET_TYPES } from '@/constants/types';
 
@@ -15,44 +29,86 @@ interface Props {
 }
 
 export default function SelectPetButton({
-                                          name,
-                                          type,
-                                          isPressable,
-                                          onPress,
-                                          imageUrl,
-                                          small = false,
-                                          isActive,
-                                        }: Props) {
+  name,
+  type,
+  isPressable,
+  onPress,
+  imageUrl,
+  small = false,
+  isActive,
+}: Props) {
   const buttonSize = small ? 80 : 125;
   let petIcon;
 
   switch (type) {
     case 'DOG': {
-      petIcon = <Dog color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      petIcon = (
+        <Dog
+          color={COLORS.placeHolderText}
+          size={MISC.largerIconSize}
+          style={styles.icon}
+        />
+      );
       break;
     }
     case 'CAT': {
-      petIcon = <Cat color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      petIcon = (
+        <Cat
+          color={COLORS.placeHolderText}
+          size={MISC.largerIconSize}
+          style={styles.icon}
+        />
+      );
       break;
     }
     case 'FISH': {
-      petIcon = <Fish color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      petIcon = (
+        <Fish
+          color={COLORS.placeHolderText}
+          size={MISC.largerIconSize}
+          style={styles.icon}
+        />
+      );
       break;
     }
     case 'BIRD': {
-      petIcon = <Bird color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      petIcon = (
+        <Bird
+          color={COLORS.placeHolderText}
+          size={MISC.largerIconSize}
+          style={styles.icon}
+        />
+      );
       break;
     }
     case 'REPTILE': {
-      petIcon = <Turtle color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      petIcon = (
+        <Turtle
+          color={COLORS.placeHolderText}
+          size={MISC.largerIconSize}
+          style={styles.icon}
+        />
+      );
       break;
     }
     case 'RODENT': {
-      petIcon = <Rat color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      petIcon = (
+        <Rat
+          color={COLORS.placeHolderText}
+          size={MISC.largerIconSize}
+          style={styles.icon}
+        />
+      );
       break;
     }
     default: {
-      petIcon = <PawPrint color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      petIcon = (
+        <PawPrint
+          color={COLORS.placeHolderText}
+          size={MISC.largerIconSize}
+          style={styles.icon}
+        />
+      );
     }
   }
 
