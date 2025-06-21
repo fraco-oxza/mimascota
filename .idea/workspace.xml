@@ -4,11 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c56fc30e-790f-4dc8-8849-97a15c0acb05" name="Changes" comment="Creación de services\pet---&gt; Corregir date">
-      <change afterPath="$PROJECT_DIR$/frontend/app/(tabs)/forum.tsx" afterDir="false" />
+    <list default="true" id="c56fc30e-790f-4dc8-8849-97a15c0acb05" name="Changes" comment="feat: add forum tab">
+      <change afterPath="$PROJECT_DIR$/frontend/components/ui/IconTextButton.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/components/ui/SearchBar.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/app/(tabs)/_layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/app/(tabs)/_layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/components/ui/TabBar.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/components/ui/TabBar.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/app/(tabs)/forum.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/app/(tabs)/forum.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -61,7 +61,7 @@
     &quot;Node.js.pet.ts.executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;forum-view&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;C:/Users/scons/WebstormProjects/mimascota/frontend&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
@@ -103,7 +103,9 @@
       <workItem from="1749132018767" duration="275000" />
       <workItem from="1749959567419" duration="175000" />
       <workItem from="1750339212177" duration="2119000" />
-      <workItem from="1750341371858" duration="1727000" />
+      <workItem from="1750341371858" duration="2203000" />
+      <workItem from="1750371260681" duration="6000" />
+      <workItem from="1750542317745" duration="5740000" />
     </task>
     <task id="LOCAL-00001" summary="Creación de services\pet---&gt; Corregir date">
       <option name="closed" value="true" />
@@ -121,7 +123,15 @@
       <option name="project" value="LOCAL" />
       <updated>1749127849952</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="feat: add forum tab">
+      <option name="closed" value="true" />
+      <created>1750343489506</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1750343489506</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -140,6 +150,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Creación de services\pet---&gt; Corregir date" />
-    <option name="LAST_COMMIT_MESSAGE" value="Creación de services\pet---&gt; Corregir date" />
+    <MESSAGE value="feat: add forum tab" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add forum tab" />
   </component>
 </project>
