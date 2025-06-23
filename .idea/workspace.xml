@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c56fc30e-790f-4dc8-8849-97a15c0acb05" name="Changes" comment="feat: add forum tab">
-      <change afterPath="$PROJECT_DIR$/frontend/components/ui/IconTextButton.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/components/ui/SearchBar.tsx" afterDir="false" />
+    <list default="true" id="c56fc30e-790f-4dc8-8849-97a15c0acb05" name="Changes" comment="feat: add button with icon and text, and a search bar as components">
+      <change afterPath="$PROJECT_DIR$/frontend/components/forum/Filter.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/app/(tabs)/forum.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/app/(tabs)/forum.tsx" afterDir="false" />
     </list>
@@ -56,23 +55,24 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Node.js.pet.ts.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;forum-view&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/scons/WebstormProjects/mimascota/frontend&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\benja\\WebstormProjects\\mimascota\\frontend\\node_modules\\typescript\\lib&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Node.js.pet.ts.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "forum-view",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/Users/scons/WebstormProjects/mimascota/frontend",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "prettierjs.PrettierConfiguration.Package": "C:\\Users\\benja\\WebstormProjects\\mimascota\\frontend\\node_modules\\prettier",
+    "ts.external.directory.path": "C:\\Users\\benja\\WebstormProjects\\mimascota\\frontend\\node_modules\\typescript\\lib",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\macar\WebstormProjects\mimascota\backend\types" />
@@ -105,7 +105,8 @@
       <workItem from="1750339212177" duration="2119000" />
       <workItem from="1750341371858" duration="2203000" />
       <workItem from="1750371260681" duration="6000" />
-      <workItem from="1750542317745" duration="5740000" />
+      <workItem from="1750542317745" duration="5988000" />
+      <workItem from="1750634469605" duration="3603000" />
     </task>
     <task id="LOCAL-00001" summary="Creación de services\pet---&gt; Corregir date">
       <option name="closed" value="true" />
@@ -131,7 +132,15 @@
       <option name="project" value="LOCAL" />
       <updated>1750343489506</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="feat: add button with icon and text, and a search bar as components">
+      <option name="closed" value="true" />
+      <created>1750548329213</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1750548329213</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -151,6 +160,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Creación de services\pet---&gt; Corregir date" />
     <MESSAGE value="feat: add forum tab" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add forum tab" />
+    <MESSAGE value="feat: add button with icon and text, and a search bar as components" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add button with icon and text, and a search bar as components" />
   </component>
 </project>
