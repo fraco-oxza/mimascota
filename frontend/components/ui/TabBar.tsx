@@ -10,7 +10,7 @@ type TabBarProps = {
 export default function TabBar({ state, navigation }: TabBarProps) {
   return (
     <View style={styles.tabBar}>
-      {['profile', 'index', 'pets'].map(routeName => {
+      {['profile', 'index', 'pets', 'forum'].map(routeName => {
         const routeIndex = state.routes.findIndex(
           (route: { name: string }) => route.name === routeName,
         );
@@ -44,6 +44,10 @@ export default function TabBar({ state, navigation }: TabBarProps) {
           pets: {
             name: 'Mascotas',
             iconName: 'paw',
+          },
+          forum: {
+            name: 'Foro',
+            iconName: 'chatbubble',
           },
         };
 
@@ -82,7 +86,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderColor: COLORS.base,
     borderWidth: 2,
-    gap: 20,
+    gap: 5,
   },
   pressed: {
     backgroundColor: COLORS.tertiary,

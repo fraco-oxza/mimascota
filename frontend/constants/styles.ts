@@ -11,6 +11,7 @@ export const COLORS = {
   baseDk: '#F1F1F1',
   base: '#FBFBFB',
   baseLt: '#FFFFFF',
+  basePink: '#fcf4f8',
   shadow: 'rgba(181,181,181,0.20)',
   accentShadow: 'rgba(147,52,231,0.47)',
   fntOverPrimary: '#ffffff',
@@ -25,7 +26,7 @@ export const COLORS = {
   ShowerContainer: '#D2EBFB',
   showerText: '#1D5B82',
   rideContainer: '#CFF8D2',
-  rideText:'#207325'
+  rideText: '#207325',
 };
 
 export const MISC = {

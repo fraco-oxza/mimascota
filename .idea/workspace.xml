@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c56fc30e-790f-4dc8-8849-97a15c0acb05" name="Changes" comment="Creación de services\pet---&gt; Corregir date">
-      <change beforePath="$PROJECT_DIR$/.idea/mimascota.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="c56fc30e-790f-4dc8-8849-97a15c0acb05" name="Changes" comment="feat: add filters to forum page" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -37,8 +33,8 @@
 }</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/fraco-oxza/mimascota.git&quot;,
-    &quot;accountId&quot;: &quot;bd6800c3-f0a8-4cfd-8ff2-82a92a8cd913&quot;
+    &quot;url&quot;: &quot;https://github.com/fraco-oxza/mimascota&quot;,
+    &quot;accountId&quot;: &quot;ebe215a5-e522-428c-b812-201fb9fadf4d&quot;
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
@@ -60,7 +56,7 @@
     "Node.js.pet.ts.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "forum-view",
     "ignore.virus.scanning.warn.message": "true",
     "last_opened_file_path": "C:/Users/scons/WebstormProjects/mimascota/frontend",
     "node.js.detected.package.eslint": "true",
@@ -68,7 +64,8 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "ts.external.directory.path": "C:\\Users\\scons\\WebstormProjects\\mimascota\\my-app\\node_modules\\typescript\\lib",
+    "prettierjs.PrettierConfiguration.Package": "C:\\Users\\benja\\WebstormProjects\\mimascota\\frontend\\node_modules\\prettier",
+    "ts.external.directory.path": "C:\\Users\\benja\\WebstormProjects\\mimascota\\frontend\\node_modules\\typescript\\lib",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -80,7 +77,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-1d06a55b98c1-0b3e54e931b4-JavaScript-WS-241.17011.90" />
+        <option value="bundled-js-predefined-d6986cc7102b-6a121458b545-JavaScript-WS-251.25410.117" />
       </set>
     </attachedChunks>
   </component>
@@ -101,6 +98,11 @@
       <workItem from="1749127801601" duration="2482000" />
       <workItem from="1749132018767" duration="275000" />
       <workItem from="1749959567419" duration="175000" />
+      <workItem from="1750339212177" duration="2119000" />
+      <workItem from="1750341371858" duration="2203000" />
+      <workItem from="1750371260681" duration="6000" />
+      <workItem from="1750542317745" duration="5988000" />
+      <workItem from="1750634469605" duration="3650000" />
     </task>
     <task id="LOCAL-00001" summary="Creación de services\pet---&gt; Corregir date">
       <option name="closed" value="true" />
@@ -118,7 +120,31 @@
       <option name="project" value="LOCAL" />
       <updated>1749127849952</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="feat: add forum tab">
+      <option name="closed" value="true" />
+      <created>1750343489506</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1750343489506</updated>
+    </task>
+    <task id="LOCAL-00004" summary="feat: add button with icon and text, and a search bar as components">
+      <option name="closed" value="true" />
+      <created>1750548329213</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1750548329213</updated>
+    </task>
+    <task id="LOCAL-00005" summary="feat: add filters to forum page">
+      <option name="closed" value="true" />
+      <created>1750638132440</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1750638132440</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -137,6 +163,9 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Creación de services\pet---&gt; Corregir date" />
-    <option name="LAST_COMMIT_MESSAGE" value="Creación de services\pet---&gt; Corregir date" />
+    <MESSAGE value="feat: add forum tab" />
+    <MESSAGE value="feat: add button with icon and text, and a search bar as components" />
+    <MESSAGE value="feat: add filters to forum page" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add filters to forum page" />
   </component>
 </project>
