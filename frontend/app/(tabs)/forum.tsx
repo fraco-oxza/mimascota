@@ -6,6 +6,7 @@ import { COLORS, LIB, MISC } from '@/constants/styles';
 import IconTextButton from '@/components/ui/IconTextButton';
 import SearchBar from '@/components/ui/SearchBar';
 import Filter from '@/components/forum/Filter';
+import Thread from '@/components/forum/Thread';
 
 export default function Forum() {
   const [search, setSearch] = useState<string>('');
@@ -84,6 +85,9 @@ export default function Forum() {
             perdidosFilter = selected;
             updateFilters();
           }}></Filter>
+      </ScrollView>
+      <ScrollView showsVerticalScrollIndicator={true}>
+        <Thread></Thread>
       </ScrollView>
     </DefaultLayout>
   );

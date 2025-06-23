@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c56fc30e-790f-4dc8-8849-97a15c0acb05" name="Changes" comment="feat: add button with icon and text, and a search bar as components">
-      <change afterPath="$PROJECT_DIR$/frontend/components/forum/Filter.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/app/(tabs)/forum.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/app/(tabs)/forum.tsx" afterDir="false" />
-    </list>
+    <list default="true" id="c56fc30e-790f-4dc8-8849-97a15c0acb05" name="Changes" comment="feat: add filters to forum page" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -106,7 +102,7 @@
       <workItem from="1750341371858" duration="2203000" />
       <workItem from="1750371260681" duration="6000" />
       <workItem from="1750542317745" duration="5988000" />
-      <workItem from="1750634469605" duration="3603000" />
+      <workItem from="1750634469605" duration="3650000" />
     </task>
     <task id="LOCAL-00001" summary="Creación de services\pet---&gt; Corregir date">
       <option name="closed" value="true" />
@@ -140,7 +136,15 @@
       <option name="project" value="LOCAL" />
       <updated>1750548329213</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="feat: add filters to forum page">
+      <option name="closed" value="true" />
+      <created>1750638132440</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1750638132440</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -161,6 +165,7 @@
     <MESSAGE value="Creación de services\pet---&gt; Corregir date" />
     <MESSAGE value="feat: add forum tab" />
     <MESSAGE value="feat: add button with icon and text, and a search bar as components" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: add button with icon and text, and a search bar as components" />
+    <MESSAGE value="feat: add filters to forum page" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: add filters to forum page" />
   </component>
 </project>
