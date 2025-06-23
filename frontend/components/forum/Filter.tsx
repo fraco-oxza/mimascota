@@ -18,7 +18,8 @@ export default function Filters({ text, onToggle }: Props) {
 
   return (
     <Pressable onPress={handlePress}>
-      <View style={selected ? styles.containerAccent : styles.containerSecondary}>
+      <View
+        style={selected ? styles.containerAccent : styles.containerSecondary}>
         <Text style={selected ? styles.textAccent : styles.textSecondary}>
           {text}
         </Text>
