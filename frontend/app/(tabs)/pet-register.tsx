@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import React, { useCallback, useState } from 'react';
 import DefaultLayout from '@/components/ui/DefaultLayout';
-import PetRegisterHeader from '@/components/pet-register/RouteHeader';
+import PetRegisterHeader from '@/components/ui/RouteHeader';
 import { COLORS, LIB, MISC } from '@/constants/styles';
 import InputField from '@/components/ui/InputField';
 import DateField from '@/components/ui/DateInputField';

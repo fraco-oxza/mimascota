@@ -7,6 +7,7 @@ import IconTextButton from '@/components/ui/IconTextButton';
 import SearchBar from '@/components/ui/SearchBar';
 import Filter from '@/components/forum/Filter';
 import Thread from '@/components/forum/Thread';
+import { router } from 'expo-router';
 
 export default function Forum() {
   const [search, setSearch] = useState<string>('');
@@ -17,7 +18,9 @@ export default function Forum() {
   let entrenamientoFilter = false;
   let generalFilter = false;
   let perdidosFilter = false;
-  const goToCreateNewThread = () => {};
+  const goToCreateNewThread = () => {
+    router.replace('/new-thread');
+  };
   const updateFilters = () => {};
 
   return (
