@@ -1,23 +1,16 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import React, { useState } from 'react';
+import React from 'react';
 import { COLORS, MISC } from '@/constants/styles';
 
 interface Props {
   text: string;
+  selected: boolean;
   onToggle: (selected: boolean) => void;
 }
 
-export default function Filters({ text, onToggle }: Props) {
-  const [selected, setSelected] = useState(false);
-
-  const handlePress = () => {
-    const newState = !selected;
-    setSelected(newState);
-    onToggle(newState);
-  };
-
+export default function Filters({ text, selected, onToggle }: Props) {
   return (
-    <Pressable onPress={handlePress}>
+    <Pressable onPress={() => onToggle(!selected)}>
       <View
         style={selected ? styles.containerAccent : styles.containerSecondary}>
         <Text style={selected ? styles.textAccent : styles.textSecondary}>
