@@ -1,14 +1,17 @@
 import { StyleSheet, View } from 'react-native';
 import React, { useCallback, useState } from 'react';
 import DefaultLayout from '@/components/ui/DefaultLayout';
-import PetRegisterHeader from '@/components/pet-register/RouteHeader';
+import PetRegisterHeader from '@/components/ui/RouteHeader';
 import { COLORS, LIB, MISC } from '@/constants/styles';
 import InputField from '@/components/ui/InputField';
 import DateField from '@/components/ui/DateInputField';
 import ImagePicker from '@/components/pet-register/PetImagePicker';
 import TextButton from '@/components/ui/TextButton';
 import { router, useFocusEffect } from 'expo-router';
-import { FirstStepPetRegisterSchema, SecondStepPetRegisterSchema } from '@/constants/schemas';
+import {
+  FirstStepPetRegisterSchema,
+  SecondStepPetRegisterSchema,
+} from '@/constants/schemas';
 import PetTypeInput from '@/components/pet-register/PetTypeInput';
 import { useAuthContext } from '@/contexts/AuthContext';
 import useFadingText from '@/hooks/useFadingText';

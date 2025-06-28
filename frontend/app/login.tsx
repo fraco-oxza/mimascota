@@ -94,7 +94,6 @@ export default function LoginScreen() {
 
         <RegisterText />
       </View>
-      <Link href={'/'}>Ir a home</Link>
     </DefaultLayout>
   );
 }

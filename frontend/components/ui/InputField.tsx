@@ -1,4 +1,10 @@
-import { InputModeOptions, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  InputModeOptions,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { COLORS, MISC } from '@/constants/styles';
 import React, { useState } from 'react';
 import IconButton from '@/components/ui/IconButton';
@@ -15,23 +21,27 @@ type InputFieldProps = {
   errorMsg?: string;
   optional?: boolean;
   labelStyle?: any;
+  large?: boolean;
 };
 
 export default function InputField({
-                                     label,
-                                     placeholder,
-                                     inputMode,
-                                     isSecure = false,
-                                     value,
-                                     setValue,
-                                     small = false,
-                                     editable = true,
-                                     errorMsg,
-                                     optional = false,
-                                     labelStyle,
-                                   }: InputFieldProps) {
+  label,
+  placeholder,
+  inputMode,
+  isSecure = false,
+  value,
+  setValue,
+  small = false,
+  editable = true,
+  errorMsg,
+  optional = false,
+  labelStyle,
+  large = false,
+}: InputFieldProps) {
   const inputModeText = (inputMode ?? 'text') as InputModeOptions;
   const [showPassword, setShowPassword] = useState(false);
+  const maxLength = large ? undefined : 40;
+  const textAlign = large ? 'top' : 'center';
 
   return (
     <View style={styles.container}>
@@ -53,12 +63,18 @@ export default function InputField({
           <TextInput
             placeholder={placeholder}
             inputMode={inputModeText}
-            style={[styles.textField, small ? styles.smallField : null]}
-            maxLength={40}
+            style={[
+              styles.textField,
+              small ? styles.smallField : null,
+              large ? styles.largeField : null,
+            ]}
+            maxLength={maxLength}
             secureTextEntry={isSecure && !showPassword}
             value={value}
             onChangeText={setValue}
             editable={editable}
+            textAlignVertical={textAlign}
+            multiline={large}
           />
         </View>
         {errorMsg && <Text style={styles.errorText}>{errorMsg}</Text>}
@@ -83,6 +99,11 @@ const styles = StyleSheet.create({
   },
   smallField: {
     width: '50%',
+  },
+  largeField: {
+    paddingTop: 5,
+    height: 100,
+    minHeight: 100,
   },
   container: {
     width: '100%',

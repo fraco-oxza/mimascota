@@ -27,6 +27,7 @@ export const COLORS = {
   showerText: '#1D5B82',
   rideContainer: '#CFF8D2',
   rideText: '#207325',
+  iconCircle: '#D682E0',
 };
 
 export const MISC = {
@@ -37,6 +38,7 @@ export const MISC = {
   midIconSize: 24,
   largeIconSize: 32,
   largerIconSize: 48,
+  largestIconSize: 64,
   smallFontSize: 15,
   midFontSize: 17,
   largeFontSize: 19,
@@ -59,6 +61,8 @@ export const LIB = StyleSheet.create({
     padding: 12,
     backgroundColor: COLORS.background,
     borderRadius: MISC.borderRadius,
+    flexGrow: 1,
+    flex: 1,
   },
   title: {
     fontSize: 48,

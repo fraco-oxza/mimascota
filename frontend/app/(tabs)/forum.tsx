@@ -6,11 +6,14 @@ import { COLORS, LIB, MISC } from '@/constants/styles';
 import IconTextButton from '@/components/ui/IconTextButton';
 import SearchBar from '@/components/ui/SearchBar';
 import Thread from '@/components/forum/Thread';
+import { router } from 'expo-router';
 import Filters from '@/components/forum/Filters';
 
 export default function Forum() {
   const [search, setSearch] = useState<string>('');
-  const goToCreateNewThread = () => {};
+  const goToCreateNewThread = () => {
+    router.replace('/new-thread');
+  };
   const updateFilters = (filters: Record<string, boolean>) => {
     console.log(filters);
   };

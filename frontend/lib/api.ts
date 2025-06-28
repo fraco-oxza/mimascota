@@ -1,5 +1,4 @@
-import { Pet, User } from '@/constants/types';
-import { PetRegisterResponse } from '@/constants/types';
+import { NewThread, Pet, PetRegisterResponse, User } from '@/constants/types';
 
 const API_URL = 'https://mimascota.oza.cl';
 
@@ -183,6 +182,7 @@ export async function addRegister(
     },
   });
 }
+
 export async function getRegister(
   token: string,
   petId: string,
@@ -190,4 +190,8 @@ export async function getRegister(
   return fetchAPI(`api/v1/pet/${petId}/medical-history`, 'GET', {
     headers: createTokenHeader(token),
   });
+}
+
+export async function createNewThread(thread: NewThread): Promise<any | null> {
+  //TODO
 }

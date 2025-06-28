@@ -25,11 +25,6 @@ export default function HomeScreen() {
       <View style={styles.spacedBlock}>
         <RecentActivity />
       </View>
-      {/*
-<View style={styles.linkContainer}>
-  <Link href={'/login'}>Ir a login</Link>
-</View>
-*/}
     </DefaultLayout>
   );
 }

@@ -9,7 +9,7 @@ type InputFieldProps = {
   setValue: React.Dispatch<React.SetStateAction<any>>;
 };
 
-export default function InputField({
+export default function SearchBar({
   placeholder,
   value,
   setValue,
