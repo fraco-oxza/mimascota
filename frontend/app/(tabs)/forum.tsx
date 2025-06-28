@@ -13,7 +13,7 @@ export default function Forum() {
   const [search, setSearch] = useState<string>('');
   const goToCreateNewThread = () => {
     router.replace('/new-thread');
-  }
+  };
   const updateFilters = (filters: Record<string, boolean>) => {
     console.log(filters);
   };
