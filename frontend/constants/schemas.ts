@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { PET_TYPES_KEYS } from '@/constants/types';
+import { PET_TYPES_KEYS, THREAD_TYPES_KEYS } from '@/constants/types';
 
 export const FirstStepPetRegisterSchema = z.object({
   name: z
@@ -122,3 +122,17 @@ export const ChangePasswordSchema = z
     passwordValidations(newPassword, ctx, ['newPassword']);
     confirmPasswordValidation(newPassword, confirmPassword, ctx, ['confirmPassword']);
   });
+
+export const CreateNewThreadSchema = z.object({
+  threadType: z.enum(THREAD_TYPES_KEYS, { message: 'Selecciona un tipo' }),
+  threadTitle: z
+    .string()
+    .trim()
+    .min(4, { message: 'El título debe tener al menos 4 caracteres' })
+    .max(25, { message: 'El título no puede tener más de 25 caracteres' }),
+  threadDescription: z
+    .string()
+    .trim()
+    .min(4, { message: 'La descripción debe tener al menos 4 caracteres' })
+    .max(150, { message: 'La descripción no puede tener más de 150 caracteres' }),
+});

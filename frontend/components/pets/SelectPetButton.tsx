@@ -28,31 +28,31 @@ export default function SelectPetButton({
 
   switch (type) {
     case 'DOG': {
-      petIcon = <Dog color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      petIcon = <Dog color={COLORS.placeHolderText} size={small ? MISC.largeIconSize : MISC.largestIconSize} style={styles.icon} />;
       break;
     }
     case 'CAT': {
-      petIcon = <Cat color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      petIcon = <Cat color={COLORS.placeHolderText} size={small ? MISC.largeIconSize : MISC.largestIconSize} style={styles.icon} />;
       break;
     }
     case 'FISH': {
-      petIcon = <Fish color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      petIcon = <Fish color={COLORS.placeHolderText} size={small ? MISC.largeIconSize : MISC.largestIconSize} style={styles.icon} />;
       break;
     }
     case 'BIRD': {
-      petIcon = <Bird color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      petIcon = <Bird color={COLORS.placeHolderText} size={small ? MISC.largeIconSize : MISC.largestIconSize} style={styles.icon} />;
       break;
     }
     case 'REPTILE': {
-      petIcon = <Turtle color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      petIcon = <Turtle color={COLORS.placeHolderText} size={small ? MISC.largeIconSize : MISC.largestIconSize} style={styles.icon} />;
       break;
     }
     case 'RODENT': {
-      petIcon = <Rat color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      petIcon = <Rat color={COLORS.placeHolderText} size={small ? MISC.largeIconSize : MISC.largestIconSize} style={styles.icon} />;
       break;
     }
     default: {
-      petIcon = <PawPrint color={COLORS.placeHolderText} size={MISC.largerIconSize} style={styles.icon} />;
+      petIcon = <PawPrint color={COLORS.placeHolderText} size={small ? MISC.largeIconSize : MISC.largestIconSize} style={styles.iconPaw} />;
     }
   }
 
@@ -120,6 +120,13 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.base,
   },
   icon: {},
+  iconPaw: {
+    transform: [
+      {
+        rotateZ: '-50deg',
+      },
+    ],
+  },
   buttonContainer: {
     overflow: 'hidden',
   },

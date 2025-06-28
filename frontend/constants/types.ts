@@ -43,3 +43,23 @@ export interface PetRegisterResponse {
   error: string | null;
   statusCode: number;
 }
+
+export interface NewThread {
+  type: typeof THREAD_TYPES;
+  title: string;
+  description: string;
+}
+
+export enum THREAD_TYPES {
+  HELP = 'Ayuda',
+  ADOPTION = 'Adopción',
+  HEALTH = 'Salud',
+  TRAINING = 'Entrenamiento',
+  GENERAL = 'General',
+  LOST = 'Perdidos',
+}
+
+export const THREAD_TYPES_KEYS = Object.keys(THREAD_TYPES) as [
+  keyof typeof THREAD_TYPES,
+  ...(keyof typeof THREAD_TYPES)[],
+];

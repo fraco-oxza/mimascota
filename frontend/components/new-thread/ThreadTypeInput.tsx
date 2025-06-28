@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { COLORS, MISC } from '@/constants/styles';
 import React from 'react';
 import ThreadTypeButton from '@/components/new-thread/ThreadTypeButton';
+import { THREAD_TYPES } from '@/constants/types';
 
 interface Props {
   value: string;
@@ -20,39 +21,39 @@ export default function ThreadTypeInput({ value, setValue, errorMsg }: Props) {
   const threadTypes: ThreadButtonProps[] = [
     {
       iconEmoji: '❓',
-      label: 'Ayuda',
+      label: THREAD_TYPES.HELP,
       text: 'Necesitas ayuda con tu mascota',
-      value: 'help',
+      value: 'HELP',
     },
     {
       iconEmoji: '🏠',
       label: 'Adopción',
       text: 'Mascotas en adopción o búsqueda de hogar',
-      value: 'adoption',
+      value: 'ADOPTION',
     },
     {
       iconEmoji: '📇',
       label: 'Salud',
       text: 'Consultas sobre salud y bienestar',
-      value: 'health',
+      value: 'HEALTH',
     },
     {
       iconEmoji: '🎓',
       label: 'Entrenamiento',
       text: 'Consejos de entrenamiento y comportamiento',
-      value: 'training',
+      value: 'TRAINING',
     },
     {
       iconEmoji: '💬',
       label: 'General',
       text: 'Conversación general sobre mascotas',
-      value: 'general',
+      value: 'GENERAL',
     },
     {
       iconEmoji: '🔍',
       label: 'Perdidos',
       text: 'Mascotas perdidas o encontradas',
-      value: 'lost',
+      value: 'LOST',
     },
   ];
 

@@ -38,6 +38,7 @@ export const MISC = {
   midIconSize: 24,
   largeIconSize: 32,
   largerIconSize: 48,
+  largestIconSize: 64,
   smallFontSize: 15,
   midFontSize: 17,
   largeFontSize: 19,
