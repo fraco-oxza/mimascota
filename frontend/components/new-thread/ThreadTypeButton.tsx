@@ -11,13 +11,13 @@ interface Props {
 }
 
 export default function ThreadTypeButton({
-                                           iconEmoji,
-                                           label,
-                                           text,
-                                           value,
-                                           setValue,
-                                           isSelected,
-                                         }: Props) {
+  iconEmoji,
+  label,
+  text,
+  value,
+  setValue,
+  isSelected,
+}: Props) {
   return (
     <View style={styles.containerOuter}>
       <TouchableNativeFeedback onPress={() => setValue(value)}>

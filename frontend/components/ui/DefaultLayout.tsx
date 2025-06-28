@@ -10,10 +10,10 @@ type DefaultLayoutProps = {
 };
 
 export default function DefaultLayout({
-                                        children,
-                                        padded = true,
-                                        style = {},
-                                      }: DefaultLayoutProps) {
+  children,
+  padded = true,
+  style = {},
+}: DefaultLayoutProps) {
   const insets = useSafeAreaInsets();
   const TAB_BAR_HEIGHT = (Platform.OS === 'ios' ? 85 : 75) + insets.bottom;
 

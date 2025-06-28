@@ -29,7 +29,10 @@ export const SecondStepPetRegisterSchema = z.object({
 
 export const LoginSchema = z.object({
   email: z.string().trim().email({ message: 'Ingresa un correo válido' }),
-  password: z.string().trim().min(1, { message: 'Ingresa una contraseña válida' }),
+  password: z
+    .string()
+    .trim()
+    .min(1, { message: 'Ingresa una contraseña válida' }),
 });
 
 const baseEmailSchema = z
@@ -47,11 +50,13 @@ const basePasswordSchema = z
   .trim()
   .min(8, { message: 'La contraseña debe tener al menos 8 caracteres' });
 
-const confirmPasswordSchema = z
-  .string()
-  .trim();
+const confirmPasswordSchema = z.string().trim();
 
-const passwordValidations = (password: string, ctx: z.RefinementCtx, path: ['password'] | ['newPassword'] = ['password']) => {
+const passwordValidations = (
+  password: string,
+  ctx: z.RefinementCtx,
+  path: ['password'] | ['newPassword'] = ['password'],
+) => {
   if (!/[A-Z]/.test(password)) {
     ctx.addIssue({
       path,
@@ -81,7 +86,9 @@ const confirmPasswordValidation = (
   password: string,
   confirmPassword: string,
   ctx: z.RefinementCtx,
-  confirmPath: ['confirmPassword'] | ['confirmNewPassword'] = ['confirmPassword'],
+  confirmPath: ['confirmPassword'] | ['confirmNewPassword'] = [
+    'confirmPassword',
+  ],
 ) => {
   if (password !== confirmPassword) {
     ctx.addIssue({
@@ -120,7 +127,9 @@ export const ChangePasswordSchema = z
     const { newPassword, confirmPassword } = data;
 
     passwordValidations(newPassword, ctx, ['newPassword']);
-    confirmPasswordValidation(newPassword, confirmPassword, ctx, ['confirmPassword']);
+    confirmPasswordValidation(newPassword, confirmPassword, ctx, [
+      'confirmPassword',
+    ]);
   });
 
 export const CreateNewThreadSchema = z.object({
@@ -134,5 +143,7 @@ export const CreateNewThreadSchema = z.object({
     .string()
     .trim()
     .min(4, { message: 'La descripción debe tener al menos 4 caracteres' })
-    .max(150, { message: 'La descripción no puede tener más de 150 caracteres' }),
+    .max(150, {
+      message: 'La descripción no puede tener más de 150 caracteres',
+    }),
 });

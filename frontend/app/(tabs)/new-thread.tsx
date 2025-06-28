@@ -19,7 +19,8 @@ export default function NewThreadScreen() {
   const [threadDescription, setThreadDescription] = useState<string>('');
   const [threadTypeError, setThreadTypeError] = useState<string>('');
   const [threadTitleError, setThreadTitleError] = useState<string>('');
-  const [threadDescriptionError, setThreadDescriptionError] = useState<string>('');
+  const [threadDescriptionError, setThreadDescriptionError] =
+    useState<string>('');
 
   useFocusEffect(
     useCallback(() => {
@@ -54,7 +55,8 @@ export default function NewThreadScreen() {
 
       if (errors.threadType) setThreadTypeError(errors.threadType[0]);
       if (errors.threadTitle) setThreadTitleError(errors.threadTitle[0]);
-      if (errors.threadDescription) setThreadDescriptionError(errors.threadDescription[0]);
+      if (errors.threadDescription)
+        setThreadDescriptionError(errors.threadDescription[0]);
 
       return;
     }
