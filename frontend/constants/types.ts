@@ -45,18 +45,27 @@ export interface PetRegisterResponse {
 }
 
 export interface NewThread {
-  type: typeof THREAD_TYPES;
+  threadType: typeof THREAD_TYPES;
   title: string;
   description: string;
 }
 
+export interface Thread {
+  id: string;
+  title: string;
+  description: string;
+  threadType: typeof THREAD_TYPES;
+  createdAt: Date;
+  ownerId: string;
+}
+
 export enum THREAD_TYPES {
-  HELP = 'Ayuda',
-  ADOPTION = 'Adopción',
-  HEALTH = 'Salud',
-  TRAINING = 'Entrenamiento',
-  GENERAL = 'General',
-  LOST = 'Perdidos',
+  Help = 'Ayuda',
+  Adoption = 'Adopción',
+  Health = 'Salud',
+  Training = 'Entrenamiento',
+  General = 'General',
+  Lost = 'Perdidos',
 }
 
 export const THREAD_TYPES_KEYS = Object.keys(THREAD_TYPES) as [

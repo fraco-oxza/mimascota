@@ -12,6 +12,9 @@ import { router, useFocusEffect } from 'expo-router';
 import { CreateNewThreadSchema } from '@/constants/schemas';
 import { createNewThread } from '@/lib/api';
 import { NewThread, THREAD_TYPES } from '@/constants/types';
+import { useAuthContext } from '@/contexts/AuthContext';
+import useFadingText from '@/hooks/useFadingText';
+import FadingText from '@/components/ui/FadingText';
 
 export default function NewThreadScreen() {
   const [threadType, setThreadType] = useState<string>('');
@@ -19,8 +22,9 @@ export default function NewThreadScreen() {
   const [threadDescription, setThreadDescription] = useState<string>('');
   const [threadTypeError, setThreadTypeError] = useState<string>('');
   const [threadTitleError, setThreadTitleError] = useState<string>('');
-  const [threadDescriptionError, setThreadDescriptionError] =
-    useState<string>('');
+  const [threadDescriptionError, setThreadDescriptionError] = useState<string>('');
+  const { token, setToken } = useAuthContext();
+  const { message, isVisible, showMessage } = useFadingText(2000);
 
   useFocusEffect(
     useCallback(() => {
@@ -62,14 +66,19 @@ export default function NewThreadScreen() {
     }
 
     const newThread: NewThread = {
-      type: threadType as unknown as typeof THREAD_TYPES,
+      threadType: threadType as unknown as typeof THREAD_TYPES,
       title: threadTitle,
       description: threadDescription,
     };
 
-    const { data, error } = await createNewThread(newThread);
+    const { data, error, statusCode } = await createNewThread(token, newThread);
+
+    if (statusCode === 401) {
+      setToken('');
+    }
 
     if (error || data == null) {
+      showMessage(error);
       return;
     }
 
@@ -128,6 +137,7 @@ export default function NewThreadScreen() {
           text={'Publicar Hilo'}
           variant={'primary'}
         />
+        <FadingText message={message} isVisible={isVisible} />
       </View>
     </DefaultLayout>
   );

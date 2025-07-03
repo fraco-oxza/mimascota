@@ -192,6 +192,9 @@ export async function getRegister(
   });
 }
 
-export async function createNewThread(thread: NewThread): Promise<any | null> {
-  //TODO
+export async function createNewThread(token: string, thread: NewThread): Promise<any | null> {
+  return fetchAPI('/api/v1/threads', 'POST', {
+    body: thread,
+    headers: createTokenHeader(token),
+  });
 }

@@ -21,39 +21,39 @@ export default function ThreadTypeInput({ value, setValue, errorMsg }: Props) {
   const threadTypes: ThreadButtonProps[] = [
     {
       iconEmoji: '❓',
-      label: THREAD_TYPES.HELP,
+      label: THREAD_TYPES.Help,
       text: 'Necesitas ayuda con tu mascota',
-      value: 'HELP',
+      value: 'Help',
     },
     {
       iconEmoji: '🏠',
-      label: 'Adopción',
+      label: THREAD_TYPES.Adoption,
       text: 'Mascotas en adopción o búsqueda de hogar',
-      value: 'ADOPTION',
+      value: 'Adoption',
     },
     {
       iconEmoji: '📇',
-      label: 'Salud',
+      label: THREAD_TYPES.Health,
       text: 'Consultas sobre salud y bienestar',
-      value: 'HEALTH',
+      value: 'Health',
     },
     {
       iconEmoji: '🎓',
-      label: 'Entrenamiento',
+      label: THREAD_TYPES.Training,
       text: 'Consejos de entrenamiento y comportamiento',
-      value: 'TRAINING',
+      value: 'Training',
     },
     {
       iconEmoji: '💬',
-      label: 'General',
+      label: THREAD_TYPES.General,
       text: 'Conversación general sobre mascotas',
-      value: 'GENERAL',
+      value: 'General',
     },
     {
       iconEmoji: '🔍',
-      label: 'Perdidos',
+      label: THREAD_TYPES.Lost,
       text: 'Mascotas perdidas o encontradas',
-      value: 'LOST',
+      value: 'Lost',
     },
   ];
 
