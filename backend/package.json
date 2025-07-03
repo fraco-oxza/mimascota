@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "nodemon src/index.ts",
     "test": "jest --detectOpenHandles --collectCoverage",
+    "test:integration": "jest src/tests/integration.test.ts --detectOpenHandles --verbose --testTimeout=30000",
+    "test:integration:watch": "jest src/tests/integration.test.ts --detectOpenHandles --verbose --testTimeout=30000 --watch",
     "generate-schema": "drizzle-kit generate",
     "reformat": "prettier --write \"src/**/*.ts\""
   },
