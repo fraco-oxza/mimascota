@@ -22,7 +22,8 @@ export default function NewThreadScreen() {
   const [threadDescription, setThreadDescription] = useState<string>('');
   const [threadTypeError, setThreadTypeError] = useState<string>('');
   const [threadTitleError, setThreadTitleError] = useState<string>('');
-  const [threadDescriptionError, setThreadDescriptionError] = useState<string>('');
+  const [threadDescriptionError, setThreadDescriptionError] =
+    useState<string>('');
   const { token, setToken } = useAuthContext();
   const { message, isVisible, showMessage } = useFadingText(2000);
 
