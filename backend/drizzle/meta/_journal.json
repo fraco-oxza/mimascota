@@ -15,6 +15,13 @@
       "when": 1750172936666,
       "tag": "0001_free_ogun",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1751541396165,
+      "tag": "0002_same_namora",
+      "breakpoints": true
     }
   ]
 }
