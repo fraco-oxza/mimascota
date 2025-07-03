@@ -48,3 +48,23 @@ app.get("/api/v1/threads", authenticateToken, getThreads);
 app.post("/api/v1/threads", authenticateToken, createThread);
 app.get("/api/v1/threads/:id/responses", authenticateToken, getThreadResponses);
 app.post("/api/v1/threads/:id/responses", authenticateToken, createResponse);
+
+app.use(
+  (
+    err: Error,
+    req: express.Request,
+    res: express.Response,
+    next: express.NextFunction
+  ) => {
+    console.error(err.stack);
+    if (res.headersSent) {
+      return next(err);
+    }
+
+    res.status(500).json({
+      error: "Internal Server Error",
+      message: err.message,
+      stack: err.stack,
+    });
+  }
+);
