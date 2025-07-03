@@ -5,9 +5,17 @@ import { InferInsertModel, eq } from "drizzle-orm";
 
 export interface ThreadService {
   getThreads(type?: string): Promise<(typeof threadTable.$inferSelect)[]>;
-  createThread(thread: InferInsertModel<typeof threadTable>): Promise<typeof threadTable.$inferSelect>;
-  getThreadResponses(threadId: number): Promise<(typeof responseTable.$inferSelect)[]>;
-  createResponse(threadId: number, text: string, ownerId: number): Promise<typeof responseTable.$inferSelect>;
+  createThread(
+    thread: InferInsertModel<typeof threadTable>
+  ): Promise<typeof threadTable.$inferSelect>;
+  getThreadResponses(
+    threadId: number
+  ): Promise<(typeof responseTable.$inferSelect)[]>;
+  createResponse(
+    threadId: number,
+    text: string,
+    ownerId: number
+  ): Promise<typeof responseTable.$inferSelect>;
 }
 
 export class ThreadServiceWithPG implements ThreadService {
@@ -31,12 +39,18 @@ export class ThreadServiceWithPG implements ThreadService {
   }
 
   async createThread(thread: InferInsertModel<typeof threadTable>) {
-    const [newThread] = await this.db.insert(threadTable).values(thread).returning();
+    const [newThread] = await this.db
+      .insert(threadTable)
+      .values(thread)
+      .returning();
     return newThread;
   }
 
   async getThreadResponses(threadId: number) {
-    return this.db.select().from(responseTable).where(eq(responseTable.threadId, threadId));
+    return this.db
+      .select()
+      .from(responseTable)
+      .where(eq(responseTable.threadId, threadId));
   }
 
   async createResponse(threadId: number, text: string, ownerId: number) {

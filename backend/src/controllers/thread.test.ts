@@ -32,18 +32,27 @@ describe("Thread API", () => {
   });
 
   it("should create a thread", async () => {
-    const thread = { title: "test", description: "test", threadType: "General" };
+    const thread = {
+      title: "test",
+      description: "test",
+      threadType: "General",
+    };
     (mockThreadService.createThread as jest.Mock).mockResolvedValueOnce(thread);
     const res = await request(app)
       .post("/api/v1/threads")
       .set("Authorization", `Bearer ${token}`)
       .send(thread);
     expect(res.statusCode).toEqual(201);
-    expect(mockThreadService.createThread).toHaveBeenCalledWith({ ...thread, ownerId: 321 });
+    expect(mockThreadService.createThread).toHaveBeenCalledWith({
+      ...thread,
+      ownerId: 321,
+    });
   });
 
   it("should get thread responses", async () => {
-    (mockThreadService.getThreadResponses as jest.Mock).mockResolvedValueOnce([]);
+    (mockThreadService.getThreadResponses as jest.Mock).mockResolvedValueOnce(
+      []
+    );
     const res = await request(app)
       .get("/api/v1/threads/1/responses")
       .set("Authorization", `Bearer ${token}`);
@@ -53,12 +62,18 @@ describe("Thread API", () => {
 
   it("should create a response", async () => {
     const response = { text: "test" };
-    (mockThreadService.createResponse as jest.Mock).mockResolvedValueOnce(response);
+    (mockThreadService.createResponse as jest.Mock).mockResolvedValueOnce(
+      response
+    );
     const res = await request(app)
       .post("/api/v1/threads/1/responses")
       .set("Authorization", `Bearer ${token}`)
       .send(response);
     expect(res.statusCode).toEqual(201);
-    expect(mockThreadService.createResponse).toHaveBeenCalledWith(1, "test", 321);
+    expect(mockThreadService.createResponse).toHaveBeenCalledWith(
+      1,
+      "test",
+      321
+    );
   });
 });

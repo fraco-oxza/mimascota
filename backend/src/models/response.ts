@@ -1,9 +1,4 @@
-import {
-  integer,
-  pgTable,
-  text,
-  timestamp,
-} from "drizzle-orm/pg-core";
+import { integer, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { ownerTable } from "./owner";
 import { threadTable } from "./thread";
 

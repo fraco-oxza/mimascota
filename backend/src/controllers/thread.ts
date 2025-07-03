@@ -9,12 +9,18 @@ export const getThreads = async (req: Request, res: Response) => {
   res.json(threads);
 };
 
-export const createThread = async (req: Request, res: Response): Promise<any> => {
+export const createThread = async (
+  req: Request,
+  res: Response
+): Promise<any> => {
   if (!req.user) {
     return res.status(401).json({ error: "Unauthorized" });
   }
   const threadService: ThreadService = req.app.locals.threadService;
-  const thread = await threadService.createThread({ ...req.body, ownerId: req.user.id });
+  const thread = await threadService.createThread({
+    ...req.body,
+    ownerId: req.user.id,
+  });
   res.status(201).json(thread);
 };
 
@@ -25,7 +31,10 @@ export const getThreadResponses = async (req: Request, res: Response) => {
   res.json(responses);
 };
 
-export const createResponse = async (req: Request, res: Response): Promise<any> => {
+export const createResponse = async (
+  req: Request,
+  res: Response
+): Promise<any> => {
   if (!req.user) {
     return res.status(401).json({ error: "Unauthorized" });
   }
