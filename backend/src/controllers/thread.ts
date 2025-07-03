@@ -1,0 +1,49 @@
+/// <reference path="../types/express.d.ts" />
+import { Request, Response } from "express";
+import { ThreadService } from "../services/thread";
+
+export const getThreads = async (req: Request, res: Response) => {
+  const { type } = req.query;
+  const threadService: ThreadService = req.app.locals.threadService;
+  const threads = await threadService.getThreads(type as string);
+  res.json(threads);
+};
+
+export const createThread = async (
+  req: Request,
+  res: Response
+): Promise<any> => {
+  if (!req.user) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+  const threadService: ThreadService = req.app.locals.threadService;
+  const thread = await threadService.createThread({
+    ...req.body,
+    ownerId: req.user.id,
+  });
+  res.status(201).json(thread);
+};
+
+export const getThreadResponses = async (req: Request, res: Response) => {
+  const { id } = req.params;
+  const threadService: ThreadService = req.app.locals.threadService;
+  const responses = await threadService.getThreadResponses(parseInt(id));
+  res.json(responses);
+};
+
+export const createResponse = async (
+  req: Request,
+  res: Response
+): Promise<any> => {
+  if (!req.user) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+  const { id } = req.params;
+  const threadService: ThreadService = req.app.locals.threadService;
+  const response = await threadService.createResponse(
+    parseInt(id),
+    req.body.text,
+    req.user.id
+  );
+  res.status(201).json(response);
+};
