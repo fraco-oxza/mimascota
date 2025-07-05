@@ -25,6 +25,7 @@ export const PET_TYPES_KEYS = Object.keys(PET_TYPES) as [
 ];
 
 export interface User {
+  id: number;
   name: string;
   email: string;
   password?: string;
@@ -72,3 +73,7 @@ export const THREAD_TYPES_KEYS = Object.keys(THREAD_TYPES) as [
   keyof typeof THREAD_TYPES,
   ...(keyof typeof THREAD_TYPES)[],
 ];
+
+export interface UserSession {
+  token: string;
+}

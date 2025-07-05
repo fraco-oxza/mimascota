@@ -73,11 +73,12 @@ export default function NewThreadScreen() {
 
     const { data, error, statusCode } = await createNewThread(token, newThread);
 
-    if (statusCode === 401) {
+    if (statusCode === 401 || statusCode === 403) {
       setToken('');
+      return;
     }
 
-    if (error || data == null) {
+    if (error || data === null) {
       showMessage(error);
       return;
     }

@@ -39,9 +39,16 @@ export default function ProfileScreen() {
   };
 
   const requestUserProfile = async () => {
-    const { data, error } = await getUserProfile(token);
+    const { data, error, statusCode } = await getUserProfile(token);
 
-    if (error || data == null) {
+    if (statusCode === 401 || statusCode === 403) {
+      setToken('');
+      return;
+    }
+
+    if (error || data === null) {
+      const errorMsg = error ? error : 'Error';
+      showMessage(errorMsg);
       return;
     }
 

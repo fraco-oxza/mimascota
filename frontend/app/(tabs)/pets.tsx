@@ -17,21 +17,26 @@ import { getAllPets } from '@/lib/api';
 
 export default function PetsScreen() {
   const { selectedPet, setSelectedPet } = usePetContext();
-  const { token } = useAuthContext();
+  const { token, setToken } = useAuthContext();
   const [allUserPets, setAllUserPets] = useState<Pet[] | null>(null);
   const [isPetError, setIsPetError] = useState(false);
 
   const requestAllPets = async () => {
-    const { data, error } = await getAllPets(token);
+    const { data, error, statusCode } = await getAllPets(token);
 
-    if (error || data == null) {
+    if (statusCode === 401 || statusCode === 403) {
+      setToken('');
+      return;
+    }
+
+    if (error || data === null) {
       setIsPetError(true);
       return;
     }
 
     setIsPetError(false);
 
-    setAllUserPets(data as Pet[]);
+    setAllUserPets(data);
 
     if (!selectedPet) setSelectedPet(data[0]);
   };

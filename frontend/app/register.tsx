@@ -53,21 +53,21 @@ export default function RegisterScreen() {
     }
 
     try {
-      let { data, error } = await createUser(email, password, name);
+      let { data: dataUser, error: errorUser } = await createUser(email, password, name);
 
-      if (error || data == null) {
-        showMessage(error);
+      if (errorUser || dataUser == null) {
+        showMessage(errorUser);
         return;
       }
 
-      ({ data, error } = await loginUser(email, password));
+      let { data: dataSession, error: errorSession } = await loginUser(email, password);
 
-      if (error || data == null) {
-        showMessage(error);
+      if (errorSession || dataSession == null) {
+        showMessage(errorSession);
         return;
       }
 
-      setToken(data.token);
+      setToken(dataSession.token);
 
       router.replace({
         pathname: `/`,

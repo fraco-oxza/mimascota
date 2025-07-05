@@ -8,10 +8,7 @@ import DateField from '@/components/ui/DateInputField';
 import ImagePicker from '@/components/pet-register/PetImagePicker';
 import TextButton from '@/components/ui/TextButton';
 import { router, useFocusEffect } from 'expo-router';
-import {
-  FirstStepPetRegisterSchema,
-  SecondStepPetRegisterSchema,
-} from '@/constants/schemas';
+import { FirstStepPetRegisterSchema, SecondStepPetRegisterSchema } from '@/constants/schemas';
 import PetTypeInput from '@/components/pet-register/PetTypeInput';
 import { useAuthContext } from '@/contexts/AuthContext';
 import useFadingText from '@/hooks/useFadingText';
@@ -34,7 +31,7 @@ export default function PetRegisterScreen() {
   const [petChipError, setPetChipError] = useState<string>('');
   const [petWeightError, setPetWeightError] = useState<string>('');
   const [petBirthdateError, setPetBirthdateError] = useState<string>('');
-  const { token } = useAuthContext();
+  const { token, setToken } = useAuthContext();
   const { message, isVisible, showMessage } = useFadingText(2500);
 
   useFocusEffect(
@@ -111,9 +108,14 @@ export default function PetRegisterScreen() {
       chipNumber: petChipNum,
     };
 
-    const { data, error } = await createPet(newPet, token);
+    const { data, error, statusCode } = await createPet(newPet, token);
 
-    if (error || data == null) {
+    if (statusCode === 401 || statusCode === 403) {
+      setToken('');
+      return;
+    }
+
+    if (error || data === null) {
       showMessage(error);
       return;
     }
