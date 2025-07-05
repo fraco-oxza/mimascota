@@ -198,3 +198,12 @@ export async function createNewThread(token: string, thread: NewThread): Promise
     headers: createTokenHeader(token),
   });
 }
+
+export async function uploadPetImage(token: string, img: Blob): Promise<any | null> {
+  const imgArrayBuffer = await img.arrayBuffer();
+
+  return fetchAPI('/api/v1/images', 'POST', {
+    body: imgArrayBuffer,
+    headers: createTokenHeader(token),
+  });
+}

@@ -8,19 +8,16 @@ import DateField from '@/components/ui/DateInputField';
 import ImagePicker from '@/components/pet-register/PetImagePicker';
 import TextButton from '@/components/ui/TextButton';
 import { router, useFocusEffect } from 'expo-router';
-import {
-  FirstStepPetRegisterSchema,
-  SecondStepPetRegisterSchema,
-} from '@/constants/schemas';
+import { FirstStepPetRegisterSchema, SecondStepPetRegisterSchema } from '@/constants/schemas';
 import PetTypeInput from '@/components/pet-register/PetTypeInput';
 import { useAuthContext } from '@/contexts/AuthContext';
 import useFadingText from '@/hooks/useFadingText';
 import FadingText from '@/components/ui/FadingText';
-import { createPet } from '@/lib/api';
+import { createPet, uploadPetImage } from '@/lib/api';
 import { Pet, PET_TYPES } from '@/constants/types';
 
 export default function PetRegisterScreen() {
-  const [image, setImage] = useState<string | undefined>(undefined);
+  const [imageUri, setImageUri] = useState<string | undefined>(undefined);
   const [petName, setPetName] = useState<string>('');
   const [petType, setPetType] = useState<string>('');
   const [petBreed, setPetBreed] = useState<string>('');
@@ -45,7 +42,7 @@ export default function PetRegisterScreen() {
       setPetBreed('');
       setPetChipNum('');
       setBirthdate(undefined);
-      setImage(undefined);
+      setImageUri(undefined);
       setPetType('');
       setWeight(0.0);
       setSecondRegisterStep(false);
@@ -59,6 +56,11 @@ export default function PetRegisterScreen() {
     setPetChipError('');
     setPetWeightError('');
     setPetBirthdateError('');
+  };
+
+  const fetchImageFromUri = async (uri: string) => {
+    const response = await fetch(uri);
+    return await response.blob();
   };
 
   const handleFirstStep = () => {
@@ -102,6 +104,13 @@ export default function PetRegisterScreen() {
       return;
     }
 
+    // Upload pet image
+    let uploadImgUrl = null;
+    if (imageUri) {
+      const img = await fetchImageFromUri(imageUri);
+      uploadImgUrl = await uploadPetImage(token, img);
+    }
+
     const newPet: Pet = {
       name: petName,
       birthday: birthdate,
@@ -109,6 +118,7 @@ export default function PetRegisterScreen() {
       breed: petBreed,
       weight: weight,
       chipNumber: petChipNum,
+      photoUrl: uploadImgUrl,
     };
 
     const { data, error } = await createPet(newPet, token);
@@ -131,7 +141,7 @@ export default function PetRegisterScreen() {
       <View style={[LIB.container, LIB.shadow, styles.form]}>
         {!secondRegisterStep ? (
           <>
-            <ImagePicker setValue={setImage} value={image} />
+            <ImagePicker setValue={setImageUri} value={imageUri} />
             <InputField
               label={'Nombre de la mascota'}
               placeholder={'Ingresa nombre de tu mascota'}
