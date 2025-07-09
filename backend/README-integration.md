@@ -5,17 +5,20 @@ Este directorio contiene los tests de integración completos para la API de MiMa
 ## 🎯 Funcionalidades Testeadas
 
 ### 🔐 Autenticación y Registro
+
 - ✅ Crear nuevo usuario (POST /api/v1/owner)
 - ✅ Prevenir usuarios duplicados
 - ✅ Autenticación con JWT (POST /api/v1/authorize)
 - ✅ Validación de credenciales incorrectas
 
 ### 👤 Gestión de Perfil
+
 - ✅ Obtener perfil de usuario (GET /api/v1/owner/profile)
 - ✅ Actualizar perfil (PUT /api/v1/owner/profile)
 - ✅ Validación de autorización
 
 ### 🐕 Gestión de Mascotas
+
 - ✅ Crear nueva mascota (POST /api/v1/pet)
 - ✅ Listar mascotas del usuario (GET /api/v1/pets)
 - ✅ Obtener mascota específica (GET /api/v1/pet/:id)
@@ -23,12 +26,14 @@ Este directorio contiene los tests de integración completos para la API de MiMa
 - ✅ Validación de campos requeridos
 
 ### 🏥 Historial Médico
+
 - ✅ Crear registro médico (POST /api/v1/register)
 - ✅ Obtener historial por mascota (GET /api/v1/registers/:petId)
 - ✅ Obtener registro específico (GET /api/v1/register/:petId/:registerId)
 - ✅ Validación de ownership
 
 ### 💬 Forum/Threads
+
 - ✅ Crear thread (POST /api/v1/threads)
 - ✅ Listar threads (GET /api/v1/threads)
 - ✅ Filtrar por tipo (GET /api/v1/threads?type=consulta)
@@ -36,6 +41,7 @@ Este directorio contiene los tests de integración completos para la API de MiMa
 - ✅ Obtener respuestas (GET /api/v1/threads/:id/responses)
 
 ### 🔒 Seguridad
+
 - ✅ Validación de tokens JWT
 - ✅ Protección de endpoints
 - ✅ Manejo de tokens inválidos
@@ -43,11 +49,13 @@ Este directorio contiene los tests de integración completos para la API de MiMa
 ## 🚀 Cómo Ejecutar
 
 ### Método 1: Script Automatizado (Recomendado)
+
 ```bash
 ./run-integration-tests.sh
 ```
 
 ### Método 2: NPM Commands
+
 ```bash
 # Ejecutar una vez
 npm run test:integration
@@ -60,6 +68,7 @@ npm run test:integration -- --coverage
 ```
 
 ### Método 3: Jest Directo
+
 ```bash
 npx jest src/tests/integration.test.ts --verbose --testTimeout=30000
 ```
@@ -74,6 +83,7 @@ npx jest src/tests/integration.test.ts --verbose --testTimeout=30000
 ## 🔧 Configuración
 
 ### Variables de Entorno (Opcional)
+
 ```bash
 # .env
 NODE_ENV=test
@@ -81,6 +91,7 @@ TEST_TIMEOUT=30000
 ```
 
 ### Configuración de Jest
+
 El archivo `jest.integration.config.js` contiene la configuración específica para estos tests.
 
 ## 📊 Output Esperado
@@ -120,6 +131,7 @@ El archivo `jest.integration.config.js` contiene la configuración específica p
 ### Si los tests fallan:
 
 1. **Verificar conectividad**:
+
    ```bash
    curl -I https://mimascota.oza.cl
    ```
