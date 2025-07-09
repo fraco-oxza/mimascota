@@ -19,9 +19,9 @@ describe("Pet Service Birthday String Conversion", () => {
       "TEST123",
       "http://example.com/photo.jpg"
     );
-    
+
     expect(result).toBe(1);
-    
+
     const pets = petService._getInternalPetsMap();
     const pet = pets.get(1);
     expect(pet).toBeDefined();
@@ -40,9 +40,9 @@ describe("Pet Service Birthday String Conversion", () => {
       "TEST456",
       "http://example.com/photo2.jpg"
     );
-    
+
     expect(result).toBe(1);
-    
+
     const pets = petService._getInternalPetsMap();
     const pet = pets.get(1);
     expect(pet).toBeDefined();
@@ -61,9 +61,9 @@ describe("Pet Service Birthday String Conversion", () => {
       "TEST789",
       "http://example.com/photo3.jpg"
     );
-    
+
     expect(result).toBe(1);
-    
+
     const pets = petService._getInternalPetsMap();
     const pet = pets.get(1);
     expect(pet).toBeDefined();
@@ -99,9 +99,9 @@ describe("Pet Service Birthday String Conversion", () => {
       "TESTDATE",
       "http://example.com/photo5.jpg"
     );
-    
+
     expect(result).toBe(1);
-    
+
     const pets = petService._getInternalPetsMap();
     const pet = pets.get(1);
     expect(pet).toBeDefined();

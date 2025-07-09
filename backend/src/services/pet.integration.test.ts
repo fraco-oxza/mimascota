@@ -20,7 +20,7 @@ describe("Pet Service Birthday Integration Test", () => {
         password: process.env.DB_PASSWORD || "password",
         database: process.env.DB_NAME || "test_db",
       });
-      
+
       await client.connect();
       const db = drizzle(client);
       petService = new PetServiceWithPG(db);
@@ -57,17 +57,21 @@ describe("Pet Service Birthday Integration Test", () => {
 
       expect(petId).toBeDefined();
       expect(typeof petId).toBe("number");
-      
+
       // Clean up - try to delete the test pet
       try {
         await petService.deletePetById(petId);
       } catch (cleanupError) {
         console.log("Cleanup failed, but test passed:", cleanupError);
       }
-      
     } catch (error) {
-      if (error instanceof Error && error.message.includes("toISOString is not a function")) {
-        throw new Error("Birthday string conversion is still broken - toISOString error occurred");
+      if (
+        error instanceof Error &&
+        error.message.includes("toISOString is not a function")
+      ) {
+        throw new Error(
+          "Birthday string conversion is still broken - toISOString error occurred"
+        );
       }
       // Other errors might be expected (like validation errors, foreign key constraints, etc.)
       console.log("Test completed with expected error:", error);
@@ -94,17 +98,21 @@ describe("Pet Service Birthday Integration Test", () => {
 
       expect(petId).toBeDefined();
       expect(typeof petId).toBe("number");
-      
+
       // Clean up
       try {
         await petService.deletePetById(petId);
       } catch (cleanupError) {
         console.log("Cleanup failed, but test passed:", cleanupError);
       }
-      
     } catch (error) {
-      if (error instanceof Error && error.message.includes("toISOString is not a function")) {
-        throw new Error("Birthday string conversion is still broken - toISOString error occurred");
+      if (
+        error instanceof Error &&
+        error.message.includes("toISOString is not a function")
+      ) {
+        throw new Error(
+          "Birthday string conversion is still broken - toISOString error occurred"
+        );
       }
       console.log("Test completed with expected error:", error);
     }

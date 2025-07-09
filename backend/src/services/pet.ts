@@ -47,7 +47,7 @@ export class PetServiceWithPG implements PetService {
     // Handle birthday conversion - it could be a string from HTTP request or a Date object
     let birthdayISOString: string | null = null;
     if (birthday) {
-      if (typeof birthday === 'string') {
+      if (typeof birthday === "string") {
         const dateObject = new Date(birthday);
         if (isNaN(dateObject.getTime())) {
           throw new Error("Invalid birthday format");
@@ -151,7 +151,7 @@ export class MockPetService implements PetService {
     // Handle birthday conversion for mock service
     let birthdayDate: Date | null = null;
     if (birthday) {
-      if (typeof birthday === 'string') {
+      if (typeof birthday === "string") {
         birthdayDate = new Date(birthday);
         if (isNaN(birthdayDate.getTime())) {
           throw new Error("Invalid birthday format");
