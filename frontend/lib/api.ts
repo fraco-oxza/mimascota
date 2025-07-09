@@ -1,4 +1,10 @@
-import { ImageResponse, NewThread, Pet, PetRegisterResponse, User } from '@/constants/types';
+import {
+  ImageResponse,
+  NewThread,
+  Pet,
+  PetRegisterResponse,
+  User,
+} from '@/constants/types';
 
 const API_URL = 'https://mimascota.oza.cl';
 
@@ -44,7 +50,10 @@ export async function fetchAPI<T = any>(
         delete requestHeaders['Content-Type'];
         delete requestHeaders['content-type'];
       } else {
-        if (!requestHeaders['Content-Type'] && !requestHeaders['content-type']) {
+        if (
+          !requestHeaders['Content-Type'] &&
+          !requestHeaders['content-type']
+        ) {
           requestHeaders['Content-Type'] = 'application/json';
         }
         fetchOptions.body =

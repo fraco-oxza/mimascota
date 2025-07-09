@@ -7,7 +7,9 @@ import GradientBackground from '@/components/ui/GradientBackground';
 
 interface Props {
   value: ImagePicker.ImagePickerAsset | undefined;
-  setValue: React.Dispatch<React.SetStateAction<ImagePicker.ImagePickerAsset | undefined>>;
+  setValue: React.Dispatch<
+    React.SetStateAction<ImagePicker.ImagePickerAsset | undefined>
+  >;
 }
 
 export default function PetImagePicker({ setValue, value }: Props) {

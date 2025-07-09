@@ -8,7 +8,10 @@ import DateField from '@/components/ui/DateInputField';
 import ImagePicker from '@/components/pet-register/PetImagePicker';
 import TextButton from '@/components/ui/TextButton';
 import { router, useFocusEffect } from 'expo-router';
-import { FirstStepPetRegisterSchema, SecondStepPetRegisterSchema } from '@/constants/schemas';
+import {
+  FirstStepPetRegisterSchema,
+  SecondStepPetRegisterSchema,
+} from '@/constants/schemas';
 import PetTypeInput from '@/components/pet-register/PetTypeInput';
 import { useAuthContext } from '@/contexts/AuthContext';
 import useFadingText from '@/hooks/useFadingText';
@@ -18,7 +21,9 @@ import { Pet, PET_TYPES } from '@/constants/types';
 import { ImagePickerAsset } from 'expo-image-picker';
 
 export default function PetRegisterScreen() {
-  const [imageAsset, setImageAsset] = useState<ImagePickerAsset | undefined>(undefined);
+  const [imageAsset, setImageAsset] = useState<ImagePickerAsset | undefined>(
+    undefined,
+  );
   const [petName, setPetName] = useState<string>('');
   const [petType, setPetType] = useState<string>('');
   const [petBreed, setPetBreed] = useState<string>('');
