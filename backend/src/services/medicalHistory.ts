@@ -176,10 +176,11 @@ export class MockMedicalHistory implements medicalHistory {
       id: id,
       ownerId: pet.ownerId,
       name: pet.name,
-      birthday: (pet.birthday instanceof Date
-        ? pet.birthday
-        : new Date(pet.birthday)
-      ).toISOString(),
+      birthday: pet.birthday
+        ? (pet.birthday instanceof Date
+            ? pet.birthday.toISOString()
+            : new Date(pet.birthday).toISOString())
+        : null,
       petType: pet.type,
       breed: pet.breed,
       weight: pet.weight,

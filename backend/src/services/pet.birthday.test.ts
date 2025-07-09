@@ -26,7 +26,7 @@ describe("Pet Service Birthday String Conversion", () => {
     const pet = pets.get(1);
     expect(pet).toBeDefined();
     expect(pet?.name).toBe("TestPet");
-    expect(pet?.birthday.toISOString()).toBe("2022-06-15T00:00:00.000Z");
+    expect(pet?.birthday?.toISOString()).toBe("2022-06-15T00:00:00.000Z");
   });
 
   it("Should handle birthday as simple date string", async () => {
@@ -47,7 +47,7 @@ describe("Pet Service Birthday String Conversion", () => {
     const pet = pets.get(1);
     expect(pet).toBeDefined();
     expect(pet?.name).toBe("TestPet2");
-    expect(pet?.birthday.toISOString()).toBe("2023-03-10T00:00:00.000Z");
+    expect(pet?.birthday?.toISOString()).toBe("2023-03-10T00:00:00.000Z");
   });
 
   it("Should handle null birthday", async () => {
@@ -68,8 +68,8 @@ describe("Pet Service Birthday String Conversion", () => {
     const pet = pets.get(1);
     expect(pet).toBeDefined();
     expect(pet?.name).toBe("TestPet3");
-    // Since we use fallback to current date for null, just check it's a valid date
-    expect(pet?.birthday).toBeInstanceOf(Date);
+    // Birthday should be null when null is passed
+    expect(pet?.birthday).toBeNull();
   });
 
   it("Should throw error for invalid birthday format", async () => {
@@ -106,6 +106,6 @@ describe("Pet Service Birthday String Conversion", () => {
     const pet = pets.get(1);
     expect(pet).toBeDefined();
     expect(pet?.name).toBe("TestPet5");
-    expect(pet?.birthday.toISOString()).toBe("2021-12-25T00:00:00.000Z");
+    expect(pet?.birthday?.toISOString()).toBe("2021-12-25T00:00:00.000Z");
   });
 });

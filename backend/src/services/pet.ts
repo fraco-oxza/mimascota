@@ -120,7 +120,7 @@ export class MockPetService implements PetService {
     {
       ownerId: number;
       name: string;
-      birthday: Date;
+      birthday: Date | null;
       type: (typeof petTypeEnum.enumValues)[number];
       breed: string;
       weight: number;
@@ -165,7 +165,7 @@ export class MockPetService implements PetService {
     this.pets.set(id, {
       ownerId,
       name,
-      birthday: birthdayDate || new Date(), // Use converted date or current date as fallback
+      birthday: birthdayDate, // Use converted date or null
       type,
       breed,
       weight,
@@ -184,10 +184,11 @@ export class MockPetService implements PetService {
           id,
           ownerId: pet.ownerId,
           name: pet.name,
-          birthday: (pet.birthday instanceof Date
-            ? pet.birthday
-            : new Date(pet.birthday)
-          ).toISOString(),
+          birthday: pet.birthday
+            ? (pet.birthday instanceof Date
+                ? pet.birthday.toISOString()
+                : new Date(pet.birthday).toISOString())
+            : null,
           petType: pet.type,
           breed: pet.breed,
           weight: pet.weight,
@@ -209,10 +210,11 @@ export class MockPetService implements PetService {
       id: petId,
       ownerId: pet.ownerId,
       name: pet.name,
-      birthday: (pet.birthday instanceof Date
-        ? pet.birthday
-        : new Date(pet.birthday)
-      ).toISOString(),
+      birthday: pet.birthday
+        ? (pet.birthday instanceof Date
+            ? pet.birthday.toISOString()
+            : new Date(pet.birthday).toISOString())
+        : null,
       petType: pet.type,
       breed: pet.breed,
       weight: pet.weight,
@@ -234,10 +236,11 @@ export class MockPetService implements PetService {
       id: petId,
       ownerId: pet.ownerId,
       name: pet.name,
-      birthday: (pet.birthday instanceof Date
-        ? pet.birthday
-        : new Date(pet.birthday)
-      ).toISOString(),
+      birthday: pet.birthday
+        ? (pet.birthday instanceof Date
+            ? pet.birthday.toISOString()
+            : new Date(pet.birthday).toISOString())
+        : null,
       petType: pet.type,
       breed: pet.breed,
       weight: pet.weight,

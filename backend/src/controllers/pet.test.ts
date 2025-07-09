@@ -749,7 +749,7 @@ it("Should reject invalid birthday format", async () => {
       chipNumber: "INVALID123",
       photo: "http://example.com/cat2.jpg",
     })
-    .expect(500); // Should return 500 due to invalid date format
+    .expect(400); // Should return 400 due to invalid date format
 
-  expect(response.body.error).toBe("Internal server error");
+  expect(response.body.error).toBe("Invalid birthday format");
 });
