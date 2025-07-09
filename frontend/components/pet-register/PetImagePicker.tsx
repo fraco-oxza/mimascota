@@ -6,8 +6,8 @@ import * as ImagePicker from 'expo-image-picker';
 import GradientBackground from '@/components/ui/GradientBackground';
 
 interface Props {
-  value: string | undefined;
-  setValue: React.Dispatch<React.SetStateAction<string | undefined>>;
+  value: ImagePicker.ImagePickerAsset | undefined;
+  setValue: React.Dispatch<React.SetStateAction<ImagePicker.ImagePickerAsset | undefined>>;
 }
 
 export default function PetImagePicker({ setValue, value }: Props) {
@@ -20,7 +20,7 @@ export default function PetImagePicker({ setValue, value }: Props) {
     });
 
     if (!result.canceled) {
-      setValue(result.assets[0].uri);
+      setValue(result.assets[0]);
     }
   };
 
@@ -48,7 +48,7 @@ export default function PetImagePicker({ setValue, value }: Props) {
 
   return (
     <GradientBackground style={styles.uploadImage}>
-      <Image source={{ uri: value }} style={styles.uploadedImage} />
+      <Image source={{ uri: value.uri }} style={styles.uploadedImage} />
       <View style={styles.buttonContainer}>
         <IconButton
           onPress={pickImage}

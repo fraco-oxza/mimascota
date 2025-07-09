@@ -1,4 +1,4 @@
-import { NewThread, Pet, PetRegisterResponse, User } from '@/constants/types';
+import { ImageResponse, NewThread, Pet, PetRegisterResponse, User } from '@/constants/types';
 
 const API_URL = 'https://mimascota.oza.cl';
 
@@ -19,7 +19,7 @@ export async function fetchAPI<T = any>(
   method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' = 'GET',
   options: ApiOptions = {},
 ): Promise<ApiResponse<T>> {
-  const { headers = {}, body, timeout = 5000 } = options;
+  const { headers = {}, body, timeout = 55000 } = options;
 
   const url = `${API_URL}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
 
@@ -27,25 +27,28 @@ export async function fetchAPI<T = any>(
   const timeoutId = setTimeout(() => controller.abort(), timeout);
 
   try {
+    const requestHeaders: Record<string, string> = {
+      Accept: 'application/json',
+      ...headers,
+    };
+
     const fetchOptions: RequestInit = {
       method,
       signal: controller.signal,
-      headers: {
-        Accept: 'application/json',
-        ...headers,
-      },
+      headers: requestHeaders,
     };
 
     if (['POST', 'PUT', 'PATCH'].includes(method) && body !== undefined) {
-      if (!headers['Content-Type'] && !headers['content-type']) {
-        fetchOptions.headers = {
-          ...fetchOptions.headers,
-          'Content-Type': 'application/json',
-        };
+      if (body instanceof FormData) {
+        fetchOptions.body = body;
+        delete requestHeaders['Content-Type'];
+        delete requestHeaders['content-type'];
+      } else {
+        if (!requestHeaders['Content-Type'] && !requestHeaders['content-type']) {
+          requestHeaders['Content-Type'] = 'application/json';
+        }
         fetchOptions.body =
           typeof body === 'string' ? body : JSON.stringify(body);
-      } else {
-        fetchOptions.body = body;
       }
     }
 
@@ -192,18 +195,26 @@ export async function getRegister(
   });
 }
 
-export async function createNewThread(token: string, thread: NewThread): Promise<any | null> {
+export async function createNewThread(
+  token: string,
+  thread: NewThread,
+): Promise<any | null> {
   return fetchAPI('/api/v1/threads', 'POST', {
     body: thread,
     headers: createTokenHeader(token),
   });
 }
 
-export async function uploadPetImage(token: string, img: Blob): Promise<any | null> {
-  const imgArrayBuffer = await img.arrayBuffer();
-
+export async function uploadPetImage(
+  token: string,
+  imgFormData: FormData,
+): Promise<ApiResponse<ImageResponse>> {
   return fetchAPI('/api/v1/images', 'POST', {
-    body: imgArrayBuffer,
+    body: imgFormData,
     headers: createTokenHeader(token),
   });
+}
+
+export async function getPetImage(imageId: string): Promise<any | null> {
+  return fetchAPI(`api/v1/images/${imageId}`, 'GET', {});
 }
