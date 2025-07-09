@@ -19,6 +19,9 @@ import {
   createThread,
   getThreadResponses,
   createResponse,
+  likeThread,
+  unlikeThread,
+  getThreadLikeStatus,
 } from "../controllers/thread";
 export const app = express();
 
@@ -48,6 +51,13 @@ app.get("/api/v1/threads", authenticateToken, getThreads);
 app.post("/api/v1/threads", authenticateToken, createThread);
 app.get("/api/v1/threads/:id/responses", authenticateToken, getThreadResponses);
 app.post("/api/v1/threads/:id/responses", authenticateToken, createResponse);
+app.post("/api/v1/threads/:id/like", authenticateToken, likeThread);
+app.delete("/api/v1/threads/:id/like", authenticateToken, unlikeThread);
+app.get(
+  "/api/v1/threads/:id/like/status",
+  authenticateToken,
+  getThreadLikeStatus
+);
 
 app.use(
   (
