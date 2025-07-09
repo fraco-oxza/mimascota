@@ -1,20 +1,20 @@
-import React, { useState, useEffect } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { ScrollView, StyleSheet } from 'react-native';
 import Filter from './Filter';
-import { COLORS, MISC } from '@/constants/styles';
+import { THREAD_TYPES } from '@/constants/types';
 
 interface Props {
   onFiltersChange: (filters: Record<string, boolean>) => void;
 }
 
-const FILTER_NAMES = [
-  'Todos',
-  'Ayuda',
-  'Adopción',
-  'Salud',
-  'Entrenamiento',
-  'General',
-  'Perdidos',
+const FILTERS = [
+  { key: 'Everything', label: 'Todos' },
+  { key: THREAD_TYPES.Help, label: '❓ Ayuda' },
+  { key: THREAD_TYPES.Adoption, label: '🏠 Adopción' },
+  { key: THREAD_TYPES.Health, label: '📇 Salud' },
+  { key: THREAD_TYPES.Training, label: '🎓 Entrenamiento' },
+  { key: THREAD_TYPES.General, label: '💬 General' },
+  { key: THREAD_TYPES.Lost, label: '🔍 Perdidos' },
 ];
 
 export default function Filters({ onFiltersChange }: Props) {
@@ -22,8 +22,8 @@ export default function Filters({ onFiltersChange }: Props) {
     Record<string, boolean>
   >(() => {
     const initial: Record<string, boolean> = {};
-    FILTER_NAMES.forEach(name => {
-      initial[name] = name === 'Todos';
+    FILTERS.forEach(filter => {
+      initial[filter.key] = filter.key === 'Everything';
     });
     return initial;
   });
@@ -32,33 +32,30 @@ export default function Filters({ onFiltersChange }: Props) {
     onFiltersChange(selectedFilters);
   }, [selectedFilters]);
 
-  const toggleFilter = (name: string, selected: boolean) => {
-    setSelectedFilters(prev => ({
-      ...prev,
-      [name]: selected,
-    }));
-
-    if (name === 'Todos' && selected) {
-      const reset = Object.fromEntries(
-        FILTER_NAMES.map(n => [n, n === 'Todos']),
-      );
+  const toggleFilter = (key: string, selected: boolean) => {
+    if (key === 'Everything' && selected) {
+      const reset: Record<string, boolean> = {};
+      FILTERS.forEach(f => {
+        reset[f.key] = f.key === 'Everything';
+      });
       setSelectedFilters(reset);
-    } else if (name !== 'Todos' && selected) {
+    } else {
       setSelectedFilters(prev => ({
         ...prev,
-        Todos: false,
+        [key]: selected,
+        Everything: false,
       }));
     }
   };
 
   return (
     <ScrollView horizontal={true} style={styles.container}>
-      {FILTER_NAMES.map(name => (
+      {FILTERS.map(({ key, label }) => (
         <Filter
-          key={name}
-          text={name}
-          selected={selectedFilters[name]}
-          onToggle={selected => toggleFilter(name, selected)}
+          key={key}
+          text={label}
+          selected={selectedFilters[key]}
+          onToggle={selected => toggleFilter(key, selected)}
         />
       ))}
     </ScrollView>

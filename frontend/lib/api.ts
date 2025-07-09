@@ -218,6 +218,12 @@ export async function getRegister(
   });
 }
 
+export async function getThreads(token: string): Promise<ApiResponse<Thread>> {
+  return fetchAPI(`api/v1/threads`, 'GET', {
+    headers: createTokenHeader(token),
+  });
+}
+
 export async function createNewThread(
   token: string,
   thread: NewThread,
