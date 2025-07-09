@@ -17,6 +17,7 @@ export interface Pet {
   weight?: number;
   chipNumber?: string;
   photoUrl?: string;
+  photo?: string;
 }
 
 export const PET_TYPES_KEYS = Object.keys(PET_TYPES) as [
@@ -73,6 +74,12 @@ export const THREAD_TYPES_KEYS = Object.keys(THREAD_TYPES) as [
   keyof typeof THREAD_TYPES,
   ...(keyof typeof THREAD_TYPES)[],
 ];
+
+export interface ImageResponse {
+  success: boolean;
+  imageId: string;
+  id: number;
+}
 
 export interface UserSession {
   token: string;

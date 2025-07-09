@@ -17,7 +17,7 @@ export default function MyPetsContainer({ pets }: Props) {
         <SelectPetButton
           type={pet?.petType}
           isPressable={true}
-          imageUrl={pet.photoUrl}
+          imageUrl={pet.photo}
           name={pet.name}
           key={pet.id}
           small={true}
