@@ -1,4 +1,11 @@
-import { NewThread, Pet, PetRegisterResponse, User } from '@/constants/types';
+import {
+  NewThread,
+  Pet,
+  PetRegisterResponse,
+  Thread,
+  User,
+  UserSession,
+} from '@/constants/types';
 
 const API_URL = 'https://mimascota.oza.cl';
 
@@ -74,24 +81,28 @@ export async function fetchAPI<T = any>(
         data: null,
         error:
           error.name === 'AbortError'
-            ? `Request timeout (${timeout}ms)`
+            ? `Se agotó el tiempo de espera (${timeout}ms)`
             : error.message,
         statusCode: 500,
       };
     }
 
-    return { data: null, error: 'Unknown error occurred', statusCode: 500 };
+    return {
+      data: null,
+      error: 'Un error desconocido ha ocurrido',
+      statusCode: 500,
+    };
   }
 }
 
-export async function getAllPets(token: string): Promise<any | null> {
+export async function getAllPets(token: string): Promise<ApiResponse<Pet[]>> {
   return fetchAPI(`api/v1/pets`, 'GET', { headers: createTokenHeader(token) });
 }
 
 export async function createPet(
   petData: Pet,
   token: string,
-): Promise<any | null> {
+): Promise<ApiResponse<Pet>> {
   return fetchAPI(`api/v1/pet`, 'POST', {
     body: petData,
     headers: createTokenHeader(token),
@@ -101,7 +112,7 @@ export async function createPet(
 export async function getPetFromID(
   petId: string,
   token: string,
-): Promise<any | null> {
+): Promise<ApiResponse<Pet>> {
   return fetchAPI(`api/v1/pet/${petId}`, 'GET', {
     headers: createTokenHeader(token),
   });
@@ -110,7 +121,7 @@ export async function getPetFromID(
 export async function deletePetWithID(
   petId: string,
   token: string,
-): Promise<any | null> {
+): Promise<ApiResponse<Pet>> {
   return fetchAPI(`api/v1/pet/${petId}`, 'DELETE', {
     headers: createTokenHeader(token),
   });
@@ -119,7 +130,7 @@ export async function deletePetWithID(
 export async function loginUser(
   email: string,
   password: string,
-): Promise<any | null> {
+): Promise<ApiResponse<UserSession>> {
   const body = {
     email,
     password,
@@ -132,7 +143,7 @@ export async function createUser(
   email: string,
   password: string,
   name: string,
-): Promise<any | null> {
+): Promise<ApiResponse<User>> {
   const body = {
     email,
     password,
@@ -145,14 +156,16 @@ export async function createUser(
 export async function updateUserProfile(
   token: string,
   user: User,
-): Promise<any | null> {
+): Promise<ApiResponse<User>> {
   return fetchAPI('api/v1/owner/profile', 'PUT', {
     body: user,
     headers: createTokenHeader(token),
   });
 }
 
-export async function getUserProfile(token: string): Promise<any | null> {
+export async function getUserProfile(
+  token: string,
+): Promise<ApiResponse<User>> {
   return fetchAPI(`api/v1/owner/profile`, 'GET', {
     headers: createTokenHeader(token),
   });
@@ -192,7 +205,10 @@ export async function getRegister(
   });
 }
 
-export async function createNewThread(token: string, thread: NewThread): Promise<any | null> {
+export async function createNewThread(
+  token: string,
+  thread: NewThread,
+): Promise<ApiResponse<Thread>> {
   return fetchAPI('/api/v1/threads', 'POST', {
     body: thread,
     headers: createTokenHeader(token),

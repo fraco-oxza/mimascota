@@ -22,7 +22,8 @@ export default function NewThreadScreen() {
   const [threadDescription, setThreadDescription] = useState<string>('');
   const [threadTypeError, setThreadTypeError] = useState<string>('');
   const [threadTitleError, setThreadTitleError] = useState<string>('');
-  const [threadDescriptionError, setThreadDescriptionError] = useState<string>('');
+  const [threadDescriptionError, setThreadDescriptionError] =
+    useState<string>('');
   const { token, setToken } = useAuthContext();
   const { message, isVisible, showMessage } = useFadingText(2000);
 
@@ -73,11 +74,12 @@ export default function NewThreadScreen() {
 
     const { data, error, statusCode } = await createNewThread(token, newThread);
 
-    if (statusCode === 401) {
+    if (statusCode === 401 || statusCode === 403) {
       setToken('');
+      return;
     }
 
-    if (error || data == null) {
+    if (error || data === null) {
       showMessage(error);
       return;
     }
