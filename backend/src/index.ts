@@ -4,6 +4,7 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { PetServiceWithPG } from "./services/pet";
 import { ThreadServiceWithPG } from "./services/thread";
+import { ImageServiceWithS3 } from "./services/image";
 
 const db = drizzle(process.env.DATABASE_URL!);
 
@@ -20,6 +21,7 @@ migrate(db, { migrationsFolder: "./drizzle" }).then(
 app.locals.authService = new AuthServiceWithPG(db);
 app.locals.petService = new PetServiceWithPG(db);
 app.locals.threadService = new ThreadServiceWithPG(db);
+app.locals.imageService = new ImageServiceWithS3(db);
 
 console.log("Server is running on port 5000");
 app.listen(5000);

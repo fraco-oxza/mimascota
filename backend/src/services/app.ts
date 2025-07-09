@@ -23,6 +23,12 @@ import {
   unlikeThread,
   getThreadLikeStatus,
 } from "../controllers/thread";
+import {
+  uploadImage,
+  getImage,
+  getImageMetadata,
+  uploadImageMiddleware,
+} from "../controllers/image";
 export const app = express();
 
 app.use(cors());
@@ -58,6 +64,11 @@ app.get(
   authenticateToken,
   getThreadLikeStatus
 );
+
+// Image endpoints
+app.post("/api/v1/images", authenticateToken, uploadImageMiddleware, uploadImage);
+app.get("/api/v1/images/:imageId", getImage);
+app.get("/api/v1/images/:imageId/metadata", getImageMetadata);
 
 app.use(
   (
