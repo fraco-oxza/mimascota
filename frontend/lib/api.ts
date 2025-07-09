@@ -163,7 +163,9 @@ export async function updateUserProfile(
   });
 }
 
-export async function getUserProfile(token: string): Promise<ApiResponse<User>> {
+export async function getUserProfile(
+  token: string,
+): Promise<ApiResponse<User>> {
   return fetchAPI(`api/v1/owner/profile`, 'GET', {
     headers: createTokenHeader(token),
   });
@@ -203,7 +205,10 @@ export async function getRegister(
   });
 }
 
-export async function createNewThread(token: string, thread: NewThread): Promise<ApiResponse<Thread>> {
+export async function createNewThread(
+  token: string,
+  thread: NewThread,
+): Promise<ApiResponse<Thread>> {
   return fetchAPI('/api/v1/threads', 'POST', {
     body: thread,
     headers: createTokenHeader(token),

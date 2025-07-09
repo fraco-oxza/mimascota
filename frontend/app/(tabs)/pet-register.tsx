@@ -8,7 +8,10 @@ import DateField from '@/components/ui/DateInputField';
 import ImagePicker from '@/components/pet-register/PetImagePicker';
 import TextButton from '@/components/ui/TextButton';
 import { router, useFocusEffect } from 'expo-router';
-import { FirstStepPetRegisterSchema, SecondStepPetRegisterSchema } from '@/constants/schemas';
+import {
+  FirstStepPetRegisterSchema,
+  SecondStepPetRegisterSchema,
+} from '@/constants/schemas';
 import PetTypeInput from '@/components/pet-register/PetTypeInput';
 import { useAuthContext } from '@/contexts/AuthContext';
 import useFadingText from '@/hooks/useFadingText';
