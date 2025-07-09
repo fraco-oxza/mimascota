@@ -18,7 +18,10 @@ export const FirstStepPetRegisterSchema = z.object({
 });
 
 export const SecondStepPetRegisterSchema = z.object({
-  microchip: z.string().trim().optional().or(z.literal('')),
+  microchip: z
+    .string()
+    .trim()
+    .min(5, { message: 'El microchip debe tener al menos 5 caracteres' }),
   weight: z.coerce
     .number()
     .min(0.5, { message: 'El peso debe ser más de 0.5 kg' }),

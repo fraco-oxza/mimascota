@@ -17,6 +17,7 @@ export interface Pet {
   weight?: number;
   chipNumber?: string;
   photoUrl?: string;
+  photo?: string;
 }
 
 export const PET_TYPES_KEYS = Object.keys(PET_TYPES) as [

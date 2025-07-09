@@ -56,9 +56,15 @@ export async function fetchAPI<T = any>(
     clearTimeout(timeoutId);
 
     const contentType = response.headers.get('content-type');
-    const data = contentType?.includes('application/json')
-      ? await response.json()
-      : await response.text();
+    let data: any;
+
+    if (contentType?.includes('application/json')) {
+      data = await response.json();
+    } else if (contentType?.startsWith('image/')) {
+      data = await response.blob();
+    } else {
+      data = await response.text();
+    }
 
     if (!response.ok) {
       return {
@@ -215,6 +221,19 @@ export async function uploadPetImage(
   });
 }
 
-export async function getPetImage(imageId: string): Promise<any | null> {
+export async function getPetImage(imageId: string): Promise<ApiResponse<any>> {
   return fetchAPI(`api/v1/images/${imageId}`, 'GET', {});
+}
+
+export function blobToDataUri(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      resolve(reader.result as string);
+    };
+    reader.onerror = error => {
+      reject(error);
+    };
+    reader.readAsDataURL(blob);
+  });
 }

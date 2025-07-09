@@ -128,6 +128,7 @@ export default function PetRegisterScreen() {
       weight: weight,
       chipNumber: petChipNum,
       photoUrl: imageUUId,
+      photo: imageUUId,
     };
 
     const { data, error } = await createPet(newPet, token);
@@ -185,7 +186,6 @@ export default function PetRegisterScreen() {
               value={petChipNum}
               setValue={setPetChipNum}
               errorMsg={petChipError}
-              optional={true}
             />
             <InputField
               label={'Peso'}

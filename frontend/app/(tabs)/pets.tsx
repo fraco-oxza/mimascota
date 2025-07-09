@@ -52,7 +52,7 @@ export default function PetsScreen() {
 
       {!isPetError ? (
         <View style={styles.page}>
-          <SelectedPet imageUrl={selectedPet?.photoUrl} />
+          <SelectedPet imageUrl={selectedPet?.photo} />
           <ContentCard label={'MisMascotas'}>
             <MyPetsContainer pets={allUserPets} />
           </ContentCard>
