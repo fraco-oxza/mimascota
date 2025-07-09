@@ -6,7 +6,7 @@ export interface PetService {
   createPet(
     ownerId: number,
     name: string,
-    birthday: Date,
+    birthday: Date | string | null,
     type: (typeof petTypeEnum.enumValues)[number],
     breed: string,
     weight: number,
@@ -27,7 +27,7 @@ export class PetServiceWithPG implements PetService {
   async createPet(
     ownerId: number,
     name: string,
-    birthday: Date | null,
+    birthday: Date | string | null,
     type: (typeof petTypeEnum.enumValues)[number],
     breed: string,
     weight: number,
@@ -43,10 +43,25 @@ export class PetServiceWithPG implements PetService {
     if (existingPet.length > 0) {
       throw new Error("Pet already exists");
     }
+
+    // Handle birthday conversion - it could be a string from HTTP request or a Date object
+    let birthdayISOString: string | null = null;
+    if (birthday) {
+      if (typeof birthday === 'string') {
+        const dateObject = new Date(birthday);
+        if (isNaN(dateObject.getTime())) {
+          throw new Error("Invalid birthday format");
+        }
+        birthdayISOString = dateObject.toISOString();
+      } else if (birthday instanceof Date) {
+        birthdayISOString = birthday.toISOString();
+      }
+    }
+
     const pet: typeof petTable.$inferInsert = {
       ownerId,
       name,
-      birthday: birthday?.toISOString(),
+      birthday: birthdayISOString,
       petType: type,
       breed,
       weight,
@@ -120,7 +135,7 @@ export class MockPetService implements PetService {
   async createPet(
     ownerId: number,
     name: string,
-    birthday: Date,
+    birthday: Date | string | null,
     type: (typeof petTypeEnum.enumValues)[number],
     breed: string,
     weight: number,
@@ -132,11 +147,25 @@ export class MockPetService implements PetService {
         throw new Error("Pet already exists");
       }
     }
+
+    // Handle birthday conversion for mock service
+    let birthdayDate: Date | null = null;
+    if (birthday) {
+      if (typeof birthday === 'string') {
+        birthdayDate = new Date(birthday);
+        if (isNaN(birthdayDate.getTime())) {
+          throw new Error("Invalid birthday format");
+        }
+      } else if (birthday instanceof Date) {
+        birthdayDate = birthday;
+      }
+    }
+
     const id = this.counter++;
     this.pets.set(id, {
       ownerId,
       name,
-      birthday,
+      birthday: birthdayDate || new Date(), // Use converted date or current date as fallback
       type,
       breed,
       weight,
