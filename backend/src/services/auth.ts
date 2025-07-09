@@ -29,14 +29,16 @@ export function authenticateToken(
   const token = authHeader && authHeader.split(" ")[1]; // Bearer TOKEN
 
   if (!token) {
-    return res.status(401).json({ error: "Access token required" });
+    res.status(401).json({ error: "Access token required" });
+    return;
   }
 
   const jwtSecret = process.env.JWT_SECRET_KEY || "81fee6c53cb1546d6a80"; // Use same default as MockAuthService
 
   jwt.verify(token, jwtSecret, (err: any, decoded: any) => {
     if (err) {
-      return res.status(401).json({ error: "Invalid or expired token" });
+      res.status(403).json({ error: "Invalid or expired token" });
+      return;
     }
 
     req.user = { id: decoded.sub };
