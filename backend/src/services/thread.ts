@@ -1,10 +1,11 @@
 import { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { threadTable, threadTypeEnum } from "../models/thread";
 import { responseTable } from "../models/response";
-import { InferInsertModel, eq } from "drizzle-orm";
+import { threadLikeTable } from "../models/threadLike";
+import { InferInsertModel, eq, and, count, sql } from "drizzle-orm";
 
 export interface ThreadService {
-  getThreads(type?: string): Promise<(typeof threadTable.$inferSelect)[]>;
+  getThreads(type?: string): Promise<(typeof threadTable.$inferSelect & { likeCount: number })[]>;
   createThread(
     thread: InferInsertModel<typeof threadTable>
   ): Promise<typeof threadTable.$inferSelect>;
@@ -16,6 +17,9 @@ export interface ThreadService {
     text: string,
     ownerId: number
   ): Promise<typeof responseTable.$inferSelect>;
+  likeThread(threadId: number, ownerId: number): Promise<void>;
+  unlikeThread(threadId: number, ownerId: number): Promise<void>;
+  getThreadLikeStatus(threadId: number, ownerId: number): Promise<boolean>;
 }
 
 export class ThreadServiceWithPG implements ThreadService {
@@ -26,16 +30,25 @@ export class ThreadServiceWithPG implements ThreadService {
   }
 
   async getThreads(type?: string) {
-    if (type) {
-      if (threadTypeEnum.enumValues.includes(type as any)) {
-        return this.db
-          .select()
-          .from(threadTable)
-          .where(eq(threadTable.threadType, type as any));
-      }
-      return [];
+    const baseQuery = this.db
+      .select({
+        id: threadTable.id,
+        title: threadTable.title,
+        description: threadTable.description,
+        createdAt: threadTable.createdAt,
+        ownerId: threadTable.ownerId,
+        threadType: threadTable.threadType,
+        likeCount: sql<number>`COALESCE(COUNT(${threadLikeTable.threadId}), 0)`.as('likeCount')
+      })
+      .from(threadTable)
+      .leftJoin(threadLikeTable, eq(threadTable.id, threadLikeTable.threadId))
+      .groupBy(threadTable.id, threadTable.title, threadTable.description, threadTable.createdAt, threadTable.ownerId, threadTable.threadType);
+
+    if (type && threadTypeEnum.enumValues.includes(type as any)) {
+      return baseQuery.where(eq(threadTable.threadType, type as any));
     }
-    return this.db.select().from(threadTable);
+
+    return baseQuery;
   }
 
   async createThread(thread: InferInsertModel<typeof threadTable>) {
@@ -59,5 +72,38 @@ export class ThreadServiceWithPG implements ThreadService {
       .values({ threadId, text, ownerId })
       .returning();
     return newResponse;
+  }
+
+  async likeThread(threadId: number, ownerId: number): Promise<void> {
+    await this.db
+      .insert(threadLikeTable)
+      .values({ threadId, ownerId })
+      .onConflictDoNothing();
+  }
+
+  async unlikeThread(threadId: number, ownerId: number): Promise<void> {
+    await this.db
+      .delete(threadLikeTable)
+      .where(
+        and(
+          eq(threadLikeTable.threadId, threadId),
+          eq(threadLikeTable.ownerId, ownerId)
+        )
+      );
+  }
+
+  async getThreadLikeStatus(threadId: number, ownerId: number): Promise<boolean> {
+    const result = await this.db
+      .select()
+      .from(threadLikeTable)
+      .where(
+        and(
+          eq(threadLikeTable.threadId, threadId),
+          eq(threadLikeTable.ownerId, ownerId)
+        )
+      )
+      .limit(1);
+    
+    return result.length > 0;
   }
 }
