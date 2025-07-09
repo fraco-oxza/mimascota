@@ -26,6 +26,7 @@ export const PET_TYPES_KEYS = Object.keys(PET_TYPES) as [
 ];
 
 export interface User {
+  id: number;
   name: string;
   email: string;
   password?: string;
@@ -78,4 +79,8 @@ export interface ImageResponse {
   success: boolean;
   imageId: string;
   id: number;
+}
+
+export interface UserSession {
+  token: string;
 }

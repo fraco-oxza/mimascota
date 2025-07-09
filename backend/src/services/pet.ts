@@ -6,7 +6,7 @@ export interface PetService {
   createPet(
     ownerId: number,
     name: string,
-    birthday: Date,
+    birthday: Date | string | null,
     type: (typeof petTypeEnum.enumValues)[number],
     breed: string,
     weight: number,
@@ -27,7 +27,7 @@ export class PetServiceWithPG implements PetService {
   async createPet(
     ownerId: number,
     name: string,
-    birthday: Date | null,
+    birthday: Date | string | null,
     type: (typeof petTypeEnum.enumValues)[number],
     breed: string,
     weight: number,
@@ -43,10 +43,25 @@ export class PetServiceWithPG implements PetService {
     if (existingPet.length > 0) {
       throw new Error("Pet already exists");
     }
+
+    // Handle birthday conversion - it could be a string from HTTP request or a Date object
+    let birthdayISOString: string | null = null;
+    if (birthday) {
+      if (typeof birthday === 'string') {
+        const dateObject = new Date(birthday);
+        if (isNaN(dateObject.getTime())) {
+          throw new Error("Invalid birthday format");
+        }
+        birthdayISOString = dateObject.toISOString();
+      } else if (birthday instanceof Date) {
+        birthdayISOString = birthday.toISOString();
+      }
+    }
+
     const pet: typeof petTable.$inferInsert = {
       ownerId,
       name,
-      birthday: birthday?.toISOString(),
+      birthday: birthdayISOString,
       petType: type,
       breed,
       weight,
@@ -105,7 +120,7 @@ export class MockPetService implements PetService {
     {
       ownerId: number;
       name: string;
-      birthday: Date;
+      birthday: Date | null;
       type: (typeof petTypeEnum.enumValues)[number];
       breed: string;
       weight: number;
@@ -120,7 +135,7 @@ export class MockPetService implements PetService {
   async createPet(
     ownerId: number,
     name: string,
-    birthday: Date,
+    birthday: Date | string | null,
     type: (typeof petTypeEnum.enumValues)[number],
     breed: string,
     weight: number,
@@ -132,11 +147,25 @@ export class MockPetService implements PetService {
         throw new Error("Pet already exists");
       }
     }
+
+    // Handle birthday conversion for mock service
+    let birthdayDate: Date | null = null;
+    if (birthday) {
+      if (typeof birthday === 'string') {
+        birthdayDate = new Date(birthday);
+        if (isNaN(birthdayDate.getTime())) {
+          throw new Error("Invalid birthday format");
+        }
+      } else if (birthday instanceof Date) {
+        birthdayDate = birthday;
+      }
+    }
+
     const id = this.counter++;
     this.pets.set(id, {
       ownerId,
       name,
-      birthday,
+      birthday: birthdayDate, // Use converted date or null
       type,
       breed,
       weight,
@@ -155,10 +184,11 @@ export class MockPetService implements PetService {
           id,
           ownerId: pet.ownerId,
           name: pet.name,
-          birthday: (pet.birthday instanceof Date
-            ? pet.birthday
-            : new Date(pet.birthday)
-          ).toISOString(),
+          birthday: pet.birthday
+            ? (pet.birthday instanceof Date
+                ? pet.birthday.toISOString()
+                : new Date(pet.birthday).toISOString())
+            : null,
           petType: pet.type,
           breed: pet.breed,
           weight: pet.weight,
@@ -180,10 +210,11 @@ export class MockPetService implements PetService {
       id: petId,
       ownerId: pet.ownerId,
       name: pet.name,
-      birthday: (pet.birthday instanceof Date
-        ? pet.birthday
-        : new Date(pet.birthday)
-      ).toISOString(),
+      birthday: pet.birthday
+        ? (pet.birthday instanceof Date
+            ? pet.birthday.toISOString()
+            : new Date(pet.birthday).toISOString())
+        : null,
       petType: pet.type,
       breed: pet.breed,
       weight: pet.weight,
@@ -205,10 +236,11 @@ export class MockPetService implements PetService {
       id: petId,
       ownerId: pet.ownerId,
       name: pet.name,
-      birthday: (pet.birthday instanceof Date
-        ? pet.birthday
-        : new Date(pet.birthday)
-      ).toISOString(),
+      birthday: pet.birthday
+        ? (pet.birthday instanceof Date
+            ? pet.birthday.toISOString()
+            : new Date(pet.birthday).toISOString())
+        : null,
       petType: pet.type,
       breed: pet.breed,
       weight: pet.weight,

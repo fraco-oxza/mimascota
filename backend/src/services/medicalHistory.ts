@@ -9,7 +9,7 @@ export interface medicalHistory {
     petId: number,
     nombre: string,
     tipo: string,
-    visitDate: Date,
+    visitDate: Date | string,
     detalles: string
   ): Promise<number>;
   getMedicalHistoryByPetId(
@@ -30,7 +30,7 @@ export class medicalHistoryWithPG implements medicalHistory {
     petId: number,
     nombre: string,
     tipo: string,
-    visitDate: Date,
+    visitDate: Date | string,
     detalles: string
   ): Promise<number> {
     const existingMedicalRegister = await this.db
@@ -46,7 +46,7 @@ export class medicalHistoryWithPG implements medicalHistory {
       petId,
       nombre,
       tipo,
-      visitDate: visitDate.toISOString(),
+      visitDate: new Date(visitDate).toISOString(),
       detalles,
     };
     const medicalRegisterId = await this.db
@@ -107,7 +107,7 @@ export class MockMedicalHistory implements medicalHistory {
     petId: number,
     nombre: string,
     tipo: string,
-    visitDate: Date,
+    visitDate: Date | string,
     detalles: string
   ): Promise<number> {
     for (const register of this.registers.values()) {
@@ -120,7 +120,7 @@ export class MockMedicalHistory implements medicalHistory {
       petId,
       nombre,
       tipo,
-      visitDate,
+      visitDate: visitDate instanceof Date ? visitDate : new Date(visitDate),
       detalles,
     });
     return id;
@@ -176,10 +176,11 @@ export class MockMedicalHistory implements medicalHistory {
       id: id,
       ownerId: pet.ownerId,
       name: pet.name,
-      birthday: (pet.birthday instanceof Date
-        ? pet.birthday
-        : new Date(pet.birthday)
-      ).toISOString(),
+      birthday: pet.birthday
+        ? (pet.birthday instanceof Date
+            ? pet.birthday.toISOString()
+            : new Date(pet.birthday).toISOString())
+        : null,
       petType: pet.type,
       breed: pet.breed,
       weight: pet.weight,

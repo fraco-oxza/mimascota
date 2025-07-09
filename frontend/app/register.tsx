@@ -21,7 +21,8 @@ export default function RegisterScreen() {
   const [emailErrorMsg, setEmailErrorMsg] = useState<string>('');
   const [nameErrorMsg, setNameErrorMsg] = useState<string>('');
   const [passwordErrorMsg, setPasswordErrorMsg] = useState<string>('');
-  const [confirmPasswordErrorMsg, setConfirmPasswordErrorMsg] = useState<string>('');
+  const [confirmPasswordErrorMsg, setConfirmPasswordErrorMsg] =
+    useState<string>('');
   const { setToken } = useAuthContext();
   const { message, isVisible, showMessage } = useFadingText(2500);
 
@@ -47,27 +48,35 @@ export default function RegisterScreen() {
       if (errors.email) setEmailErrorMsg(errors.email[0]);
       if (errors.name) setNameErrorMsg(errors.name[0]);
       if (errors.password) setPasswordErrorMsg(errors.password[0]);
-      if (errors.confirmPassword) setConfirmPasswordErrorMsg(errors.confirmPassword[0]);
+      if (errors.confirmPassword)
+        setConfirmPasswordErrorMsg(errors.confirmPassword[0]);
 
       return;
     }
 
     try {
-      let { data, error } = await createUser(email, password, name);
+      let { data: dataUser, error: errorUser } = await createUser(
+        email,
+        password,
+        name,
+      );
 
-      if (error || data == null) {
-        showMessage(error);
+      if (errorUser || dataUser == null) {
+        showMessage(errorUser);
         return;
       }
 
-      ({ data, error } = await loginUser(email, password));
+      let { data: dataSession, error: errorSession } = await loginUser(
+        email,
+        password,
+      );
 
-      if (error || data == null) {
-        showMessage(error);
+      if (errorSession || dataSession == null) {
+        showMessage(errorSession);
         return;
       }
 
-      setToken(data.token);
+      setToken(dataSession.token);
 
       router.replace({
         pathname: `/`,

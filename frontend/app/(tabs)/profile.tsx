@@ -29,7 +29,8 @@ export default function ProfileScreen() {
   const [emailErrorMsg, setEmailErrorMsg] = useState<string>('');
   const [nameErrorMsg, setNameErrorMsg] = useState<string>('');
   const [passwordErrorMsg, setPasswordErrorMsg] = useState<string>('');
-  const [confirmPasswordErrorMsg, setConfirmPasswordErrorMsg] = useState<string>('');
+  const [confirmPasswordErrorMsg, setConfirmPasswordErrorMsg] =
+    useState<string>('');
 
   const cleanErrors = () => {
     setEmailErrorMsg('');
@@ -39,9 +40,16 @@ export default function ProfileScreen() {
   };
 
   const requestUserProfile = async () => {
-    const { data, error } = await getUserProfile(token);
+    const { data, error, statusCode } = await getUserProfile(token);
 
-    if (error || data == null) {
+    if (statusCode === 401 || statusCode === 403) {
+      setToken('');
+      return;
+    }
+
+    if (error || data === null) {
+      const errorMsg = error ? error : 'Error';
+      showMessage(errorMsg);
       return;
     }
 
@@ -107,7 +115,8 @@ export default function ProfileScreen() {
       const errors = validateFields.error.flatten().fieldErrors;
 
       if (errors.newPassword) setPasswordErrorMsg(errors.newPassword[0]);
-      if (errors.confirmPassword) setConfirmPasswordErrorMsg(errors.confirmPassword[0]);
+      if (errors.confirmPassword)
+        setConfirmPasswordErrorMsg(errors.confirmPassword[0]);
 
       return;
     }

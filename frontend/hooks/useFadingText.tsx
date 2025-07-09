@@ -4,7 +4,9 @@ export default function useFadingText(duration: number = 2000) {
   const [message, setMessage] = useState<string>('');
   const [isVisible, setIsVisible] = useState(false);
 
-  const showMessage = (text: string) => {
+  const showMessage = (text: string | null) => {
+    if (!text) return;
+
     setMessage(text);
     setIsVisible(true);
   };

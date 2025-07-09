@@ -4,8 +4,8 @@ import { StyleSheet, Text } from 'react-native';
 export default function NotFoundScreen() {
   return (
     <>
-      <Stack.Screen options={{ title: 'Oops!' }} />
-      <Text>This screen doesn't exist.</Text>
+      <Stack.Screen options={{ title: 'Ups!' }} />
+      <Text>Esta vista no existe</Text>
       <Link href="/" style={styles.link}></Link>
     </>
   );

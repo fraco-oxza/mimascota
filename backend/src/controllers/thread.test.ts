@@ -12,6 +12,9 @@ describe("Thread API", () => {
     createThread: jest.fn(),
     getThreadResponses: jest.fn(),
     createResponse: jest.fn(),
+    likeThread: jest.fn(),
+    unlikeThread: jest.fn(),
+    getThreadLikeStatus: jest.fn(),
   };
 
   beforeEach(async () => {

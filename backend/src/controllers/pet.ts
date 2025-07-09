@@ -35,19 +35,17 @@ export async function createPet(
       photo
     );
 
-    response.status(200).json({
-      id,
-      ownerId,
-      name,
-      birthday,
-      petType,
-      breed,
-      weight,
-      chipNumber,
-      photo
-    });
+    // Get the created pet to ensure consistent data formatting
+    const createdPet = await app.locals.petService.getAPetByPetId(id);
+    
+    if (!createdPet) {
+      response.status(500).json({ error: "Failed to retrieve created pet" });
+      return;
+    }
+
+    response.status(200).json(createdPet);
   } catch (err: any) {
-    if (err.message === "Pet already exists") {
+    if (err.message === "Pet already exists" || err.message === "Invalid birthday format") {
       response.status(400).json({ error: err.message });
     } else {
       console.error("Error creating pet:", err);
