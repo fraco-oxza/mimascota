@@ -5,7 +5,9 @@ import { threadLikeTable } from "../models/threadLike";
 import { InferInsertModel, eq, and, count, sql } from "drizzle-orm";
 
 export interface ThreadService {
-  getThreads(type?: string): Promise<(typeof threadTable.$inferSelect & { likeCount: number })[]>;
+  getThreads(
+    type?: string
+  ): Promise<(typeof threadTable.$inferSelect & { likeCount: number })[]>;
   createThread(
     thread: InferInsertModel<typeof threadTable>
   ): Promise<typeof threadTable.$inferSelect>;
@@ -38,11 +40,21 @@ export class ThreadServiceWithPG implements ThreadService {
         createdAt: threadTable.createdAt,
         ownerId: threadTable.ownerId,
         threadType: threadTable.threadType,
-        likeCount: sql<number>`COALESCE(COUNT(${threadLikeTable.threadId}), 0)`.as('likeCount')
+        likeCount:
+          sql<number>`COALESCE(COUNT(${threadLikeTable.threadId}), 0)`.as(
+            "likeCount"
+          ),
       })
       .from(threadTable)
       .leftJoin(threadLikeTable, eq(threadTable.id, threadLikeTable.threadId))
-      .groupBy(threadTable.id, threadTable.title, threadTable.description, threadTable.createdAt, threadTable.ownerId, threadTable.threadType);
+      .groupBy(
+        threadTable.id,
+        threadTable.title,
+        threadTable.description,
+        threadTable.createdAt,
+        threadTable.ownerId,
+        threadTable.threadType
+      );
 
     if (type && threadTypeEnum.enumValues.includes(type as any)) {
       return baseQuery.where(eq(threadTable.threadType, type as any));
@@ -92,7 +104,10 @@ export class ThreadServiceWithPG implements ThreadService {
       );
   }
 
-  async getThreadLikeStatus(threadId: number, ownerId: number): Promise<boolean> {
+  async getThreadLikeStatus(
+    threadId: number,
+    ownerId: number
+  ): Promise<boolean> {
     const result = await this.db
       .select()
       .from(threadLikeTable)
@@ -103,7 +118,7 @@ export class ThreadServiceWithPG implements ThreadService {
         )
       )
       .limit(1);
-    
+
     return result.length > 0;
   }
 }

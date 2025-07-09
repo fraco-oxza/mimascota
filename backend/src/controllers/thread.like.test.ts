@@ -23,20 +23,16 @@ describe("Thread Likes API", () => {
     app.locals.threadService = mockThreadService;
 
     // Register and login a user
-    await request(app)
-      .post("/api/v1/owner")
-      .send({
-        name: "Test User",
-        email: "test@example.com",
-        password: "password",
-      });
+    await request(app).post("/api/v1/owner").send({
+      name: "Test User",
+      email: "test@example.com",
+      password: "password",
+    });
 
-    const response = await request(app)
-      .post("/api/v1/authorize")
-      .send({
-        email: "test@example.com",
-        password: "password",
-      });
+    const response = await request(app).post("/api/v1/authorize").send({
+      email: "test@example.com",
+      password: "password",
+    });
 
     token = response.body.token;
   });
@@ -68,7 +64,8 @@ describe("Thread Likes API", () => {
   });
 
   test("GET /api/v1/threads/:id/like/status should return like status", async () => {
-    const mockGetThreadLikeStatus = mockThreadService.getThreadLikeStatus as jest.Mock;
+    const mockGetThreadLikeStatus =
+      mockThreadService.getThreadLikeStatus as jest.Mock;
     mockGetThreadLikeStatus.mockResolvedValue(true);
 
     const response = await request(app)
@@ -81,8 +78,7 @@ describe("Thread Likes API", () => {
   });
 
   test("POST /api/v1/threads/:id/like should return 401 without authentication", async () => {
-    const response = await request(app)
-      .post("/api/v1/threads/1/like");
+    const response = await request(app).post("/api/v1/threads/1/like");
 
     expect(response.status).toBe(401);
     expect(response.body.error).toBe("Access token required");

@@ -53,7 +53,11 @@ app.get("/api/v1/threads/:id/responses", authenticateToken, getThreadResponses);
 app.post("/api/v1/threads/:id/responses", authenticateToken, createResponse);
 app.post("/api/v1/threads/:id/like", authenticateToken, likeThread);
 app.delete("/api/v1/threads/:id/like", authenticateToken, unlikeThread);
-app.get("/api/v1/threads/:id/like/status", authenticateToken, getThreadLikeStatus);
+app.get(
+  "/api/v1/threads/:id/like/status",
+  authenticateToken,
+  getThreadLikeStatus
+);
 
 app.use(
   (
