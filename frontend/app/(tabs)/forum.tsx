@@ -6,7 +6,7 @@ import { COLORS, LIB, MISC } from '@/constants/styles';
 import IconTextButton from '@/components/ui/IconTextButton';
 import SearchBar from '@/components/ui/SearchBar';
 import Thread from '@/components/forum/Thread';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import Filters from '@/components/forum/Filters';
 import { THREAD_TYPES, Thread as TypeThread } from '@/constants/types';
 import { getThreads } from '@/lib/api';
@@ -24,9 +24,11 @@ export default function Forum() {
     console.log(filters);
   };
 
-  useEffect(() => {
-    fetchThreads();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      fetchThreads();
+    }, []),
+  );
 
   const fetchThreads = async () => {
     const { data, error, statusCode } = await getThreads(token);
@@ -101,7 +103,7 @@ export default function Forum() {
             description={thread.description}
             tag={
               THREAD_TYPES[
-                thread.threadType as unknown as keyof typeof THREAD_TYPES
+              thread.threadType as unknown as keyof typeof THREAD_TYPES
               ] || thread.threadType
             }
             createdAt={timeFormat(thread.createdAt.toString())}
@@ -126,6 +128,7 @@ export default function Forum() {
               });
             }}
             onLike={() => console.log('Like en hilo', thread.id)}
+            threadId={thread.id}
           />
         ))}
       </ScrollView>

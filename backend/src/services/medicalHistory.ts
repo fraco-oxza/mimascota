@@ -33,15 +33,6 @@ export class medicalHistoryWithPG implements medicalHistory {
     visitDate: Date | string,
     detalles: string
   ): Promise<number> {
-    const existingMedicalRegister = await this.db
-      .select()
-      .from(petMedicalHistoryTable)
-      .where(eq(petMedicalHistoryTable.detalles, detalles))
-      .limit(1);
-
-    if (existingMedicalRegister.length > 0) {
-      throw new Error("Medical register already exists");
-    }
     const register: typeof petMedicalHistoryTable.$inferInsert = {
       petId,
       nombre,
@@ -110,11 +101,6 @@ export class MockMedicalHistory implements medicalHistory {
     visitDate: Date | string,
     detalles: string
   ): Promise<number> {
-    for (const register of this.registers.values()) {
-      if (register.detalles === detalles) {
-        throw new Error("Medical register already exists");
-      }
-    }
     const id = this.counter++;
     this.registers.set(id, {
       petId,
@@ -177,9 +163,9 @@ export class MockMedicalHistory implements medicalHistory {
       ownerId: pet.ownerId,
       name: pet.name,
       birthday: pet.birthday
-        ? (pet.birthday instanceof Date
-            ? pet.birthday.toISOString()
-            : new Date(pet.birthday).toISOString())
+        ? pet.birthday instanceof Date
+          ? pet.birthday.toISOString()
+          : new Date(pet.birthday).toISOString()
         : null,
       petType: pet.type,
       breed: pet.breed,
