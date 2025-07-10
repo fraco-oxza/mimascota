@@ -198,9 +198,10 @@ export async function addRegister(
   visitDate: string,
   detalles: string,
 ): Promise<PetRegisterResponse> {
-  return fetchAPI(`api/v1/pet/${petId}/medical-history`, 'POST', {
+  return fetchAPI(`api/v1/register`, 'POST', {
     headers: createTokenHeader(token),
     body: {
+      petId,
       nombre,
       tipo,
       visitDate,
@@ -211,12 +212,21 @@ export async function addRegister(
 
 export async function getRegister(
   token: string,
-  petId: string,
+  registerId: string,
 ): Promise<PetRegisterResponse> {
-  return fetchAPI(`api/v1/pet/${petId}/medical-history`, 'GET', {
+  return fetchAPI(`api/v1/register/petId/${registerId}`, 'GET', {
     headers: createTokenHeader(token),
   });
 }
+export async function getRegisters(
+  token: string,
+  petId: string,
+): Promise<PetRegisterResponse> {
+  return fetchAPI(`api/v1/registers/${petId}`, 'GET', {
+    headers: createTokenHeader(token),
+  });
+}
+
 
 export async function getThreads(
   token: string,

@@ -14,7 +14,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { COLORS, LIB, MISC } from '@/constants/styles';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { usePetContext } from '@/contexts/PetContext';
-import { getRegister, addRegister } from '@/lib/api';
+import { getRegister, addRegister, getRegisters } from '@/lib/api';
 import { PetRegisterResponse } from '@/constants/types';
 
 export default function EventsBlock() {
@@ -32,8 +32,13 @@ export default function EventsBlock() {
     if (!selectedPet?.id) return;
     const { data, error } = await getRegister(token, selectedPet.id);
     if (!error && data) {
-      const filteredEvents = data.filter(r => r.type === 'evento');
+      const filteredEvents = data
+        .filter(r => r.type === 'evento')
+        .sort((a, b) => new Date(b.visitDate).getTime() - new Date(a.visitDate).getTime());
       setEvents(filteredEvents);
+    }
+    else{
+      Alert.alert(`Data doesn't exist`,JSON.stringify(error));
     }
   };
 
@@ -79,7 +84,7 @@ export default function EventsBlock() {
         selectedDate.toISOString(),
         description.trim()
       );
-
+      Alert.alert('DEBUG',JSON.stringify(error))
       if (error) {
         Alert.alert('Error', 'No se pudo agregar el evento');
       } else {
@@ -87,7 +92,8 @@ export default function EventsBlock() {
           { text: 'OK', onPress: () => { closeModal(); fetchEvents(); } },
         ]);
       }
-    } catch {
+    } catch (err) {
+      console.error('Error al agregar evento:', err);
       Alert.alert('Error', 'Ocurrió un error inesperado');
     } finally {
       setLoading(false);
@@ -123,9 +129,16 @@ export default function EventsBlock() {
                   style={{ marginRight: 8 }}
                 />
                 <View style={styles.eventTextContainer}>
-                  <Text style={styles.eventTitle}>{event.name}</Text>
+                  <Text style={styles.eventTitle}>{event.nombre}</Text>
                   <Text style={styles.eventDate}>
-                    {event.description || 'Sin descripción'}
+                    {new Date(event.visitDate).toLocaleDateString('es-ES', {
+                      day: '2-digit',
+                      month: '2-digit',
+                      year: 'numeric',
+                    })}
+                  </Text>
+                  <Text style={styles.eventDescription}>
+                    {event.detalles || 'Sin descripción'}
                   </Text>
                 </View>
               </View>
@@ -253,6 +266,11 @@ const styles = StyleSheet.create({
   eventDate: {
     fontSize: 12,
     color: COLORS.gray,
+  },
+  eventDescription: {
+    fontSize: 12,
+    color: COLORS.gray,
+    marginTop: 4,
   },
   placeholder: {
     fontSize: 13,

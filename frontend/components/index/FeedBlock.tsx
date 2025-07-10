@@ -1,11 +1,11 @@
-import {ScrollView, StyleSheet, Text, TouchableOpacity, View, Modal, TextInput, Alert } from 'react-native';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View, Modal, TextInput, Alert } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { COLORS, LIB, MISC } from '@/constants/styles';
 import { usePetContext } from '@/contexts/PetContext';
 import { useAuthContext } from '@/contexts/AuthContext';
-import { getRegister, addRegister } from '@/lib/api';
+import { getRegisters, addRegister } from '@/lib/api';
 import { PetRegisterResponse } from '@/constants/types';
 
 export default function FeedBlock() {
@@ -17,20 +17,19 @@ export default function FeedBlock() {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [foodType, setFoodType] = useState<'Agua' | 'Alimento' | 'Snack'>('Alimento');
 
   const fetchRegisters = async () => {
     if (!selectedPet?.id) return;
-
     try {
-      const response = await getRegister(token, selectedPet.id.toString());
-
+      const response = await getRegisters(token, selectedPet.id.toString());
       if (!response.error && response.data) {
-        setRegisters(response.data);
-      } else {
-        console.error('Error fetching registers:', response.error);
+        const filtered = response.data.filter((reg) => reg.tipo === 'food');
+        const ordered = filtered.sort((a, b) => new Date(b.visitDate).getTime() - new Date(a.visitDate).getTime());
+        setRegisters(ordered);
       }
     } catch (error) {
-      console.error('Error fetching registers:', error);
+      console.error('Error cargando registros:', error);
     }
   };
 
@@ -38,43 +37,22 @@ export default function FeedBlock() {
     fetchRegisters();
   }, [selectedPet]);
 
-  const openModal = () => {
-    setModalVisible(true);
-    setDescription('');
-    setSelectedDate(new Date());
-  };
-
-  const closeModal = () => {
-    setModalVisible(false);
-    setDescription('');
-    setSelectedDate(new Date());
-  };
-
-  const handleDateChange = (event: any, selectedDate?: Date) => {
-    setShowDatePicker(false);
-    if (selectedDate) {
-      setSelectedDate(selectedDate);
-    }
-  };
-
   const handleAddRegister = async () => {
     if (!description.trim()) {
       Alert.alert('Error', 'Por favor ingresa una descripción');
       return;
     }
-
     if (!selectedPet?.id) {
       Alert.alert('Error', 'No hay mascota seleccionada');
       return;
     }
 
     setLoading(true);
-
     try {
       const response = await addRegister(
         token,
         Number(selectedPet.id),
-        'Alimentación',
+        foodType,
         'food',
         selectedDate.toISOString(),
         description.trim()
@@ -83,33 +61,35 @@ export default function FeedBlock() {
       if (response.error) {
         Alert.alert('Error', response.error || 'No se pudo agregar el registro');
       } else {
-        Alert.alert(
-          'Éxito',
-          'Registro agregado con éxito',
-          [
-            {
-              text: 'OK',
-              onPress: () => {
-                closeModal();
-                fetchRegisters();
-              }
-            }
-          ]
-        );
+        Alert.alert('Éxito', 'Registro agregado con éxito', [
+          {
+            text: 'OK',
+            onPress: () => {
+              closeModal();
+              fetchRegisters();
+            },
+          },
+        ]);
       }
     } catch (error) {
-      console.error('Error adding register:', error);
+      console.error('Error agregando registro:', error);
       Alert.alert('Error', 'Ocurrió un error inesperado');
     } finally {
       setLoading(false);
     }
   };
 
+  const closeModal = () => {
+    setModalVisible(false);
+    setDescription('');
+    setSelectedDate(new Date());
+  };
+
   const formatDate = (date: Date) => {
     return date.toLocaleDateString('es-ES', {
       day: '2-digit',
       month: '2-digit',
-      year: 'numeric'
+      year: '2-digit',
     });
   };
 
@@ -118,61 +98,73 @@ export default function FeedBlock() {
       <View style={[styles.card, LIB.shadow]}>
         <View style={styles.header}>
           <Text style={styles.title}>Alimentación</Text>
-          <TouchableOpacity style={styles.plusButton} onPress={openModal}>
+          <TouchableOpacity style={styles.plusButton} onPress={() => setModalVisible(true)}>
             <Ionicons name="add" size={MISC.smallIconSize} color="#af8a4b" />
           </TouchableOpacity>
         </View>
 
-        <ScrollView style={{ maxHeight: 200 }}>
-          {registers && registers.length > 0 ? (
-            registers.map((reg, index) => (
-              <View key={reg.id || index} style={styles.item}>
-                <View>
-                  <Text style={styles.label}>{reg.name}</Text>
-                  <Text style={styles.time}>{reg.description}</Text>
+        <ScrollView style={{ maxHeight: 300 }}
+                    contentContainerStyle={{ paddingBottom: 16 }}
+                    showsVerticalScrollIndicator={true}>
+          {registers.map((reg, index) => (
+            <View key={reg.id || index} style={styles.cardItem}>
+              <View style={styles.cardLeft}>
+                <View style={styles.iconCircle}>
+                  <Ionicons
+                    name={reg.nombre === 'Agua' ? 'water-outline' : 'restaurant-outline'}
+                    size={20}
+                    color={reg.nombre === 'Agua' ? '#00d0e1' : '#af8a4b'}
+                  />
                 </View>
-                <Text style={styles.amount}>
-                  {reg.createdAt?.slice(0, 10) ?? 'Sin fecha'}
-                </Text>
+                <View>
+                  <Text style={styles.cardTitle}>{reg.nombre}</Text>
+                  <Text style={styles.cardSubtitle}>{reg.detalles}</Text>
+                </View>
               </View>
-            ))
-          ) : (
-            <Text style={styles.placeholder}>No hay registros aún.</Text>
-          )}
+              <Text style={styles.cardDate}>{formatDate(new Date(reg.visitDate))}</Text>
+            </View>
+          ))}
         </ScrollView>
       </View>
 
-      <Modal
-        animationType="slide"
-        transparent={true}
-        visible={modalVisible}
-        onRequestClose={closeModal}
-      >
+      {/* Modal */}
+      <Modal animationType="slide" transparent={true} visible={modalVisible} onRequestClose={closeModal}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>Agregar Registro de Alimentación</Text>
-              <TouchableOpacity onPress={closeModal} style={styles.closeButton}>
+              <TouchableOpacity onPress={closeModal}>
                 <Ionicons name="close" size={24} color={COLORS.gray} />
               </TouchableOpacity>
             </View>
 
             <View style={styles.modalBody}>
+              <Text style={styles.inputLabel}>Tipo</Text>
+              <View style={styles.typeSelector}>
+                {['Agua', 'Alimento', 'Snack'].map((type) => (
+                  <TouchableOpacity
+                    key={type}
+                    style={[styles.typeButton, foodType === type && styles.typeButtonSelected]}
+                    onPress={() => setFoodType(type as any)}
+                  >
+                    <Text style={[styles.typeButtonText, foodType === type && styles.typeButtonTextSelected]}>
+                      {type}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+
               <Text style={styles.inputLabel}>Descripción</Text>
               <TextInput
                 style={styles.textInput}
-                placeholder="Ej: Comida Master Cat de desayuno"
+                placeholder="Ej: 200 gr Master Cat"
                 value={description}
                 onChangeText={setDescription}
                 multiline
-                maxLength={200}
               />
 
               <Text style={styles.inputLabel}>Fecha</Text>
-              <TouchableOpacity
-                style={styles.dateButton}
-                onPress={() => setShowDatePicker(true)}
-              >
+              <TouchableOpacity style={styles.dateButton} onPress={() => setShowDatePicker(true)}>
                 <Text style={styles.dateButtonText}>{formatDate(selectedDate)}</Text>
                 <Ionicons name="calendar-outline" size={20} color={COLORS.gray} />
               </TouchableOpacity>
@@ -182,29 +174,25 @@ export default function FeedBlock() {
                   value={selectedDate}
                   mode="date"
                   display="default"
-                  onChange={handleDateChange}
+                  onChange={(_, date) => {
+                    setShowDatePicker(false);
+                    if (date) setSelectedDate(date);
+                  }}
                   maximumDate={new Date()}
                 />
               )}
             </View>
 
             <View style={styles.modalFooter}>
-              <TouchableOpacity
-                style={styles.cancelButton}
-                onPress={closeModal}
-                disabled={loading}
-              >
+              <TouchableOpacity style={styles.cancelButton} onPress={closeModal} disabled={loading}>
                 <Text style={styles.cancelButtonText}>Cancelar</Text>
               </TouchableOpacity>
-
               <TouchableOpacity
                 style={[styles.addButton, loading && styles.addButtonDisabled]}
                 onPress={handleAddRegister}
                 disabled={loading}
               >
-                <Text style={styles.addButtonText}>
-                  {loading ? 'Agregando...' : 'Agregar'}
-                </Text>
+                <Text style={styles.addButtonText}>{loading ? 'Agregando...' : 'Agregar'}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -237,34 +225,43 @@ const styles = StyleSheet.create({
     borderRadius: MISC.borderInnerRadius,
     padding: 6,
   },
-  item: {
+  cardItem: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: 8,
+    alignItems: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 0,
     borderBottomWidth: 1,
     borderBottomColor: COLORS.baseDk,
   },
-  label: {
-    fontSize: MISC.smallFontSize ?? 12,
-    fontWeight: '600',
+  cardLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
-  time: {
+  cardTitle: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#3c3c3c',
+  },
+  cardSubtitle: {
     fontSize: 12,
-    color: COLORS.placeHolderText,
+    color: '#888',
   },
-  amount: {
-    fontSize: MISC.smallFontSize ?? 12,
-    fontStyle: 'italic',
-    color: COLORS.gray,
-    alignSelf: 'center',
-  },
-  placeholder: {
-    fontSize: MISC.smallFontSize,
-    color: COLORS.placeHolderText,
-    marginTop: 10,
+  cardDate: {
+    fontSize: 12,
+    color: '#666',
     fontStyle: 'italic',
   },
-
+  iconCircle: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: '#ffffff',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  // Modal
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
@@ -291,9 +288,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: COLORS.primary,
     flex: 1,
-  },
-  closeButton: {
-    padding: 4,
   },
   modalBody: {
     padding: 20,
@@ -362,5 +356,30 @@ const styles = StyleSheet.create({
     fontSize: MISC.smallFontSize ?? 12,
     fontWeight: '600',
     color: COLORS.secondary,
+  },
+  typeSelector: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 16,
+  },
+  typeButton: {
+    flex: 1,
+    paddingVertical: 10,
+    borderWidth: 1,
+    borderRadius: MISC.borderInnerRadius,
+    borderColor: COLORS.primary,
+    alignItems: 'center',
+  },
+  typeButtonSelected: {
+    backgroundColor: COLORS.primary,
+  },
+  typeButtonText: {
+    fontSize: MISC.smallFontSize,
+    color: COLORS.primary,
+    fontWeight: '500',
+  },
+  typeButtonTextSelected: {
+    color: '#fff',
+    fontWeight: 'bold',
   },
 });
