@@ -6,24 +6,27 @@ import FeedBlock from '@/components/index/FeedBlock';
 import EventsBlock from '@/components/index/EventsBlock';
 import QuickActions from '@/components/index/QuickActions';
 import RecentActivity from '@/components/index/RecentActivity';
+import { ScrollView } from 'react-native';
 
 export default function HomeScreen() {
   return (
     <DefaultLayout>
-      <IndexHeader />
+      <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
+        <IndexHeader />
         <FeedBlock />
 
-      <View style={styles.spacedBlock}>
-        <EventsBlock />
-      </View>
+        <View style={styles.spacedBlock}>
+          <EventsBlock />
+        </View>
 
-      <View style={styles.spacedBlock}>
-        <QuickActions />
-      </View>
+        <View style={styles.spacedBlock}>
+          <QuickActions />
+        </View>
 
-      <View style={styles.spacedBlock}>
-        <RecentActivity />
-      </View>
+        <View style={styles.spacedBlock}>
+          <RecentActivity />
+        </View>
+      </ScrollView>
     </DefaultLayout>
   );
 }

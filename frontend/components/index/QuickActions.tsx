@@ -29,6 +29,7 @@ export default function QuickActions() {
   const [loading, setLoading] = useState(false);
   const [bathOption, setBathOption] = useState<'baño' | 'baño antipulgas'>('baño');
 
+
   const openModal = (type: 'salud' | 'baño' | 'paseo') => {
     setActionType(type);
     setDescription('');
@@ -94,6 +95,7 @@ export default function QuickActions() {
       );
 
       if (error) {
+        Alert.alert('Error', error);
         Alert.alert('Error', 'No se pudo guardar la acción');
       } else {
         Alert.alert('Éxito', 'Acción registrada con éxito');
