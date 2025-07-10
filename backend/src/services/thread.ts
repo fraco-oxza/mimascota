@@ -40,15 +40,12 @@ export class ThreadServiceWithPG implements ThreadService {
         createdAt: threadTable.createdAt,
         ownerId: threadTable.ownerId,
         threadType: threadTable.threadType,
-        likeCount:
-          sql<number>`COALESCE(COUNT(${threadLikeTable.threadId}), 0)`.as(
-            "likeCount"
-          ),
-        threadCountResponses: sql<number>`COALESCE(COUNT(${responseTable.threadId}),0)`.as(
-          "threadCountResponses")
+        likeCount: sql<number>`COALESCE(COUNT(${threadLikeTable.threadId}), 0)`.as("likeCount"),
+        threadCountResponses: sql<number>`COALESCE(COUNT(${responseTable.threadId}), 0)`.as("threadCountResponses"),
       })
       .from(threadTable)
       .leftJoin(threadLikeTable, eq(threadTable.id, threadLikeTable.threadId))
+      .leftJoin(responseTable, eq(threadTable.id, responseTable.threadId))
       .groupBy(
         threadTable.id,
         threadTable.title,
