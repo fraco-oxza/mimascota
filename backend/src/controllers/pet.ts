@@ -37,7 +37,7 @@ export async function createPet(
 
     // Get the created pet to ensure consistent data formatting
     const createdPet = await app.locals.petService.getAPetByPetId(id);
-    
+    console.log("chipNumber", chipNumber);
     if (!createdPet) {
       response.status(500).json({ error: "Failed to retrieve created pet" });
       return;
