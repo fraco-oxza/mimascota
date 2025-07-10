@@ -4,6 +4,7 @@ import {
   Pet,
   PetRegisterResponse,
   Thread,
+  ThreadResponse,
   User,
   UserSession,
 } from '@/constants/types';
@@ -297,5 +298,34 @@ export function blobToDataUri(blob: Blob): Promise<string> {
       reject(error);
     };
     reader.readAsDataURL(blob);
+  });
+}
+
+export async function getThreadLikeStatus(
+  token: string,
+  threadId: string,
+): Promise<ApiResponse<{ isLiked: boolean }>> {
+  return fetchAPI(`/api/v1/threads/${threadId}/like/status`, 'GET', {
+    headers: createTokenHeader(token),
+  });
+}
+
+export async function getThreadResponses(
+  token: string,
+  threadId: string,
+): Promise<ApiResponse<ThreadResponse[]>> {
+  return fetchAPI(`/api/v1/threads/${threadId}/responses`, 'GET', {
+    headers: createTokenHeader(token),
+  });
+}
+
+export async function createThreadResponse(
+  token: string,
+  threadId: string,
+  text: string,
+): Promise<ApiResponse<ThreadResponse>> {
+  return fetchAPI(`/api/v1/threads/${threadId}/responses`, 'POST', {
+    body: { text },
+    headers: createTokenHeader(token),
   });
 }

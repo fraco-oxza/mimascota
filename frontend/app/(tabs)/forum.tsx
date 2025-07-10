@@ -111,7 +111,22 @@ export default function Forum() {
             likes={thread.likeCount}
             replies={0}
             liked={false}
-            onPress={() => console.log('Ir a detalle del hilo', thread.id)}
+            onPress={() => {
+              (router as any).navigate({
+                pathname: '/thread-detail',
+                params: {
+                  threadId: thread.id,
+                  title: thread.title,
+                  description: thread.description,
+                  tag: THREAD_TYPES[
+                    thread.threadType as unknown as keyof typeof THREAD_TYPES
+                  ] || thread.threadType,
+                  author: `Usuario #${thread.ownerId}`,
+                  createdAt: thread.createdAt.toString(),
+                  likes: thread.likeCount.toString(),
+                }
+              });
+            }}
             onLike={() => console.log('Like en hilo', thread.id)}
             threadId={thread.id}
           />
