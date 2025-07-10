@@ -1,16 +1,17 @@
 import DefaultLayout from '@/components/ui/DefaultLayout';
-import { ScrollView, StyleSheet, Text, View, RefreshControl, Pressable } from 'react-native';
-import React, { useCallback, useEffect, useState } from 'react';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useState } from 'react';
 import { COLORS, LIB, MISC } from '@/constants/styles';
-import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
-import { getThreadResponses, createThreadResponse, likeThread, unlikeThread, getThreadLikeStatus } from '@/lib/api';
-import { ThreadResponse, THREAD_TYPES } from '@/constants/types';
+import { useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { createThreadResponse, getThreadLikeStatus, getThreadResponses, likeThread, unlikeThread } from '@/lib/api';
+import { ThreadResponse } from '@/constants/types';
 import { useAuthContext } from '@/contexts/AuthContext';
 import InputField from '@/components/ui/InputField';
 import TextButton from '@/components/ui/TextButton';
 import Comment from '@/components/forum/Comment';
 import useFadingText from '@/hooks/useFadingText';
 import FadingText from '@/components/ui/FadingText';
+import RouteHeader from '@/components/ui/RouteHeader';
 
 const TAG_COLORS: Record<string, string> = {
   'Ayuda': COLORS.accent,
@@ -40,7 +41,7 @@ export default function ThreadDetail() {
   const author = params.author as string;
   const createdAt = params.createdAt as string;
   const likes = params.likes as string;
-  
+
   const [responses, setResponses] = useState<ThreadResponse[]>([]);
   const [newComment, setNewComment] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -53,12 +54,12 @@ export default function ThreadDetail() {
     useCallback(() => {
       fetchResponses();
       fetchLikeStatus();
-    }, [threadId])
+    }, [threadId]),
   );
 
   const fetchLikeStatus = async () => {
     if (!threadId) return;
-    
+
     try {
       const { data, statusCode } = await getThreadLikeStatus(token, threadId);
       if (statusCode === 401 || statusCode === 403) {
@@ -75,7 +76,7 @@ export default function ThreadDetail() {
 
   const fetchResponses = async () => {
     if (!threadId) return;
-    
+
     try {
       const { data, error, statusCode } = await getThreadResponses(token, threadId);
       if (statusCode === 401 || statusCode === 403) {
@@ -86,7 +87,7 @@ export default function ThreadDetail() {
         showMessage('Error al cargar los comentarios');
         return;
       }
-      
+
       setResponses(data.sort((a: ThreadResponse, b: ThreadResponse) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()));
     } catch (error) {
       showMessage('Error de conexión');
@@ -102,7 +103,7 @@ export default function ThreadDetail() {
 
   const handleLikeThread = async () => {
     if (!threadId) return;
-    
+
     try {
       if (isLiked) {
         const { statusCode } = await unlikeThread(token, threadId);
@@ -128,22 +129,22 @@ export default function ThreadDetail() {
 
   const handleCreateResponse = async () => {
     if (!newComment.trim() || !threadId) return;
-    
+
     setIsLoading(true);
     try {
       const { data, error, statusCode } = await createThreadResponse(token, threadId, newComment.trim());
-      
+
       if (statusCode === 401 || statusCode === 403) {
         setToken('');
         return;
       }
-      
+
       if (error || data === null) {
         showMessage('Error al crear el comentario');
         setIsLoading(false);
         return;
       }
-      
+
       setNewComment('');
       showMessage('Comentario creado exitosamente');
       await fetchResponses(); // Refresh responses
@@ -176,13 +177,14 @@ export default function ThreadDetail() {
   };
 
   return (
-    <DefaultLayout>      
-      <ScrollView 
+    <DefaultLayout>
+      <ScrollView
         style={styles.container}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
       >
+        <RouteHeader text={'Volver al Foro'} />
         {/* Thread Header */}
         <View style={[styles.threadContainer, LIB.shadow]}>
           <View
@@ -198,13 +200,13 @@ export default function ThreadDetail() {
               {tag}
             </Text>
           </View>
-          
+
           <Text style={styles.threadTitle}>{title}</Text>
           <Text style={styles.threadDescription}>{description}</Text>
-          
+
           <View style={styles.threadMeta}>
             <Text style={styles.metaText}>
-              👤 {author}   🕗 {timeFormat(createdAt || '')}
+              👤 {author} 🕗 {timeFormat(createdAt || '')}
             </Text>
             <View style={styles.likeContainer}>
               <Pressable style={styles.likeButton} onPress={handleLikeThread}>
@@ -225,7 +227,7 @@ export default function ThreadDetail() {
         {/* Comments Section */}
         <View style={styles.commentsSection}>
           <Text style={styles.sectionTitle}>Comentarios ({responses.length})</Text>
-          
+
           {responses.length === 0 ? (
             <View style={styles.noCommentsContainer}>
               <Text style={styles.noCommentsText}>
@@ -234,9 +236,9 @@ export default function ThreadDetail() {
             </View>
           ) : (
             responses.map((response) => (
-              <Comment 
-                key={response.id} 
-                response={response} 
+              <Comment
+                key={response.id}
+                response={response}
                 timeFormat={timeFormat}
               />
             ))
@@ -257,13 +259,14 @@ export default function ThreadDetail() {
           </View>
           <TextButton
             text={isLoading ? 'Enviando...' : 'Comentar'}
-            onPress={(!newComment.trim() || isLoading) ? () => {} : handleCreateResponse}
+            onPress={(!newComment.trim() || isLoading) ? () => {
+            } : handleCreateResponse}
             variant="primary"
             style={(!newComment.trim() || isLoading) ? styles.disabledButton : undefined}
           />
         </View>
       </ScrollView>
-      
+
       <FadingText message={message} isVisible={isVisible} />
     </DefaultLayout>
   );
@@ -278,6 +281,7 @@ const styles = StyleSheet.create({
     borderRadius: MISC.borderRadius,
     padding: 20,
     marginBottom: 16,
+    marginTop: 10,
   },
   tagContainer: {
     alignSelf: 'flex-start',
