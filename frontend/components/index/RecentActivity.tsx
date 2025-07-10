@@ -16,11 +16,9 @@ export default function RecentActivity() {
     if (!selectedPet?.id) return;
     const { data, error } = await getRegisters(token, selectedPet.id.toString());
     if (!error && data) {
-      const sorted = [...data].sort((a, b) => {
-        const dateA = new Date(a.visitDate || '').getTime();
-        const dateB = new Date(b.visitDate || '').getTime();
-        return dateB - dateA;
-      });
+      const sorted = [...data].sort((a, b) =>
+        new Date(b.visitDate).getTime() - new Date(a.visitDate).getTime()
+      );
       setActivities(sorted);
     } else {
       setActivities([]);
@@ -29,12 +27,24 @@ export default function RecentActivity() {
 
   useEffect(() => {
     fetchActivities();
+    const interval = setInterval(() => {
+      fetchActivities();
+    }, 5000);
+
+    return () => clearInterval(interval);
   }, [selectedPet]);
 
   const getIcon = (type: string) => {
     switch (type.toLowerCase()) {
-      case 'comida':
-      case 'alimentación':
+      case 'evento':
+        return (
+          <FontAwesome5
+            name="bell"
+            size={MISC.midIconSize}
+            color="#ffdc2d"
+          />
+        );
+      case 'food':
         return (
           <FontAwesome5
             name="utensils"
@@ -50,8 +60,8 @@ export default function RecentActivity() {
         return <Entypo name="tree" size={MISC.midIconSize} color="#207325" />;
       case 'salud':
         return (
-          <MaterialCommunityIcons
-            name="medical-bag"
+          <FontAwesome5
+            name="heartbeat"
             size={MISC.midIconSize}
             color="#D33E43"
           />
@@ -86,22 +96,24 @@ export default function RecentActivity() {
       <Text style={styles.title}>Actividad reciente</Text>
       <ScrollView style={styles.scroll} contentContainerStyle={{ gap: 12 }}>
         {activities.length > 0 ? (
-          activities.map(activity => (
-            <View key={activity.id} style={[styles.card, LIB.shadow]}>
-              <View style={styles.left}>
-                {getIcon(activity.tipo)}
-                <View style={styles.textContainer}>
-                  <Text style={styles.label}>{activity.nombre}</Text>
-                  <Text style={styles.time}>
-                    {activity.detalles || 'Sin detalles'}
-                  </Text>
+          activities.map(activity => {
+            return (
+              <View key={activity.id} style={[styles.card, LIB.shadow]}>
+                <View style={styles.left}>
+                  {getIcon(activity.tipo)}
+                  <View style={styles.textContainer}>
+                    <Text style={styles.label}>{activity.nombre}</Text>
+                    <Text style={styles.time}>
+                      {activity.detalles || 'Sin detalles'}
+                    </Text>
+                  </View>
                 </View>
+                <Text style={styles.value}>
+                  {formatDate(activity.visitDate ?? '')}
+                </Text>
               </View>
-              <Text style={styles.value}>
-                {formatDate(activity.visitDate ?? '')}
-              </Text>
-            </View>
-          ))
+            );
+          })
         ) : (
           <Text style={styles.placeholder}>No hay actividad registrada.</Text>
         )}
@@ -116,7 +128,7 @@ const styles = StyleSheet.create({
     maxHeight: 300,
   },
   scroll: {
-    flexGrow: 0,
+    flexGrow: 1,
   },
   title: {
     color: COLORS.placeHolderText,

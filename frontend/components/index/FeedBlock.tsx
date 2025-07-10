@@ -35,6 +35,11 @@ export default function FeedBlock() {
 
   useEffect(() => {
     fetchRegisters();
+    const interval = setInterval(() => {
+      fetchRegisters();
+    }, 10000);
+
+    return () => clearInterval(interval);
   }, [selectedPet]);
 
   const handleAddRegister = async () => {

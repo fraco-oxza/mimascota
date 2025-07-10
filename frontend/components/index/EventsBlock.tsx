@@ -14,7 +14,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { COLORS, LIB, MISC } from '@/constants/styles';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { usePetContext } from '@/contexts/PetContext';
-import { getRegister, addRegister, getRegisters } from '@/lib/api';
+import { getRegisters, addRegister} from '@/lib/api';
 import { PetRegisterResponse } from '@/constants/types';
 
 export default function EventsBlock() {
@@ -27,14 +27,14 @@ export default function EventsBlock() {
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [loading, setLoading] = useState(false);
   const [showAll, setShowAll] = useState(false); // NUEVO
+  const [title, setTitle] = useState('');
 
   const fetchEvents = async () => {
     if (!selectedPet?.id) return;
-    const { data, error } = await getRegister(token, selectedPet.id);
+    const { data, error } = await getRegisters(token, selectedPet.id);
     if (!error && data) {
       const filteredEvents = data
-        .filter(r => r.type === 'evento')
-        .sort((a, b) => new Date(b.visitDate).getTime() - new Date(a.visitDate).getTime());
+        .filter(r => r.tipo === 'evento')
       setEvents(filteredEvents);
     }
     else{
@@ -79,12 +79,11 @@ export default function EventsBlock() {
       const { error } = await addRegister(
         token,
         Number(selectedPet.id),
-        'Evento',
+        title.trim(),
         'evento',
         selectedDate.toISOString(),
         description.trim()
       );
-      Alert.alert('DEBUG',JSON.stringify(error))
       if (error) {
         Alert.alert('Error', 'No se pudo agregar el evento');
       } else {
@@ -108,6 +107,7 @@ export default function EventsBlock() {
     });
   };
 
+  // @ts-ignore
   return (
     <>
       <View style={[styles.card, LIB.shadow]}>
@@ -170,10 +170,17 @@ export default function EventsBlock() {
             </View>
 
             <View style={styles.modalBody}>
+              <Text style={styles.inputLabel}>Título</Text>
+              <TextInput
+                style={styles.textInput}
+                placeholder="Ej: Visita veterinario"
+                value={title}
+                onChangeText={setTitle}
+              />
               <Text style={styles.inputLabel}>Descripción</Text>
               <TextInput
                 style={styles.textInput}
-                placeholder="Ej: Control veterinario"
+                placeholder="Ej: Vacuna antirrabica"
                 value={description}
                 onChangeText={setDescription}
                 multiline
