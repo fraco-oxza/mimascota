@@ -196,6 +196,7 @@ export default function PetRegisterScreen() {
               value={petChipNum}
               setValue={setPetChipNum}
               errorMsg={petChipError}
+              optional={true}
             />
             <InputField
               label={'Peso'}

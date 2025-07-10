@@ -7,6 +7,7 @@ import 'react-native-reanimated';
 import { AuthContext } from '@/contexts/AuthContext';
 import { PetContext } from '@/contexts/PetContext';
 import { Pet } from '@/constants/types';
+import { deleteToken, getToken, saveToken } from '@/lib/handleUserToken';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -18,6 +19,31 @@ export default function RootLayout() {
   const [loaded] = useFonts({
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
   });
+
+  const handleSetToken = async (token: string) => {
+    if (token) {
+      await saveToken(token);
+    } else {
+      await deleteToken();
+    }
+
+    setUserToken(token);
+  };
+
+  useEffect(() => {
+    const handleToken = async () => {
+      const savedToken = await getToken();
+
+      if (!savedToken) {
+        setUserToken('');
+        return;
+      }
+
+      setUserToken(savedToken);
+    };
+
+    handleToken();
+  }, [userToken]);
 
   useEffect(() => {
     if (loaded) {
@@ -39,7 +65,7 @@ export default function RootLayout() {
     <AuthContext.Provider
       value={{
         token: userToken,
-        setToken: setUserToken,
+        setToken: handleSetToken,
       }}>
       <PetContext.Provider
         value={{
