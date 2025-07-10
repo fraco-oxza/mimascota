@@ -18,6 +18,7 @@ export default function FeedBlock() {
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [loading, setLoading] = useState(false);
   const [foodType, setFoodType] = useState<'Agua' | 'Alimento' | 'Snack'>('Alimento');
+  const [showAll, setShowAll] = useState(false);
 
   const fetchRegisters = async () => {
     if (!selectedPet?.id) return;
@@ -35,11 +36,6 @@ export default function FeedBlock() {
 
   useEffect(() => {
     fetchRegisters();
-    const interval = setInterval(() => {
-      fetchRegisters();
-    }, 10000);
-
-    return () => clearInterval(interval);
   }, [selectedPet]);
 
   const handleAddRegister = async () => {
@@ -107,10 +103,7 @@ export default function FeedBlock() {
             <Ionicons name="add" size={MISC.smallIconSize} color="#af8a4b" />
           </TouchableOpacity>
         </View>
-
-        <ScrollView style={{ maxHeight: 300 }}
-                    contentContainerStyle={{ paddingBottom: 16 }}
-                    showsVerticalScrollIndicator={true}>
+        <ScrollView style={showAll ? styles.scrollExpanded : styles.scrollCompact}>
           {registers.map((reg, index) => (
             <View key={reg.id || index} style={styles.cardItem}>
               <View style={styles.cardLeft}>
@@ -130,9 +123,13 @@ export default function FeedBlock() {
             </View>
           ))}
         </ScrollView>
+
+        <TouchableOpacity onPress={() => setShowAll(!showAll)}>
+          <Text style={styles.linkText}>{showAll ? 'Ver menos' : 'Ver todos'}</Text>
+        </TouchableOpacity>
       </View>
 
-      {/* Modal */}
+      {}
       <Modal animationType="slide" transparent={true} visible={modalVisible} onRequestClose={closeModal}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
@@ -387,4 +384,18 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontWeight: 'bold',
   },
+  linkText: {
+    color: COLORS.foodText,
+    fontSize: MISC.smallFontSize,
+    textAlign: 'center',
+    textDecorationLine: 'underline',
+    marginTop: 6,
+  },
+  scrollCompact: {
+    maxHeight: 200,
+  },
+  scrollExpanded: {
+    maxHeight: '80%',
+  },
+
 });

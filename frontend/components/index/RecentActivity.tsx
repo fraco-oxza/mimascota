@@ -57,7 +57,7 @@ export default function RecentActivity() {
           <FontAwesome5 name="tint" size={MISC.midIconSize} color="#1D5B82" />
         );
       case 'paseo':
-        return <Entypo name="tree" size={MISC.midIconSize} color="#207325" />;
+        return <FontAwesome5 name="tree" size={MISC.midIconSize} color="#207325" />;
       case 'salud':
         return (
           <FontAwesome5
@@ -125,7 +125,6 @@ export default function RecentActivity() {
 const styles = StyleSheet.create({
   container: {
     gap: 12,
-    maxHeight: 300,
   },
   scroll: {
     flexGrow: 1,

@@ -37,9 +37,6 @@ export default function EventsBlock() {
         .filter(r => r.tipo === 'evento')
       setEvents(filteredEvents);
     }
-    else{
-      Alert.alert(`Data doesn't exist`,JSON.stringify(error));
-    }
   };
 
   useEffect(() => {
@@ -56,6 +53,7 @@ export default function EventsBlock() {
     setModalVisible(false);
     setDescription('');
     setSelectedDate(new Date());
+    setTitle('');
   };
 
   const handleDateChange = (event: any, date?: Date) => {

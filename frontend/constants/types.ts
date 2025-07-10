@@ -33,12 +33,12 @@ export interface User {
 }
 
 export interface PetRegister {
-  nombre: ReactNode;
+  nombre: string;
   visitDate: string | number | Date;
   id: number;
   name: string;
-  description: string;
-  type: string;
+  detalles: string;
+  tipo: string;
   createdAt: string;
 }
 
