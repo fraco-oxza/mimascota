@@ -78,6 +78,14 @@ export const THREAD_TYPES_KEYS = Object.keys(THREAD_TYPES) as [
   ...(keyof typeof THREAD_TYPES)[],
 ];
 
+export interface ThreadResponse {
+  id: number;
+  text: string;
+  createdAt: Date;
+  threadId: number;
+  ownerId: number;
+}
+
 export interface ImageResponse {
   success: boolean;
   imageId: string;

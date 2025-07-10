@@ -103,14 +103,31 @@ export default function Forum() {
             description={thread.description}
             tag={
               THREAD_TYPES[
-                thread.threadType as unknown as keyof typeof THREAD_TYPES
+              thread.threadType as unknown as keyof typeof THREAD_TYPES
               ] || thread.threadType
             }
             createdAt={timeFormat(thread.createdAt.toString())}
             author={`Usuario #${thread.ownerId}`}
             likes={thread.likeCount}
             replies={0}
-            onPress={() => console.log('Ir a detalle del hilo', thread.id)}
+            liked={false}
+            onPress={() => {
+              (router as any).navigate({
+                pathname: '/thread-detail',
+                params: {
+                  threadId: thread.id,
+                  title: thread.title,
+                  description: thread.description,
+                  tag: THREAD_TYPES[
+                    thread.threadType as unknown as keyof typeof THREAD_TYPES
+                  ] || thread.threadType,
+                  author: `Usuario #${thread.ownerId}`,
+                  createdAt: thread.createdAt.toString(),
+                  likes: thread.likeCount.toString(),
+                }
+              });
+            }}
+            onLike={() => console.log('Like en hilo', thread.id)}
             threadId={thread.id}
           />
         ))}
