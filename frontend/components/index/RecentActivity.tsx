@@ -27,6 +27,11 @@ export default function RecentActivity() {
 
   useEffect(() => {
     fetchActivities();
+    const interval = setInterval(() => {
+      fetchActivities();
+    }, 5000);
+
+    return () => clearInterval(interval);
   }, [selectedPet]);
 
   const getIcon = (type: string) => {
