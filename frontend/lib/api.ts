@@ -4,6 +4,7 @@ import {
   Pet,
   PetRegisterResponse,
   Thread,
+  ThreadResponse,
   User,
   UserSession,
 } from '@/constants/types';
@@ -251,6 +252,44 @@ export async function likeThread(
   threadId: number,
 ): Promise<ApiResponse<{ message: string }>> {
   return fetchAPI(`/api/v1/threads/${threadId}/like`, 'POST', {
+    headers: createTokenHeader(token),
+  });
+}
+
+export async function unlikeThread(
+  token: string,
+  threadId: number,
+): Promise<ApiResponse<{ message: string }>> {
+  return fetchAPI(`/api/v1/threads/${threadId}/like`, 'DELETE', {
+    headers: createTokenHeader(token),
+  });
+}
+
+export async function getThreadLikeStatus(
+  token: string,
+  threadId: number,
+): Promise<ApiResponse<{ isLiked: boolean }>> {
+  return fetchAPI(`/api/v1/threads/${threadId}/like/status`, 'GET', {
+    headers: createTokenHeader(token),
+  });
+}
+
+export async function getThreadResponses(
+  token: string,
+  threadId: number,
+): Promise<ApiResponse<ThreadResponse[]>> {
+  return fetchAPI(`/api/v1/threads/${threadId}/responses`, 'GET', {
+    headers: createTokenHeader(token),
+  });
+}
+
+export async function createThreadResponse(
+  token: string,
+  threadId: number,
+  text: string,
+): Promise<ApiResponse<ThreadResponse>> {
+  return fetchAPI(`/api/v1/threads/${threadId}/responses`, 'POST', {
+    body: { text },
     headers: createTokenHeader(token),
   });
 }

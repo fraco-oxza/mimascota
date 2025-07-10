@@ -62,6 +62,14 @@ export interface Thread {
   likeCount: number;
 }
 
+export interface ThreadResponse {
+  id: number;
+  text: string;
+  createdAt: Date;
+  threadId: number;
+  ownerId: number;
+}
+
 export enum THREAD_TYPES {
   Help = 'Ayuda',
   Adoption = 'Adopción',
