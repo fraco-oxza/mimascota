@@ -42,13 +42,7 @@ export async function createPet(
       response.status(500).json({ error: "Failed to retrieve created pet" });
       return;
     }
-    // retornar un objeto sin chipNumber si no lo tiene
-    if (!createdPet.chipNumber) {
-      const { chipNumber: _, ...petWithoutChip } = createdPet;
-      response.status(200).json(petWithoutChip);
-    } else {
-      response.status(200).json(createdPet);
-    }
+    response.status(200).json(createdPet);
   } catch (err: any) {
     if (err.message === "Pet already exists" || err.message === "Invalid birthday format") {
       response.status(400).json({ error: err.message });

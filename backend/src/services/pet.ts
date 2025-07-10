@@ -38,12 +38,12 @@ export class PetServiceWithPG implements PetService {
       .select()
       .from(petTable)
       .where(
-        and(
-          eq(petTable.name, name),
-          chipNumber === null
-            ? isNull(petTable.chipNumber)
-            : eq(petTable.chipNumber, chipNumber) // Check for existing pet with same name and chip number
-        )
+        chipNumber !== null
+          ? and(
+              eq(petTable.name, name),
+              eq(petTable.chipNumber, chipNumber)
+            )
+          : eq(petTable.name, name)
       )
       .limit(1);
 
