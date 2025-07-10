@@ -8,14 +8,14 @@ import SearchBar from '@/components/ui/SearchBar';
 import Thread from '@/components/forum/Thread';
 import { router } from 'expo-router';
 import Filters from '@/components/forum/Filters';
-import { THREAD_TYPES } from '@/constants/types';
+import { THREAD_TYPES, Thread as TypeThread } from '@/constants/types';
 import { getThreads } from '@/lib/api';
 import { useAuthContext } from '@/contexts/AuthContext';
 
 export default function Forum() {
   const { token, setToken } = useAuthContext();
   const [search, setSearch] = useState<string>('');
-  const [threads, setThreads] = useState<any[]>([]);
+  const [threads, setThreads] = useState<TypeThread[]>([]);
 
   const goToCreateNewThread = () => {
     router.replace('/new-thread');
@@ -40,7 +40,12 @@ export default function Forum() {
       return;
     }
 
-    setThreads(data);
+    setThreads(
+      data.sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      ),
+    );
   };
 
   // Función para mostrar tiempo relativo
@@ -88,14 +93,18 @@ export default function Forum() {
           setValue={setSearch}></SearchBar>
       </View>
       <Filters onFiltersChange={updateFilters}></Filters>
-      <ScrollView showsVerticalScrollIndicator={true}>
+      <ScrollView showsVerticalScrollIndicator={true} style={{ marginTop: 16 }}>
         {threads.map(thread => (
           <Thread
             key={thread.id}
             title={thread.title}
             description={thread.description}
-            tag={thread.threadType}
-            createdAt={timeFormat(thread.createdAt)}
+            tag={
+              THREAD_TYPES[
+                thread.threadType as unknown as keyof typeof THREAD_TYPES
+              ] || thread.threadType
+            }
+            createdAt={timeFormat(thread.createdAt.toString())}
             author={`Usuario #${thread.ownerId}`}
             likes={thread.likeCount}
             replies={0}

@@ -218,7 +218,9 @@ export async function getRegister(
   });
 }
 
-export async function getThreads(token: string): Promise<ApiResponse<Thread>> {
+export async function getThreads(
+  token: string,
+): Promise<ApiResponse<Thread[]>> {
   return fetchAPI(`api/v1/threads`, 'GET', {
     headers: createTokenHeader(token),
   });
@@ -230,6 +232,15 @@ export async function createNewThread(
 ): Promise<ApiResponse<Thread>> {
   return fetchAPI('/api/v1/threads', 'POST', {
     body: thread,
+    headers: createTokenHeader(token),
+  });
+}
+
+export async function likeThread(
+  token: string,
+  threadId: number,
+): Promise<ApiResponse<{ message: string }>> {
+  return fetchAPI(`/api/v1/threads/${threadId}/like`, 'POST', {
     headers: createTokenHeader(token),
   });
 }
