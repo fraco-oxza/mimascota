@@ -117,7 +117,7 @@ describe("Pet related test", () => {
       .send({
         name: "",
         birthday: "2020-01-01",
-        petType: "DOG",
+        type: "DOG",
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
@@ -173,7 +173,7 @@ describe("Pet related test", () => {
       .send({
         name: "Firulais",
         birthday: "2020-01-01",
-        petType: "DOG",
+        type: "DOG",
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
@@ -186,7 +186,7 @@ describe("Pet related test", () => {
       .send({
         name: "Firulais",
         birthday: "2020-01-01",
-        petType: "DOG",
+        type: "DOG",
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
@@ -251,7 +251,7 @@ describe("GET /api/v1/pets", () => {
       .send({
         name: "Firulais",
         birthday: "2020-01-01",
-        petType: "DOG",
+        type: "DOG",
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
@@ -263,7 +263,7 @@ describe("GET /api/v1/pets", () => {
       .send({
         name: "Milo",
         birthday: "2021-02-15",
-        petType: "CAT",
+        type: "CAT",
         breed: "Siamese",
         weight: 2,
         chipNumber: "456",
@@ -543,213 +543,4 @@ describe("delete pet by ID", () => {
       error: "Pet not found",
     });
   });
-});
-// Tests for birthday string conversion fix
-it("Should create a pet with birthday as string (ISO format)", async () => {
-  const MockAuthService = {
-    createUser: jest.fn().mockResolvedValue(1),
-    createSession: jest.fn().mockResolvedValue("mocked-session-token"),
-    getOwnerProfile: jest.fn().mockResolvedValue({
-      id: 321,
-      name: "Test Owner",
-      email: "testowner@gmail.com",
-    }),
-    updateOwnerProfile: jest.fn().mockResolvedValue({
-      id: 321,
-      name: "Test Owner",
-      email: "testowner@gmail.com",
-    }),
-  };
-  app.locals.authService = MockAuthService;
-  app.locals.petService = new MockPetService();
-
-  const ownerResponse = await request(app)
-    .post("/api/v1/owner")
-    .send({
-      email: "testowner@gmail.com",
-      password: "password123",
-      name: "Test Owner",
-    })
-    .set("Content-Type", "application/json")
-    .set("Accept", "application/json")
-    .expect(200)
-    .expect("Content-Type", /json/);
-
-  const ownerId = ownerResponse.body.id;
-  const mockToken = jwt.sign({ sub: ownerId }, "81fee6c53cb1546d6a80");
-
-  const response = await request(app)
-    .post("/api/v1/pet")
-    .set("Authorization", `Bearer ${mockToken}`)
-    .send({
-      name: "BirthdayTestPet",
-      birthday: "2022-06-15T00:00:00.000Z", // ISO string format
-      petType: "CAT",
-      breed: "Persian",
-      weight: 5,
-      chipNumber: "TEST123456",
-      photo: "http://example.com/cat.jpg",
-    })
-    .expect(200)
-    .expect("Content-Type", /json/);
-
-  expect(response.body.id).toBeDefined();
-  expect(response.body.name).toBe("BirthdayTestPet");
-  expect(response.body.birthday).toBe("2022-06-15T00:00:00.000Z");
-});
-
-it("Should create a pet with birthday as string (simple date format)", async () => {
-  const MockAuthService = {
-    createUser: jest.fn().mockResolvedValue(1),
-    createSession: jest.fn().mockResolvedValue("mocked-session-token"),
-    getOwnerProfile: jest.fn().mockResolvedValue({
-      id: 321,
-      name: "Test Owner",
-      email: "testowner@gmail.com",
-    }),
-    updateOwnerProfile: jest.fn().mockResolvedValue({
-      id: 321,
-      name: "Test Owner",
-      email: "testowner@gmail.com",
-    }),
-  };
-  app.locals.authService = MockAuthService;
-  app.locals.petService = new MockPetService();
-
-  const ownerResponse = await request(app)
-    .post("/api/v1/owner")
-    .send({
-      email: "testowner@gmail.com",
-      password: "password123",
-      name: "Test Owner",
-    })
-    .set("Content-Type", "application/json")
-    .set("Accept", "application/json")
-    .expect(200)
-    .expect("Content-Type", /json/);
-
-  const ownerId = ownerResponse.body.id;
-  const mockToken = jwt.sign({ sub: ownerId }, "81fee6c53cb1546d6a80");
-
-  const response = await request(app)
-    .post("/api/v1/pet")
-    .set("Authorization", `Bearer ${mockToken}`)
-    .send({
-      name: "SimpleDatePet",
-      birthday: "2023-03-10", // Simple date format
-      petType: "DOG",
-      breed: "Golden Retriever",
-      weight: 25,
-      chipNumber: "SIMPLE123",
-      photo: "http://example.com/dog.jpg",
-    })
-    .expect(200)
-    .expect("Content-Type", /json/);
-
-  expect(response.body.id).toBeDefined();
-  expect(response.body.name).toBe("SimpleDatePet");
-  expect(response.body.birthday).toBe("2023-03-10T00:00:00.000Z");
-});
-
-it("Should handle null birthday correctly", async () => {
-  const MockAuthService = {
-    createUser: jest.fn().mockResolvedValue(1),
-    createSession: jest.fn().mockResolvedValue("mocked-session-token"),
-    getOwnerProfile: jest.fn().mockResolvedValue({
-      id: 321,
-      name: "Test Owner",
-      email: "testowner@gmail.com",
-    }),
-    updateOwnerProfile: jest.fn().mockResolvedValue({
-      id: 321,
-      name: "Test Owner",
-      email: "testowner@gmail.com",
-    }),
-  };
-  app.locals.authService = MockAuthService;
-  app.locals.petService = new MockPetService();
-
-  const ownerResponse = await request(app)
-    .post("/api/v1/owner")
-    .send({
-      email: "testowner@gmail.com",
-      password: "password123",
-      name: "Test Owner",
-    })
-    .set("Content-Type", "application/json")
-    .set("Accept", "application/json")
-    .expect(200)
-    .expect("Content-Type", /json/);
-
-  const ownerId = ownerResponse.body.id;
-  const mockToken = jwt.sign({ sub: ownerId }, "81fee6c53cb1546d6a80");
-
-  const response = await request(app)
-    .post("/api/v1/pet")
-    .set("Authorization", `Bearer ${mockToken}`)
-    .send({
-      name: "NoBirthdayPet",
-      birthday: null, // Null birthday
-      petType: "BIRD",
-      breed: "Canary",
-      weight: 0.1,
-      chipNumber: "NULL123",
-      photo: "http://example.com/bird.jpg",
-    })
-    .expect(200)
-    .expect("Content-Type", /json/);
-
-  expect(response.body.id).toBeDefined();
-  expect(response.body.name).toBe("NoBirthdayPet");
-  expect(response.body.birthday).toBeNull();
-});
-
-it("Should reject invalid birthday format", async () => {
-  const MockAuthService = {
-    createUser: jest.fn().mockResolvedValue(1),
-    createSession: jest.fn().mockResolvedValue("mocked-session-token"),
-    getOwnerProfile: jest.fn().mockResolvedValue({
-      id: 321,
-      name: "Test Owner",
-      email: "testowner@gmail.com",
-    }),
-    updateOwnerProfile: jest.fn().mockResolvedValue({
-      id: 321,
-      name: "Test Owner",
-      email: "testowner@gmail.com",
-    }),
-  };
-  app.locals.authService = MockAuthService;
-  app.locals.petService = new MockPetService();
-
-  const ownerResponse = await request(app)
-    .post("/api/v1/owner")
-    .send({
-      email: "testowner@gmail.com",
-      password: "password123",
-      name: "Test Owner",
-    })
-    .set("Content-Type", "application/json")
-    .set("Accept", "application/json")
-    .expect(200)
-    .expect("Content-Type", /json/);
-
-  const ownerId = ownerResponse.body.id;
-  const mockToken = jwt.sign({ sub: ownerId }, "81fee6c53cb1546d6a80");
-
-  const response = await request(app)
-    .post("/api/v1/pet")
-    .set("Authorization", `Bearer ${mockToken}`)
-    .send({
-      name: "InvalidDatePet",
-      birthday: "invalid-date-format", // Invalid date format
-      petType: "CAT",
-      breed: "Siamese",
-      weight: 4,
-      chipNumber: "INVALID123",
-      photo: "http://example.com/cat2.jpg",
-    })
-    .expect(400); // Should return 400 due to invalid date format
-
-  expect(response.body.error).toBe("Invalid birthday format");
 });

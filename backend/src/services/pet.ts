@@ -31,13 +31,18 @@ export class PetServiceWithPG implements PetService {
     type: (typeof petTypeEnum.enumValues)[number],
     breed: string,
     weight: number,
-    chipNumber: string,
+    chipNumber: string | null, // chipNumber can be null if not provided
     photoUrl: string
   ): Promise<number> {
     const existingPet = await this.db
       .select()
       .from(petTable)
-      .where(and(eq(petTable.name, name), eq(petTable.chipNumber, chipNumber)))
+      .where(
+        and(
+          eq(petTable.name, name),
+          eq(petTable.chipNumber, chipNumber ?? "")
+        )
+      )
       .limit(1);
 
     if (existingPet.length > 0) {
