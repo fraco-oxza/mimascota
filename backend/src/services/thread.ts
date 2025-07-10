@@ -44,6 +44,8 @@ export class ThreadServiceWithPG implements ThreadService {
           sql<number>`COALESCE(COUNT(${threadLikeTable.threadId}), 0)`.as(
             "likeCount"
           ),
+        threadCountResponses: sql<number>`COUNT(${responseTable.threadId})`.as(
+          "threadCountResponses")
       })
       .from(threadTable)
       .leftJoin(threadLikeTable, eq(threadTable.id, threadLikeTable.threadId))
