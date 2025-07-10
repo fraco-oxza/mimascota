@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Entypo, FontAwesome5, MaterialCommunityIcons } from '@expo/vector-icons';
 import { COLORS, LIB, MISC } from '@/constants/styles';
-import { getRegister } from '@/lib/api';
+import { getRegisters } from '@/lib/api';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { usePetContext } from '@/contexts/PetContext';
 import { PetRegister } from '@/constants/types';
@@ -14,7 +14,7 @@ export default function RecentActivity() {
 
   const fetchActivities = async () => {
     if (!selectedPet?.id) return;
-    const { data, error } = await getRegister(token, selectedPet.id.toString());
+    const { data, error } = await getRegisters(token, selectedPet.id.toString());
     if (!error && data) {
       const sorted = [...data].sort((a, b) => {
         const dateA = new Date(a.visitDate || '').getTime();

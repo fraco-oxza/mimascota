@@ -11,8 +11,7 @@ export default function HomeScreen() {
   return (
     <DefaultLayout>
       <IndexHeader />
-
-      <FeedBlock />
+        <FeedBlock />
 
       <View style={styles.spacedBlock}>
         <EventsBlock />
