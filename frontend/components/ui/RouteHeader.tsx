@@ -20,6 +20,7 @@ export default function RouteHeader({ text }: Props) {
         rippleColor={COLORS.secondary}
         iconName={'arrow-back-outline'}
         iconColor={COLORS.primary}
+        iconSize={'mid'}
       />
       <GradientText colors={[COLORS.primary, COLORS.accent]} style={LIB.h2}>
         {text}
@@ -32,7 +33,7 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 6,
   },
   headerText: {},
 });

@@ -22,6 +22,8 @@ export default function FeedBlock() {
 
   const fetchRegisters = async () => {
     if (!selectedPet?.id) return;
+    setRegisters([]);
+
     try {
       const response = await getRegisters(token, selectedPet.id.toString());
       if (!response.error && response.data) {
@@ -104,7 +106,7 @@ export default function FeedBlock() {
           </TouchableOpacity>
         </View>
         <ScrollView style={showAll ? styles.scrollExpanded : styles.scrollCompact}>
-          {registers.map((reg, index) => (
+          {registers?.map((reg, index) => (
             <View key={reg.id || index} style={styles.cardItem}>
               <View style={styles.cardLeft}>
                 <View style={styles.iconCircle}>
