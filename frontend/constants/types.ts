@@ -62,14 +62,6 @@ export interface Thread {
   likeCount: number;
 }
 
-export interface ThreadResponse {
-  id: number;
-  text: string;
-  createdAt: Date;
-  threadId: number;
-  ownerId: number;
-}
-
 export enum THREAD_TYPES {
   Help = 'Ayuda',
   Adoption = 'Adopción',
@@ -83,6 +75,14 @@ export const THREAD_TYPES_KEYS = Object.keys(THREAD_TYPES) as [
   keyof typeof THREAD_TYPES,
   ...(keyof typeof THREAD_TYPES)[],
 ];
+
+export interface ThreadResponse {
+  id: number;
+  text: string;
+  createdAt: Date;
+  threadId: number;
+  ownerId: number;
+}
 
 export interface ImageResponse {
   success: boolean;

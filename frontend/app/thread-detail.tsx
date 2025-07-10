@@ -6,7 +6,6 @@ import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { getThreadResponses, createThreadResponse, likeThread, unlikeThread, getThreadLikeStatus } from '@/lib/api';
 import { ThreadResponse, THREAD_TYPES } from '@/constants/types';
 import { useAuthContext } from '@/contexts/AuthContext';
-import RouteHeader from '@/components/ui/RouteHeader';
 import InputField from '@/components/ui/InputField';
 import TextButton from '@/components/ui/TextButton';
 import Comment from '@/components/forum/Comment';
@@ -61,7 +60,7 @@ export default function ThreadDetail() {
     if (!threadId) return;
     
     try {
-      const { data, statusCode } = await getThreadLikeStatus(token, parseInt(threadId));
+      const { data, statusCode } = await getThreadLikeStatus(token, threadId);
       if (statusCode === 401 || statusCode === 403) {
         setToken('');
         return;
@@ -78,7 +77,7 @@ export default function ThreadDetail() {
     if (!threadId) return;
     
     try {
-      const { data, error, statusCode } = await getThreadResponses(token, parseInt(threadId));
+      const { data, error, statusCode } = await getThreadResponses(token, threadId);
       if (statusCode === 401 || statusCode === 403) {
         setToken('');
         return;
@@ -88,7 +87,7 @@ export default function ThreadDetail() {
         return;
       }
       
-      setResponses(data.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()));
+      setResponses(data.sort((a: ThreadResponse, b: ThreadResponse) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()));
     } catch (error) {
       showMessage('Error de conexión');
     }
@@ -106,7 +105,7 @@ export default function ThreadDetail() {
     
     try {
       if (isLiked) {
-        const { statusCode } = await unlikeThread(token, parseInt(threadId));
+        const { statusCode } = await unlikeThread(token, threadId);
         if (statusCode === 401 || statusCode === 403) {
           setToken('');
           return;
@@ -114,7 +113,7 @@ export default function ThreadDetail() {
         setIsLiked(false);
         setCurrentLikes(prev => prev - 1);
       } else {
-        const { statusCode } = await likeThread(token, parseInt(threadId));
+        const { statusCode } = await likeThread(token, threadId);
         if (statusCode === 401 || statusCode === 403) {
           setToken('');
           return;
@@ -132,7 +131,7 @@ export default function ThreadDetail() {
     
     setIsLoading(true);
     try {
-      const { data, error, statusCode } = await createThreadResponse(token, parseInt(threadId), newComment.trim());
+      const { data, error, statusCode } = await createThreadResponse(token, threadId, newComment.trim());
       
       if (statusCode === 401 || statusCode === 403) {
         setToken('');
@@ -177,9 +176,7 @@ export default function ThreadDetail() {
   };
 
   return (
-    <DefaultLayout>
-      <RouteHeader text="Detalle del Hilo" />
-      
+    <DefaultLayout>      
       <ScrollView 
         style={styles.container}
         refreshControl={
