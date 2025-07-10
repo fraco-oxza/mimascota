@@ -33,8 +33,10 @@ const styles = StyleSheet.create({
   myPetsContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'flex-start',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     gap: 10,
     paddingVertical: 10,
+    paddingHorizontal: 15,
   },
 });

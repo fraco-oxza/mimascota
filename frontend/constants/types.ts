@@ -11,7 +11,7 @@ export enum PET_TYPES {
 export interface Pet {
   id?: string;
   name: string;
-  birthday?: Date;
+  birthday?: string;
   petType: typeof PET_TYPES;
   breed?: string;
   weight?: number;

@@ -27,7 +27,7 @@ export async function fetchAPI<T = any>(
   method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' = 'GET',
   options: ApiOptions = {},
 ): Promise<ApiResponse<T>> {
-  const { headers = {}, body, timeout = 55000 } = options;
+  const { headers = {}, body, timeout = 5000 } = options;
 
   const url = `${API_URL}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
 
