@@ -15,8 +15,9 @@ import {
   Rat,
   Turtle,
 } from 'lucide-react-native';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { PET_TYPES } from '@/constants/types';
+import { blobToDataUri, getPetImage } from '@/lib/api';
 
 interface Props {
   name?: string;
@@ -37,8 +38,36 @@ export default function SelectPetButton({
   small = false,
   isActive,
 }: Props) {
+  const [imageUri, setImageUri] = useState<string | undefined>(undefined);
   const buttonSize = small ? 80 : 125;
   let petIcon;
+
+  useEffect(() => {
+    const loadImage = async () => {
+      if (!imageUrl) {
+        setImageUri(undefined);
+        return;
+      }
+
+      const response = await getPetImage(imageUrl);
+
+      if (response.error || response.data == null) {
+        setImageUri(undefined);
+        return;
+      }
+
+      if (response.data instanceof Blob) {
+        try {
+          const dataUri = await blobToDataUri(response.data);
+          setImageUri(dataUri);
+        } catch (conversionError) {
+          console.log('Error converting blob to data URI:', conversionError);
+        }
+      }
+    };
+
+    loadImage();
+  }, [imageUrl]);
 
   switch (type) {
     case 'DOG': {
@@ -116,9 +145,9 @@ export default function SelectPetButton({
     <View style={styles.container}>
       <View style={[styles.buttonContainer, { borderRadius: buttonSize }]}>
         <TouchableNativeFeedback disabled={!isPressable} onPress={onPress}>
-          {imageUrl ? (
+          {imageUri ? (
             <Image
-              source={{ uri: imageUrl }}
+              source={{ uri: imageUri }}
               style={[
                 styles.image,
                 LIB.accentShadow,

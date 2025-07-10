@@ -17,7 +17,7 @@ export default function MyPetsContainer({ pets }: Props) {
         <SelectPetButton
           type={pet?.petType}
           isPressable={true}
-          imageUrl={pet.photoUrl}
+          imageUrl={pet.photo}
           name={pet.name}
           key={pet.id}
           small={true}
@@ -33,8 +33,10 @@ const styles = StyleSheet.create({
   myPetsContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'flex-start',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     gap: 10,
     paddingVertical: 10,
+    paddingHorizontal: 15,
   },
 });

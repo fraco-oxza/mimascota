@@ -11,12 +11,13 @@ export enum PET_TYPES {
 export interface Pet {
   id?: string;
   name: string;
-  birthday?: Date;
+  birthday?: string;
   petType: typeof PET_TYPES;
   breed?: string;
   weight?: number;
   chipNumber?: string;
   photoUrl?: string;
+  photo?: string;
 }
 
 export const PET_TYPES_KEYS = Object.keys(PET_TYPES) as [
@@ -58,6 +59,7 @@ export interface Thread {
   threadType: typeof THREAD_TYPES;
   createdAt: Date;
   ownerId: string;
+  likeCount: number;
 }
 
 export enum THREAD_TYPES {
@@ -73,6 +75,12 @@ export const THREAD_TYPES_KEYS = Object.keys(THREAD_TYPES) as [
   keyof typeof THREAD_TYPES,
   ...(keyof typeof THREAD_TYPES)[],
 ];
+
+export interface ImageResponse {
+  success: boolean;
+  imageId: string;
+  id: number;
+}
 
 export interface UserSession {
   token: string;

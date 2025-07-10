@@ -26,8 +26,9 @@ export default function PetInfoContainer({ pet }: Props) {
     ? `${typeValue} - ${pet?.breed}`
     : String(typeValue);
   const weightText = pet?.weight ? `${pet?.weight} kg` : '';
-  const birthdayText = pet?.birthday
-    ? pet?.birthday.toLocaleDateString('es', {
+  const date = pet?.birthday ? new Date(pet.birthday) : undefined;
+  const birthdayText = date
+    ? date.toLocaleDateString('es', {
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
