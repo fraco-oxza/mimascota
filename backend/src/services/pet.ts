@@ -1,6 +1,6 @@
 import { petTable, petTypeEnum } from "../models/pet";
 import { NodePgDatabase } from "drizzle-orm/node-postgres/driver";
-import { eq, and } from "drizzle-orm";
+import { eq, and, isNull } from "drizzle-orm";
 
 export interface PetService {
   createPet(
@@ -40,7 +40,9 @@ export class PetServiceWithPG implements PetService {
       .where(
         and(
           eq(petTable.name, name),
-          eq(petTable.chipNumber, chipNumber ?? "")
+          chipNumber === null
+            ? isNull(petTable.chipNumber)
+            : eq(petTable.chipNumber, chipNumber) // Check for existing pet with same name and chip number
         )
       )
       .limit(1);
