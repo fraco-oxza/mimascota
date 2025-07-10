@@ -1,8 +1,15 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { COLORS, LIB, MISC } from '@/constants/styles';
+import {
+  getLikedFromThread,
+  likeThread,
+  unlikeThread,
+} from '@/lib/api';
+import { useAuthContext } from '@/contexts/AuthContext';
 
 interface Props {
+  threadId: string;
   title: string;
   description: string;
   tag: string;
@@ -11,8 +18,6 @@ interface Props {
   likes: number;
   replies: number;
   onPress: () => void;
-  onLike: () => void;
-  liked?: boolean;
 }
 
 const TAG_COLORS: Record<string, string> = {
@@ -34,6 +39,7 @@ const TAG_TEXT_COLORS: Record<string, string> = {
 };
 
 export default function Thread({
+  threadId,
   title,
   description,
   tag,
@@ -42,13 +48,59 @@ export default function Thread({
   likes,
   replies,
   onPress,
-  onLike,
-  liked = false,
 }: Props) {
+  const { token, setToken } = useAuthContext();
+  const [liked, setLiked] = useState<boolean>(false);
+  const [likeCount, setLikeCount] = useState<number>(Number(likes));
+
+  useEffect(() => {
+    const getLiked = async () => {
+      const { data, error, statusCode } = await getLikedFromThread(
+        token,
+        threadId,
+      );
+      if (statusCode === 401) {
+        setToken('');
+        return;
+      }
+
+      if (error || data == null) {
+        console.error(error);
+        return;
+      }
+
+      if (data) {
+        setLiked(data.isLiked);
+      }
+    };
+
+    getLiked();
+  }, [threadId, token, setToken]);
+
+  const toggleLike = async (e: any) => {
+    e.stopPropagation();
+
+    const newLiked = !liked;
+    setLiked(newLiked);
+    setLikeCount(prev => (newLiked ? prev + 1 : prev - 1));
+
+    const { error, statusCode } = newLiked
+      ? await likeThread(token, threadId)
+      : await unlikeThread(token, threadId);
+
+    if (statusCode === 401) {
+      setToken('');
+      return;
+    }
+
+    if (error) {
+      setLiked(!newLiked);
+      console.error(error);
+    }
+  };
+
   return (
-    <Pressable
-      onPress={onPress}
-      style={[styles.card, LIB.shadow]}>
+    <Pressable onPress={onPress} style={[styles.card, LIB.shadow]}>
       <View
         style={[
           styles.tagContainer,
@@ -70,18 +122,14 @@ export default function Thread({
 
       <View style={styles.meta}>
         <Text style={styles.metaText}>
-          👤 {author}   🕗 {createdAt}
+          👤 {author} 🕗 {createdAt}
         </Text>
       </View>
 
       <View style={styles.stats}>
-        <Pressable
-          onPress={e => {
-            e.stopPropagation();
-            onLike();
-          }}>
+        <Pressable onPress={toggleLike}>
           <Text style={[styles.stat, liked && { color: 'red' }]}>
-            {liked ? '❤️' : '🤍'} {likes}
+            {liked ? '❤️' : '🤍'} {likeCount}
           </Text>
         </Pressable>
         <Text style={styles.stat}>💬 {replies}</Text>

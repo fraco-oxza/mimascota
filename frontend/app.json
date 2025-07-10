@@ -63,9 +63,6 @@
     "extra": {
       "router": {
         "origin": false
-      },
-      "eas": {
-        "projectId": "bfda952d-db26-4334-bf3d-33c5e528d0e6"
       }
     }
   }

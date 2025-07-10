@@ -248,9 +248,27 @@ export async function createNewThread(
 
 export async function likeThread(
   token: string,
-  threadId: number,
+  threadId: string,
 ): Promise<ApiResponse<{ message: string }>> {
   return fetchAPI(`/api/v1/threads/${threadId}/like`, 'POST', {
+    headers: createTokenHeader(token),
+  });
+}
+
+export async function unlikeThread(
+  token: string,
+  threadId: string,
+): Promise<ApiResponse<{ message: string }>> {
+  return fetchAPI(`/api/v1/threads/${threadId}/like`, 'DELETE', {
+    headers: createTokenHeader(token),
+  });
+}
+
+export async function getLikedFromThread(
+  token: string,
+  threadId: string,
+): Promise<ApiResponse<{ isLiked: boolean }>> {
+  return fetchAPI(`/api/v1/threads/${threadId}/like/status`, 'GET', {
     headers: createTokenHeader(token),
   });
 }
