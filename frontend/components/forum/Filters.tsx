@@ -52,7 +52,6 @@ export default function Filters({ onFiltersChange }: Props) {
     }
 
     setSelectedFilters(newFilters);
-    onFiltersChange(newFilters);
   };
 
   return (

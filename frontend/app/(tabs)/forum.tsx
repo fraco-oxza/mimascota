@@ -22,7 +22,7 @@ export default function Forum() {
     router.replace('/new-thread');
   };
 
-  const updateFilters = (filters: Record<string, boolean>) => {
+  const updateFilters = useCallback((filters: Record<string, boolean>) => {
     if (filters['Everything']) {
       setThreads(allThreads);
       return;
@@ -41,7 +41,7 @@ export default function Forum() {
     }
 
     setThreads(newThreads);
-  };
+  }, [allThreads]);
 
   useFocusEffect(
     useCallback(() => {
