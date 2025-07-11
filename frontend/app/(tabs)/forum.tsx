@@ -15,13 +15,32 @@ import { useAuthContext } from '@/contexts/AuthContext';
 export default function Forum() {
   const { token, setToken } = useAuthContext();
   const [search, setSearch] = useState<string>('');
+  const [allThreads, setAllThreads] = useState<TypeThread[]>([]);
   const [threads, setThreads] = useState<TypeThread[]>([]);
 
   const goToCreateNewThread = () => {
     router.replace('/new-thread');
   };
+
   const updateFilters = (filters: Record<string, boolean>) => {
-    console.log(filters);
+    if (filters['Everything']) {
+      setThreads(allThreads);
+      return;
+    }
+    let newThreads = new Array<TypeThread>();
+    for (const thread of allThreads) {
+      if (
+        filters[
+          THREAD_TYPES[
+            thread.threadType as unknown as keyof typeof THREAD_TYPES
+          ]
+        ]
+      ) {
+        newThreads.push(thread);
+      }
+    }
+
+    setThreads(newThreads);
   };
 
   useFocusEffect(
@@ -43,6 +62,12 @@ export default function Forum() {
     }
 
     setThreads(
+      data.sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      ),
+    );
+    setAllThreads(
       data.sort(
         (a, b) =>
           new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
@@ -103,14 +128,13 @@ export default function Forum() {
             description={thread.description}
             tag={
               THREAD_TYPES[
-              thread.threadType as unknown as keyof typeof THREAD_TYPES
+                thread.threadType as unknown as keyof typeof THREAD_TYPES
               ] || thread.threadType
             }
             createdAt={timeFormat(thread.createdAt.toString())}
             author={`Usuario #${thread.ownerId}`}
             likes={thread.likeCount}
             replies={0}
-            liked={false}
             onPress={() => {
               (router as any).navigate({
                 pathname: '/thread-detail',
@@ -118,16 +142,16 @@ export default function Forum() {
                   threadId: thread.id,
                   title: thread.title,
                   description: thread.description,
-                  tag: THREAD_TYPES[
-                    thread.threadType as unknown as keyof typeof THREAD_TYPES
-                  ] || thread.threadType,
+                  tag:
+                    THREAD_TYPES[
+                      thread.threadType as unknown as keyof typeof THREAD_TYPES
+                    ] || thread.threadType,
                   author: `Usuario #${thread.ownerId}`,
                   createdAt: thread.createdAt.toString(),
                   likes: thread.likeCount.toString(),
-                }
+                },
               });
             }}
-            onLike={() => console.log('Like en hilo', thread.id)}
             threadId={thread.id}
           />
         ))}
