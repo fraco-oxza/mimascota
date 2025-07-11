@@ -1,9 +1,11 @@
 import { Pet, PET_TYPES } from '@/constants/types';
 import { StyleSheet, Text, View } from 'react-native';
-import { MISC } from '@/constants/styles';
+import { COLORS, MISC } from '@/constants/styles';
+import LoadingIndicator from '@/components/ui/LoadingIndicator';
 
 interface Props {
   pet: Pet | null;
+  isLoading?: boolean;
 }
 
 interface InfoProps {
@@ -20,7 +22,7 @@ function InfoLabel({ name, value }: InfoProps) {
   );
 }
 
-export default function PetInfoContainer({ pet }: Props) {
+export default function PetInfoContainer({ pet, isLoading = false }: Props) {
   const typeValue = PET_TYPES[pet?.petType as unknown as keyof typeof PET_TYPES];
   const typeText = pet?.breed
     ? `${typeValue} - ${pet?.breed}`
@@ -34,6 +36,18 @@ export default function PetInfoContainer({ pet }: Props) {
       day: '2-digit',
     })
     : '';
+
+  if (isLoading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <LoadingIndicator size={'small'}></LoadingIndicator>
+        <Text style={styles.loadingText}>
+          Cargando información de tu mascota...
+        </Text>
+      </View>
+    );
+  }
+
 
   return (
     <View>
@@ -62,5 +76,17 @@ const styles = StyleSheet.create({
   },
   infoLabelValue: {
     fontSize: MISC.midFontSize,
+  },
+  loadingContainer: {
+    padding: 10,
+    alignItems: 'center',
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 10,
+  },
+  loadingText: {
+    fontSize: MISC.midFontSize,
+    color: COLORS.gray,
   },
 });

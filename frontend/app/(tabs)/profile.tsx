@@ -31,6 +31,9 @@ export default function ProfileScreen() {
   const [passwordErrorMsg, setPasswordErrorMsg] = useState<string>('');
   const [confirmPasswordErrorMsg, setConfirmPasswordErrorMsg] =
     useState<string>('');
+  const [isInfoLoading, setIsInfoLoading] = useState<boolean>(false);
+  const [isChangesLoading, setIsChangesLoading] = useState<boolean>(false);
+  const [isLogoutLoading, setIsLogoutLoading] = useState<boolean>(false);
 
   const cleanErrors = () => {
     setEmailErrorMsg('');
@@ -40,6 +43,8 @@ export default function ProfileScreen() {
   };
 
   const requestUserProfile = async () => {
+    setIsInfoLoading(true);
+
     const { data, error, statusCode } = await getUserProfile(token);
 
     if (statusCode === 401 || statusCode === 403) {
@@ -50,6 +55,7 @@ export default function ProfileScreen() {
     if (error || data === null) {
       const errorMsg = error ? error : 'Error';
       showMessage(errorMsg);
+      setIsInfoLoading(false);
       return;
     }
 
@@ -57,6 +63,7 @@ export default function ProfileScreen() {
     setUserPrevEmail(data.email);
     setUserName(data.name);
     setUserEmail(data.email);
+    setIsInfoLoading(false);
   };
 
   useFocusEffect(
@@ -71,6 +78,7 @@ export default function ProfileScreen() {
 
   const updateProfile = async () => {
     cleanErrors();
+    setIsChangesLoading(true);
 
     const validateFields = UpdateProfileSchema.safeParse({
       email: userEmail,
@@ -82,6 +90,8 @@ export default function ProfileScreen() {
 
       if (errors.email) setEmailErrorMsg(errors.email[0]);
       if (errors.name) setNameErrorMsg(errors.name[0]);
+
+      setIsChangesLoading(false);
 
       return;
     }
@@ -95,16 +105,19 @@ export default function ProfileScreen() {
 
     if (error) {
       showMessage(error);
+      setIsChangesLoading(false);
       return;
     }
 
     showMessage('Perfil actualizado correctamente');
+    setIsChangesLoading(false);
 
     requestUserProfile();
   };
 
   const changePassword = async () => {
     cleanErrors();
+    setIsChangesLoading(true);
 
     const validateFields = ChangePasswordSchema.safeParse({
       newPassword: userNewPassword,
@@ -118,6 +131,8 @@ export default function ProfileScreen() {
       if (errors.confirmPassword)
         setConfirmPasswordErrorMsg(errors.confirmPassword[0]);
 
+      setIsChangesLoading(false);
+
       return;
     }
 
@@ -127,14 +142,18 @@ export default function ProfileScreen() {
 
     if (error) {
       showMessage(error);
+      setIsChangesLoading(false);
       return;
     }
 
     showMessage('Contraseña cambiada correctamente');
+    setIsChangesLoading(false);
   };
 
   const logOut = () => {
+    setIsLogoutLoading(true);
     setToken('');
+    setIsLogoutLoading(false);
   };
 
   return (
@@ -184,8 +203,10 @@ export default function ProfileScreen() {
           <FadingText message={message} isVisible={isVisible} />
           <TextButton
             onPress={updateProfile}
-            text={'Guardar cambios'}
+            text={isChangesLoading ? 'Guardando cambios...' : 'Guardar cambios'}
             variant={'primary'}
+            isLoading={isChangesLoading}
+            disabled={isInfoLoading || isChangesLoading}
           />
         </View>
       ) : (
@@ -210,17 +231,25 @@ export default function ProfileScreen() {
           <FadingText message={message} isVisible={isVisible} />
           <TextButton
             onPress={changePassword}
-            text={'Cambiar contraseña'}
+            text={
+              isChangesLoading
+                ? 'Cambiando contraseña...'
+                : 'Cambiar contraseña'
+            }
             variant={'primary'}
+            disabled={isInfoLoading || isChangesLoading}
+            isLoading={isChangesLoading}
           />
         </View>
       )}
 
       <TextButton
         onPress={logOut}
-        text={'Cerrar sesión'}
+        text={isLogoutLoading ? 'Cerrando sesión...' : 'Cerrar sesión'}
         variant={'secondary'}
         style={styles.logoutButton}
+        disabled={isLogoutLoading}
+        isLoading={isLogoutLoading}
       />
     </DefaultLayout>
   );

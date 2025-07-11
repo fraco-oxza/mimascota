@@ -262,7 +262,8 @@ export default function ThreadDetail() {
             onPress={(!newComment.trim() || isLoading) ? () => {
             } : handleCreateResponse}
             variant="primary"
-            style={(!newComment.trim() || isLoading) ? styles.disabledButton : undefined}
+            disabled={!newComment.trim() || isLoading}
+            isLoading={isLoading}
           />
         </View>
       </ScrollView>

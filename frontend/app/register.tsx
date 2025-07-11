@@ -25,6 +25,7 @@ export default function RegisterScreen() {
     useState<string>('');
   const { setToken } = useAuthContext();
   const { message, isVisible, showMessage } = useFadingText(2500);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const cleanErrors = () => {
     setEmailErrorMsg('');
@@ -35,6 +36,8 @@ export default function RegisterScreen() {
 
   const handleRegister = async () => {
     cleanErrors();
+    setIsLoading(true);
+
     const validateFields = RegisterSchema.safeParse({
       email,
       name,
@@ -51,6 +54,8 @@ export default function RegisterScreen() {
       if (errors.confirmPassword)
         setConfirmPasswordErrorMsg(errors.confirmPassword[0]);
 
+      setIsLoading(false);
+
       return;
     }
 
@@ -63,6 +68,8 @@ export default function RegisterScreen() {
 
       if (errorUser || dataUser == null) {
         showMessage(errorUser);
+        setIsLoading(false);
+
         return;
       }
 
@@ -73,6 +80,8 @@ export default function RegisterScreen() {
 
       if (errorSession || dataSession == null) {
         showMessage(errorSession);
+        setIsLoading(false);
+
         return;
       }
 
@@ -81,9 +90,13 @@ export default function RegisterScreen() {
       router.replace({
         pathname: `/`,
       });
+
+      setIsLoading(false);
     } catch (e) {
       showMessage('Algo pasó :$');
     }
+
+    setIsLoading(false);
   };
 
   return (
@@ -135,9 +148,11 @@ export default function RegisterScreen() {
         <FadingText message={message} isVisible={isVisible} />
 
         <TextButton
-          text={'Registrar'}
+          text={isLoading ? 'Registrando...' : 'Registrar'}
           variant={'primary'}
           onPress={handleRegister}
+          isLoading={isLoading}
+          disabled={isLoading}
         />
 
         <LoginText />
