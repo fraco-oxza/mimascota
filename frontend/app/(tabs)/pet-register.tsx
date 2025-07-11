@@ -276,8 +276,8 @@ const styles = StyleSheet.create({
     zIndex: 3,
   },
   form: {
-    marginTop: 50,
     alignItems: 'center',
+    justifyContent: 'center',
     gap: 20,
   },
 });
