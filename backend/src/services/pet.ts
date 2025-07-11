@@ -1,6 +1,6 @@
 import { petTable, petTypeEnum } from "../models/pet";
 import { NodePgDatabase } from "drizzle-orm/node-postgres/driver";
-import { eq, and, isNull } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 
 export interface PetService {
   createPet(
@@ -34,27 +34,10 @@ export class PetServiceWithPG implements PetService {
     chipNumber: string | null, // chipNumber can be null if not provided
     photoUrl: string
   ): Promise<number> {
-    const existingPet = await this.db
-      .select()
-      .from(petTable)
-      .where(
-        chipNumber !== null
-          ? and(
-              eq(petTable.name, name),
-              eq(petTable.chipNumber, chipNumber)
-            )
-          : eq(petTable.name, name)
-      )
-      .limit(1);
-
-    if (existingPet.length > 0) {
-      throw new Error("Pet already exists");
-    }
-
     // Handle birthday conversion - it could be a string from HTTP request or a Date object
     let birthdayISOString: string | null = null;
     if (birthday) {
-      if (typeof birthday === 'string') {
+      if (typeof birthday === "string") {
         const dateObject = new Date(birthday);
         if (isNaN(dateObject.getTime())) {
           throw new Error("Invalid birthday format");
@@ -158,7 +141,7 @@ export class MockPetService implements PetService {
     // Handle birthday conversion for mock service
     let birthdayDate: Date | null = null;
     if (birthday) {
-      if (typeof birthday === 'string') {
+      if (typeof birthday === "string") {
         birthdayDate = new Date(birthday);
         if (isNaN(birthdayDate.getTime())) {
           throw new Error("Invalid birthday format");
@@ -192,9 +175,9 @@ export class MockPetService implements PetService {
           ownerId: pet.ownerId,
           name: pet.name,
           birthday: pet.birthday
-            ? (pet.birthday instanceof Date
-                ? pet.birthday.toISOString()
-                : new Date(pet.birthday).toISOString())
+            ? pet.birthday instanceof Date
+              ? pet.birthday.toISOString()
+              : new Date(pet.birthday).toISOString()
             : null,
           petType: pet.type,
           breed: pet.breed,
@@ -218,9 +201,9 @@ export class MockPetService implements PetService {
       ownerId: pet.ownerId,
       name: pet.name,
       birthday: pet.birthday
-        ? (pet.birthday instanceof Date
-            ? pet.birthday.toISOString()
-            : new Date(pet.birthday).toISOString())
+        ? pet.birthday instanceof Date
+          ? pet.birthday.toISOString()
+          : new Date(pet.birthday).toISOString()
         : null,
       petType: pet.type,
       breed: pet.breed,
@@ -244,9 +227,9 @@ export class MockPetService implements PetService {
       ownerId: pet.ownerId,
       name: pet.name,
       birthday: pet.birthday
-        ? (pet.birthday instanceof Date
-            ? pet.birthday.toISOString()
-            : new Date(pet.birthday).toISOString())
+        ? pet.birthday instanceof Date
+          ? pet.birthday.toISOString()
+          : new Date(pet.birthday).toISOString()
         : null,
       petType: pet.type,
       breed: pet.breed,

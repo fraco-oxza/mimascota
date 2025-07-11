@@ -30,22 +30,28 @@ export default function Filters({ onFiltersChange }: Props) {
 
   useEffect(() => {
     onFiltersChange(selectedFilters);
-  }, [selectedFilters]);
+  }, [selectedFilters, onFiltersChange]);
 
   const toggleFilter = (key: string, selected: boolean) => {
+    let newFilters: Record<string, boolean> = { ...selectedFilters };
+
     if (key === 'Everything' && selected) {
-      const reset: Record<string, boolean> = {};
       FILTERS.forEach(f => {
-        reset[f.key] = f.key === 'Everything';
+        newFilters[f.key] = f.key === 'Everything';
       });
-      setSelectedFilters(reset);
     } else {
-      setSelectedFilters(prev => ({
-        ...prev,
-        [key]: selected,
-        Everything: false,
-      }));
+      newFilters[key] = selected;
+      newFilters['Everything'] = false;
+
+      const noneSelected = FILTERS.every(
+        f => f.key === 'Everything' || !newFilters[f.key],
+      );
+      if (noneSelected) {
+        newFilters['Everything'] = true;
+      }
     }
+
+    setSelectedFilters(newFilters);
   };
 
   return (

@@ -23,7 +23,7 @@ export async function createPet(
       response.status(400).json({ error: "Name and Type field are required" });
       return;
     }
-    console.log("-------------------chipNumber--------------", chipNumber);
+
     const id = await app.locals.petService.createPet(
       ownerId,
       name,
@@ -31,19 +31,22 @@ export async function createPet(
       petType,
       breed,
       weight,
-      chipNumber=== ""? null : chipNumber, // Allow empty string to be treated as null
+      chipNumber === "" ? null : chipNumber, // Allow empty string to be treated as null
       photo
     );
     // Get the created pet to ensure consistent data formatting
     const createdPet = await app.locals.petService.getAPetByPetId(id);
-    
+
     if (!createdPet) {
       response.status(500).json({ error: "Failed to retrieve created pet" });
       return;
     }
     response.status(200).json(createdPet);
   } catch (err: any) {
-    if (err.message === "Pet already exists" || err.message === "Invalid birthday format") {
+    if (
+      err.message === "Pet already exists" ||
+      err.message === "Invalid birthday format"
+    ) {
       response.status(400).json({ error: err.message });
     } else {
       console.error("Error creating pet:", err);
