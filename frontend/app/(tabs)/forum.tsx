@@ -1,7 +1,7 @@
 import DefaultLayout from '@/components/ui/DefaultLayout';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import TextHeader from '@/components/ui/TextHeader';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { COLORS } from '@/constants/styles';
 import IconTextButton from '@/components/ui/IconTextButton';
 import SearchBar from '@/components/ui/SearchBar';
@@ -17,34 +17,44 @@ export default function Forum() {
   const [search, setSearch] = useState<string>('');
   const [allThreads, setAllThreads] = useState<TypeThread[]>([]);
   const [threads, setThreads] = useState<TypeThread[]>([]);
+  const [activeFilters, setActiveFilters] = useState<Record<string, boolean>>({
+    Everything: true,
+  });
 
   const goToCreateNewThread = () => {
     router.replace('/new-thread');
   };
 
-  const updateFilters = useCallback(
-    (filters: Record<string, boolean>) => {
-      if (filters['Everything']) {
-        setThreads(allThreads);
-        return;
-      }
-      let newThreads = new Array<TypeThread>();
-      for (const thread of allThreads) {
-        if (
-          filters[
+  useEffect(() => {
+    let filtered = [...allThreads];
+
+    // Filtrar por tipo de hilo si no está 'Everything'
+    if (!activeFilters['Everything']) {
+      filtered = filtered.filter(
+        thread =>
+          activeFilters[
             THREAD_TYPES[
               thread.threadType as unknown as keyof typeof THREAD_TYPES
             ]
-          ]
-        ) {
-          newThreads.push(thread);
-        }
-      }
+          ],
+      );
+    }
 
-      setThreads(newThreads);
-    },
-    [allThreads],
-  );
+    // Aplicar filtro de búsqueda
+    if (search.trim() !== '') {
+      filtered = filtered.filter(
+        thread =>
+          thread.title.toLowerCase().includes(search.toLowerCase()) ||
+          thread.description.toLowerCase().includes(search.toLowerCase()),
+      );
+    }
+
+    setThreads(filtered);
+  }, [allThreads, activeFilters, search]);
+
+  const updateFilters = useCallback((filters: Record<string, boolean>) => {
+    setActiveFilters(filters);
+  }, []);
 
   useFocusEffect(
     useCallback(() => {
