@@ -1,12 +1,9 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { COLORS, LIB, MISC } from '@/constants/styles';
-import {
-  getLikedFromThread,
-  likeThread,
-  unlikeThread,
-} from '@/lib/api';
+import { getThreadLikeStatus, likeThread, unlikeThread } from '@/lib/api';
 import { useAuthContext } from '@/contexts/AuthContext';
+import { useFocusEffect } from 'expo-router';
 
 interface Props {
   threadId: string;
@@ -54,28 +51,33 @@ export default function Thread({
   const [likeCount, setLikeCount] = useState<number>(Number(likes));
 
   useEffect(() => {
-    const getLiked = async () => {
-      const { data, error, statusCode } = await getLikedFromThread(
-        token,
-        threadId,
-      );
-      if (statusCode === 401) {
-        setToken('');
-        return;
-      }
+    setLikeCount(Number(likes));
+  }, [likes]);
 
-      if (error || data == null) {
-        console.error(error);
-        return;
-      }
+  useFocusEffect(
+    useCallback(() => {
+      const fetchLiked = async () => {
+        const { data, error, statusCode } = await getThreadLikeStatus(
+          token,
+          threadId,
+        );
 
-      if (data) {
+        if (statusCode === 401) {
+          setToken('');
+          return;
+        }
+
+        if (error || data == null) {
+          console.error(error);
+          return;
+        }
+
         setLiked(data.isLiked);
-      }
-    };
+      };
 
-    getLiked();
-  }, [threadId, token, setToken]);
+      fetchLiked();
+    }, [threadId, token, setToken]),
+  );
 
   const toggleLike = async (e: any) => {
     e.stopPropagation();

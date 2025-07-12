@@ -1,8 +1,8 @@
 import DefaultLayout from '@/components/ui/DefaultLayout';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import TextHeader from '@/components/ui/TextHeader';
-import React, { useCallback, useEffect, useState } from 'react';
-import { COLORS, LIB, MISC } from '@/constants/styles';
+import React, { useCallback, useState } from 'react';
+import { COLORS } from '@/constants/styles';
 import IconTextButton from '@/components/ui/IconTextButton';
 import SearchBar from '@/components/ui/SearchBar';
 import Thread from '@/components/forum/Thread';
@@ -22,26 +22,29 @@ export default function Forum() {
     router.replace('/new-thread');
   };
 
-  const updateFilters = useCallback((filters: Record<string, boolean>) => {
-    if (filters['Everything']) {
-      setThreads(allThreads);
-      return;
-    }
-    let newThreads = new Array<TypeThread>();
-    for (const thread of allThreads) {
-      if (
-        filters[
-          THREAD_TYPES[
-            thread.threadType as unknown as keyof typeof THREAD_TYPES
-          ]
-        ]
-      ) {
-        newThreads.push(thread);
+  const updateFilters = useCallback(
+    (filters: Record<string, boolean>) => {
+      if (filters['Everything']) {
+        setThreads(allThreads);
+        return;
       }
-    }
+      let newThreads = new Array<TypeThread>();
+      for (const thread of allThreads) {
+        if (
+          filters[
+            THREAD_TYPES[
+              thread.threadType as unknown as keyof typeof THREAD_TYPES
+            ]
+          ]
+        ) {
+          newThreads.push(thread);
+        }
+      }
 
-    setThreads(newThreads);
-  }, [allThreads]);
+      setThreads(newThreads);
+    },
+    [allThreads],
+  );
 
   useFocusEffect(
     useCallback(() => {
@@ -61,12 +64,6 @@ export default function Forum() {
       return;
     }
 
-    setThreads(
-      data.sort(
-        (a, b) =>
-          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-      ),
-    );
     setAllThreads(
       data.sort(
         (a, b) =>
@@ -134,7 +131,7 @@ export default function Forum() {
             createdAt={timeFormat(thread.createdAt.toString())}
             author={`Usuario #${thread.ownerId}`}
             likes={thread.likeCount}
-            replies={0}
+            replies={thread.threadCountResponses}
             onPress={() => {
               (router as any).navigate({
                 pathname: '/thread-detail',

@@ -62,6 +62,7 @@ export interface Thread {
   createdAt: Date;
   ownerId: string;
   likeCount: number;
+  threadCountResponses: number;
 }
 
 export enum THREAD_TYPES {
