@@ -139,9 +139,9 @@ export default function Forum() {
         <SearchBar
           placeholder={'Buscar en el foro...'}
           value={search}
-          setValue={setSearch}></SearchBar>
+          setValue={setSearch} />
       </View>
-      <Filters onFiltersChange={updateFilters}></Filters>
+      <Filters onFiltersChange={updateFilters} />
       <ScrollView showsVerticalScrollIndicator={true} style={{ marginTop: 16 }}>
         {isLoading && <LoadingTextIndicator text={'Cargando hilos...'} />}
         {!isLoading && isEmpty && (

@@ -6,7 +6,7 @@ export default function NotFoundScreen() {
     <>
       <Stack.Screen options={{ title: 'Ups!' }} />
       <Text>Esta vista no existe</Text>
-      <Link href="/" style={styles.link}></Link>
+      <Link href="/" style={styles.link} />
     </>
   );
 }

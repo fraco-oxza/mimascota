@@ -11,7 +11,7 @@ export default function ContentCard({ label, children }: Props) {
   return (
     <View style={[LIB.shadow, LIB.container]}>
       <Text style={styles.containerText}>{label}</Text>
-      <View style={styles.lineBreaker}></View>
+      <View style={styles.lineBreaker} />
       {children}
     </View>
   );

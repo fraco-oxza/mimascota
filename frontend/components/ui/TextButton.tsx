@@ -32,7 +32,7 @@ export default function TextButton({
             {isLoading && (
               <LoadingIndicator
                 color={COLORS.background}
-                size={'small'}></LoadingIndicator>
+                size={'small'} />
             )}
             <Text style={[styles.text, styles.primaryText]}>{text}</Text>
           </View>
@@ -48,7 +48,7 @@ export default function TextButton({
           {isLoading && (
             <LoadingIndicator
               color={COLORS.primary}
-              size={'small'}></LoadingIndicator>
+              size={'small'} />
           )}
           <Text style={[styles.text, styles.secondaryText]}>{text}</Text>
         </View>

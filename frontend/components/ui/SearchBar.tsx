@@ -20,7 +20,7 @@ export default function SearchBar({
         name={'search'}
         color={COLORS.gray}
         size={MISC.smallIconSize}
-        style={styles.icon}></Ionicons>
+        style={styles.icon} />
       <TextInput
         inlineImageLeft="search_icon"
         placeholder={placeholder}
