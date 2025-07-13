@@ -7,16 +7,19 @@ interface Props {
   color?: string;
   size?: 'small' | 'large';
   text: string;
+  style?: object;
 }
 
 export default function LoadingTextIndicator({
   color = COLORS.accent,
   size = 'large',
   text,
+  style = {},
 }: Props) {
   return (
     <View
       style={[
+        style,
         styles.loadingContainer,
         size === 'small' ? { flexDirection: 'row' } : null,
       ]}>
