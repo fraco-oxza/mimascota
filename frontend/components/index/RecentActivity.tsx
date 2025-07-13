@@ -21,6 +21,7 @@ export default function RecentActivity() {
     { label: 'Paseo', value: 'paseo' },
     { label: 'Salud', value: 'salud' },
     { label: 'Baño', value: 'baño' },
+    { label: 'WC', value: 'necesidades' },
   ];
 
   const fetchActivities = async () => {
@@ -102,6 +103,10 @@ export default function RecentActivity() {
       case 'baño':
         return (
           <FontAwesome5 name="shower" size={MISC.midIconSize} color="#3A82B1" />
+        );
+      case 'necesidades':
+        return (
+          <FontAwesome5 name="poop" size={MISC.midIconSize} color={COLORS.darkBrown} />
         );
       default:
         return (

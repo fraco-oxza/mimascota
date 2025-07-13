@@ -31,6 +31,9 @@ export default function QuickActions() {
   const [bathOption, setBathOption] = useState<'baño' | 'baño antipulgas'>('baño');
   const [duracionPaseo, setDuracionPaseo] = useState('');
   const [healthSubtype, setHealthSubtype] = useState<'default' | 'control' | 'vacuna' | 'medicamento' | 'enfermedad' | 'sintomas'| 'otro' >('control');
+  const [necesidadTipo, setNecesidadTipo] = useState<'pipí' | 'popó' | 'ambos'>('pipí');
+  const [necesidadEstado, setNecesidadEstado] = useState<'normal' | 'anormal'>('normal');
+  const [descripcionIrregularidad, setDescripcionIrregularidad] = useState('');
 
   const [medicamento, setMedicamento] = useState('');
   const [dosis, setDosis] = useState('');
@@ -40,12 +43,13 @@ export default function QuickActions() {
   const [otroTexto, setOtroTexto] = useState('');
 
 
-  const openModal = (type: 'salud' | 'baño' | 'paseo') => {
+  const openModal = (type: 'salud' | 'baño' | 'paseo' | 'necesidades') => {
+    // @ts-ignore
     setActionType(type);
     setDescription('');
     setSelectedDate(new Date());
-    setBathOption('baño');
     setModalVisible(true);
+
     if (type === 'salud') {
       setHealthSubtype('default');
       setMedicamento('');
@@ -56,6 +60,14 @@ export default function QuickActions() {
     }
     if (type === 'paseo') {
       setDuracionPaseo('');
+    }
+    if (type === 'baño') {
+      setBathOption('baño');
+    }
+    if (type === 'necesidades'){
+      setNecesidadTipo('pipí');
+      setNecesidadEstado('normal');
+      setDescripcionIrregularidad('');
     }
   };
 
@@ -146,6 +158,17 @@ export default function QuickActions() {
         finalDescription = 'Paseo sin duración';
       }
     }
+    else {
+      finalType = 'necesidades';
+      if (necesidadEstado === 'anormal' && !descripcionIrregularidad.trim()) {
+        Alert.alert('Error', 'Describe la irregularidad');
+        return;
+      }
+      finalDescription = `Tipo: ${necesidadTipo}, Estado: ${necesidadEstado}${
+        necesidadEstado === 'anormal' ? `, Detalle: ${descripcionIrregularidad.trim()}` : ''
+      }`;
+    }
+
 
     setLoading(true);
     try {
@@ -233,6 +256,14 @@ export default function QuickActions() {
           <FontAwesome5 name="tree" size={MISC.largeIconSize} color={COLORS.darkGreen} />
           <Text style={[styles.label, { color: COLORS.darkGreen }]}>Paseo</Text>
         </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.lightBrown}]}
+          onPress={() => openModal('necesidades' as any)}
+        >
+          <FontAwesome5 name="poop" size={MISC.largeIconSize} color={COLORS.darkBrown} />
+          <Text style={[styles.label, { color: COLORS.darkBrown }]}>WC</Text>
+        </TouchableOpacity>
+
       </View>
 
       <Modal animationType="slide" transparent={true} visible={modalVisible} onRequestClose={closeModal}>
@@ -386,6 +417,72 @@ export default function QuickActions() {
                 ))}
               </View>
             )}
+            {actionType === 'necesidades' && (
+              <>
+                <Text style={styles.label}>Tipo:</Text>
+                <View style={styles.selector}>
+                  {['pipí', 'popó', 'ambos'].map((option) => (
+                    <TouchableOpacity
+                      key={option}
+                      style={[
+                        styles.optionButton,
+                        {
+                          backgroundColor: necesidadTipo === option ? COLORS.darkBrown : COLORS.base,
+                          borderColor: COLORS.darkBrown,
+                          borderWidth: 1,
+                        },
+                      ]}
+                      onPress={() => setNecesidadTipo(option as 'pipí' | 'popó' | 'ambos')}
+                    >
+                      <Text style={{
+                        color: necesidadTipo === option ? '#FFF5E5' : COLORS.darkBrown,
+                        fontWeight: 'bold',
+                        textAlign: 'center',
+                      }}>
+                        {option}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+
+                <Text style={styles.label}>Estado:</Text>
+                <View style={styles.selector}>
+                  {['normal', 'anormal'].map((option) => (
+                    <TouchableOpacity
+                      key={option}
+                      style={[
+                        styles.optionButton,
+                        {
+                          backgroundColor: necesidadEstado === option ? COLORS.darkBrown : COLORS.base,
+                          borderColor: COLORS.darkBrown,
+                          borderWidth: 1,
+                        },
+                      ]}
+                      onPress={() => setNecesidadEstado(option as 'normal' | 'anormal')}
+                    >
+                      <Text style={{
+                        color: necesidadEstado === option ? '#FFF5E5' : COLORS.darkBrown,
+                        fontWeight: 'bold',
+                        textAlign: 'center',
+                      }}>
+                        {option === 'normal' ? 'Normal' : 'Anormal'}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+
+                {necesidadEstado === 'anormal' && (
+                  <TextInput
+                    style={styles.input}
+                    placeholder="Describe la irregularidad (ej. diarrea)"
+                    value={descripcionIrregularidad}
+                    onChangeText={setDescripcionIrregularidad}
+                    multiline
+                  />
+                )}
+              </>
+            )}
+
             <TouchableOpacity style={styles.dateButton} onPress={() => setShowDatePicker(true)}>
               <Text style={styles.dateButtonText}>{formatDate(selectedDate)}</Text>
               <Ionicons name="calendar-outline" size={20} color={COLORS.gray} />
@@ -476,9 +573,12 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   selector: {
-    flexDirection: 'column',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 10,
     marginBottom: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   optionButton: {
     paddingVertical: 10,

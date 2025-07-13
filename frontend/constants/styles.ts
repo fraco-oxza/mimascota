@@ -42,6 +42,8 @@ export const COLORS = {
   generalTagClr: '#6c63ff',
   lostTagClr: '#e69500',
   trainingTagClr: '#007bff',
+  darkBrown: '#7A4E2C',
+  lightBrown: '#E6D3B3'
 };
 
 export const MISC = {
