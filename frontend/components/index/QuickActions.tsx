@@ -134,7 +134,8 @@ export default function QuickActions() {
             Alert.alert('Error', 'Describe los síntomas');
             return;
           }
-        // eslint-disable-next-line no-fallthrough
+          finalDescription = `Sintomas: ${sintomas.trim()}`;
+          break;
         case 'otro':
           if (!otroTexto.trim()) {
             Alert.alert('Error', 'Por favor describe el motivo');
@@ -158,7 +159,7 @@ export default function QuickActions() {
         finalDescription = 'Paseo sin duración';
       }
     }
-    else {
+    if (actionType === 'necesidades'){
       finalType = 'necesidades';
       if (necesidadEstado === 'anormal' && !descripcionIrregularidad.trim()) {
         Alert.alert('Error', 'Describe la irregularidad');
@@ -196,28 +197,30 @@ export default function QuickActions() {
   };
 
   const getModalColor = () => {
-    switch (actionType) {
-      case 'salud':
-        return COLORS.lightPink;
-      case 'baño':
-        return COLORS.lightBlue;
-      case 'paseo':
-        return COLORS.lightGreen;
-      default:
-        return COLORS.base;
+    if (actionType === 'salud') {
+      return COLORS.lightPink;
+    } else if (actionType === 'baño') {
+      return COLORS.lightBlue;
+    } else if (actionType === 'paseo') {
+      return COLORS.lightGreen;
+    } else if (actionType === 'necesidades') {
+      return COLORS.lightBrown;
+    } else {
+      return COLORS.base;
     }
   };
 
   const getTextColor = () => {
-    switch (actionType) {
-      case 'salud':
-        return COLORS.darkRed;
-      case 'baño':
-        return COLORS.darkBlue;
-      case 'paseo':
-        return COLORS.darkGreen;
-      default:
-        return COLORS.gray;
+    if (actionType === 'salud') {
+      return COLORS.darkRed;
+    } else if (actionType === 'baño') {
+      return COLORS.darkBlue;
+    } else if (actionType === 'paseo') {
+      return COLORS.darkGreen;
+    } else if (actionType === 'necesidades') {
+      return COLORS.darkBrown;
+    } else {
+      return COLORS.gray;
     }
   };
 
@@ -257,7 +260,11 @@ export default function QuickActions() {
           <Text style={[styles.label, { color: COLORS.darkGreen }]}>Paseo</Text>
         </TouchableOpacity>
         <TouchableOpacity
-          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.lightBrown}]}
+          style={[
+            styles.card,
+            LIB.shadow,
+            { backgroundColor: COLORS.lightBrown },
+          ]}
           onPress={() => openModal('necesidades' as any)}
         >
           <FontAwesome5 name="poop" size={MISC.largeIconSize} color={COLORS.darkBrown} />
@@ -434,11 +441,7 @@ export default function QuickActions() {
                       ]}
                       onPress={() => setNecesidadTipo(option as 'pipí' | 'popó' | 'ambos')}
                     >
-                      <Text style={{
-                        color: necesidadTipo === option ? '#FFF5E5' : COLORS.darkBrown,
-                        fontWeight: 'bold',
-                        textAlign: 'center',
-                      }}>
+                      <Text style={necesidadTipo === option ? styles.optionTextSelected : styles.optionTextUnselected}>
                         {option}
                       </Text>
                     </TouchableOpacity>
@@ -665,4 +668,15 @@ const styles = StyleSheet.create({
     color: COLORS.darkGreen,
     minWidth: 60,
   },
+  optionTextSelected: {
+    color: COLORS.lightBrown,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  optionTextUnselected: {
+    color: COLORS.darkBrown,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+
 });

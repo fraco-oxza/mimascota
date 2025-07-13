@@ -86,18 +86,18 @@ export default function RecentActivity() {
         );
       case 'agua':
         return (
-          <FontAwesome5 name="tint" size={MISC.midIconSize} color="#1D5B82" />
+          <FontAwesome5 name="tint" size={MISC.midIconSize} color={COLORS.darkBlue} />
         );
       case 'paseo':
         return (
-          <FontAwesome5 name="tree" size={MISC.midIconSize} color="#207325" />
+          <FontAwesome5 name="tree" size={MISC.midIconSize} color={COLORS.darkGreen} />
         );
       case 'salud':
         return (
           <FontAwesome5
             name="heartbeat"
             size={MISC.midIconSize}
-            color="#D33E43"
+            color={COLORS.darkRed}
           />
         );
       case 'baño':

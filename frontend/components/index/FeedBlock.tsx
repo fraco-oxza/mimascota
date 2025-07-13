@@ -127,30 +127,34 @@ export default function FeedBlock() {
         </View>
         <ScrollView
           style={showAll ? styles.scrollExpanded : styles.scrollCompact}>
-          {(showAll ? registers : registers?.slice(0, 2))?.map((reg, index) => {
-            return (
-              <View key={reg.id || index} style={styles.cardItem}>
-                <View style={styles.cardLeft}>
-                  <View style={styles.iconCircle}>
-                    <FontAwesome5
-                      name={reg.nombre === 'Agua' ? 'tint' : 'utensils'}
-                      size={20}
-                      color={
-                        reg.nombre === 'Agua' ? COLORS.darkBlue : COLORS.gold
-                      }
-                    />
+          {registers?.length === 0 ? (
+            <Text style={styles.emptyText}>No hay alimentación registrada</Text>
+          ) : (
+            (showAll ? (registers ?? []) : (registers ?? []).slice(0, 2)).map(
+              (reg, index) => (
+                <View key={reg.id || index} style={styles.cardItem}>
+                  <View style={styles.cardLeft}>
+                    <View style={styles.iconCircle}>
+                      <FontAwesome5
+                        name={reg.nombre === 'Agua' ? 'tint' : 'utensils'}
+                        size={20}
+                        color={
+                          reg.nombre === 'Agua' ? COLORS.darkBlue : COLORS.gold
+                        }
+                      />
+                    </View>
+                    <View>
+                      <Text style={styles.cardTitle}>{reg.nombre}</Text>
+                      <Text style={styles.cardSubtitle}>{reg.detalles}</Text>
+                    </View>
                   </View>
-                  <View>
-                    <Text style={styles.cardTitle}>{reg.nombre}</Text>
-                    <Text style={styles.cardSubtitle}>{reg.detalles}</Text>
-                  </View>
+                  <Text style={styles.cardDate}>
+                    {formatDate(new Date(reg.visitDate))}
+                  </Text>
                 </View>
-                <Text style={styles.cardDate}>
-                  {formatDate(new Date(reg.visitDate))}
-                </Text>
-              </View>
-            );
-          })}
+              ),
+            )
+          )}
         </ScrollView>
 
         <TouchableOpacity onPress={() => setShowAll(!showAll)}>
@@ -444,5 +448,10 @@ const styles = StyleSheet.create({
   },
   scrollExpanded: {
     maxHeight: '80%',
+  },
+  emptyText: {
+    color: COLORS.labelText,
+    fontStyle: 'italic',
+    fontSize: 14,
   },
 });
