@@ -54,7 +54,7 @@ export default function PetsScreen() {
 
   useFocusEffect(
     useCallback(() => {
-      requestAllPets();
+      requestAllPets(false);
     }, []),
   );
 

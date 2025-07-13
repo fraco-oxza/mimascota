@@ -18,6 +18,7 @@ import {
 import React, { useEffect, useState } from 'react';
 import { PET_TYPES } from '@/constants/types';
 import { blobToDataUri, getPetImage } from '@/lib/api';
+import LoadingIndicator from '@/components/ui/LoadingIndicator';
 
 interface Props {
   name?: string;
@@ -39,13 +40,18 @@ export default function SelectPetButton({
   isActive,
 }: Props) {
   const [imageUri, setImageUri] = useState<string | undefined>(undefined);
+  const [isImageLoading, setIsImageLoading] = useState(true);
   const buttonSize = small ? 80 : 125;
   let petIcon;
 
   useEffect(() => {
     const loadImage = async () => {
+      setIsImageLoading(true);
+
       if (!imageUrl) {
         setImageUri(undefined);
+        setIsImageLoading(false);
+
         return;
       }
 
@@ -53,6 +59,8 @@ export default function SelectPetButton({
 
       if (response.error || response.data == null) {
         setImageUri(undefined);
+        setIsImageLoading(false);
+
         return;
       }
 
@@ -64,6 +72,8 @@ export default function SelectPetButton({
           console.log('Error converting blob to data URI:', conversionError);
         }
       }
+
+      setIsImageLoading(false);
     };
 
     loadImage();
@@ -145,9 +155,8 @@ export default function SelectPetButton({
     <View style={styles.container}>
       <View style={[styles.buttonContainer, { borderRadius: buttonSize }]}>
         <TouchableNativeFeedback disabled={!isPressable} onPress={onPress}>
-          {imageUri ? (
-            <Image
-              source={{ uri: imageUri }}
+          {imageUrl ? (
+            <View
               style={[
                 styles.image,
                 LIB.accentShadow,
@@ -159,8 +168,25 @@ export default function SelectPetButton({
                 isActive
                   ? { borderColor: COLORS.accent }
                   : { borderColor: COLORS.primary },
-              ]}
-            />
+              ]}>
+              {isImageLoading && <LoadingIndicator size={small ? 'small' : 'large'} />}
+              {!isImageLoading && (
+                <Image
+                  source={{ uri: imageUri }}
+                  style={[
+                    styles.image,
+                    {
+                      width: buttonSize,
+                      height: buttonSize,
+                      borderRadius: buttonSize,
+                    },
+                    isActive
+                      ? { borderColor: COLORS.accent }
+                      : { borderColor: COLORS.primary },
+                  ]}
+                />
+              )}
+            </View>
           ) : (
             <View
               style={[

@@ -14,9 +14,7 @@ export default function MyPetsContainer({ pets, isLoading = false }: Props) {
   const { selectedPet, setSelectedPet } = usePetContext();
 
   if (isLoading) {
-    return (
-      <LoadingTextIndicator text={'Cargando todas tus mascotas...'}/>
-    );
+    return <LoadingTextIndicator text={'Cargando todas tus mascotas...'} />;
   }
 
   const handlePetSelection = (pet: Pet) => {
