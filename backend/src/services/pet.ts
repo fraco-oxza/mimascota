@@ -132,12 +132,6 @@ export class MockPetService implements PetService {
     chipNumber: string,
     photoUrl: string
   ): Promise<number> {
-    for (const pet of this.pets.values()) {
-      if (pet.name === name && pet.chipNumber === chipNumber) {
-        throw new Error("Pet already exists");
-      }
-    }
-
     // Handle birthday conversion for mock service
     let birthdayDate: Date | null = null;
     if (birthday) {
