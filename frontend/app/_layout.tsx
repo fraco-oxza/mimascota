@@ -6,7 +6,7 @@ import 'react-native-reanimated';
 import { AuthContext } from '@/contexts/AuthContext';
 import { PetContext } from '@/contexts/PetContext';
 import { Pet } from '@/constants/types';
-import { deleteToken, getToken, saveToken, saveSelectedPetId, getSelectedPetId } from '@/lib/handleUserToken';
+import { deleteToken, getToken, saveToken, saveSelectedPetId, getSelectedPetId, deleteSelectedPetId } from '@/lib/handleUserToken';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
@@ -25,6 +25,8 @@ export default function RootLayout() {
       await saveToken(token);
     } else {
       await deleteToken();
+      await deleteSelectedPetId(); // Limpiar la mascota seleccionada cuando se cierra sesión
+      setSelectedPet(null); // Limpiar el estado local también
     }
 
     setUserToken(token);

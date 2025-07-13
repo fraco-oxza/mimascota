@@ -9,6 +9,7 @@ import InputField from '@/components/ui/InputField';
 import TextButton from '@/components/ui/TextButton';
 import ToggleButton from '@/components/ui/ToggleButton';
 import { useAuthContext } from '@/contexts/AuthContext';
+import { usePetContext } from '@/contexts/PetContext';
 import { useFocusEffect } from 'expo-router';
 import { getUserProfile, updateUserProfile } from '@/lib/api';
 import { ChangePasswordSchema, UpdateProfileSchema } from '@/constants/schemas';
@@ -25,6 +26,7 @@ export default function ProfileScreen() {
   const [userNewPassword, setUserNewPassword] = useState<string>('');
   const [userConfirmPassword, setUserConfirmPassword] = useState<string>('');
   const { token, setToken } = useAuthContext();
+  const { setSelectedPet } = usePetContext();
   const { message, isVisible, showMessage } = useFadingText(2000);
   const [emailErrorMsg, setEmailErrorMsg] = useState<string>('');
   const [nameErrorMsg, setNameErrorMsg] = useState<string>('');
@@ -152,7 +154,8 @@ export default function ProfileScreen() {
 
   const logOut = () => {
     setIsLogoutLoading(true);
-    setToken('');
+    setSelectedPet(null); // Limpiar la mascota seleccionada localmente
+    setToken(''); // Esto también limpiará el almacenamiento persistente a través del handler
     setIsLogoutLoading(false);
   };
 
