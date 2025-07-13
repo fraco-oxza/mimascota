@@ -55,7 +55,10 @@ export default function Filters({ onFiltersChange }: Props) {
   };
 
   return (
-    <ScrollView horizontal={true} style={styles.container}>
+    <ScrollView
+      horizontal={true}
+      showsHorizontalScrollIndicator={false}
+      style={styles.container}>
       {FILTERS.map(({ key, label }) => (
         <Filter
           key={key}

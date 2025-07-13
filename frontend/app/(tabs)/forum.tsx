@@ -1,5 +1,11 @@
 import DefaultLayout from '@/components/ui/DefaultLayout';
-import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import TextHeader from '@/components/ui/TextHeader';
 import React, { useCallback, useEffect, useState } from 'react';
 import { COLORS } from '@/constants/styles';
@@ -39,8 +45,8 @@ export default function Forum() {
           activeFilters[
             THREAD_TYPES[
               thread.threadType as unknown as keyof typeof THREAD_TYPES
-              ]
-            ],
+            ]
+          ],
       );
     }
 
@@ -154,12 +160,10 @@ export default function Forum() {
         />
       </View>
       <Filters onFiltersChange={updateFilters} />
-      <ScrollView showsVerticalScrollIndicator={true} style={{ marginTop: 16 }}>
-        {isLoading && (
-          <LoadingTextIndicator
-            text={'Cargando hilos...'}
-          />
-        )}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={{ marginTop: 16 }}>
+        {isLoading && <LoadingTextIndicator text={'Cargando hilos...'} />}
         {!isLoading && isEmpty && (
           <View>
             <Text style={styles.sadEmoji}>😟</Text>
@@ -177,7 +181,7 @@ export default function Forum() {
               tag={
                 THREAD_TYPES[
                   thread.threadType as unknown as keyof typeof THREAD_TYPES
-                  ] || thread.threadType
+                ] || thread.threadType
               }
               createdAt={timeFormat(thread.createdAt.toString())}
               author={thread.ownerName}
@@ -226,5 +230,5 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     color: COLORS.primaryDk,
     textAlign: 'center',
-  }
+  },
 });
