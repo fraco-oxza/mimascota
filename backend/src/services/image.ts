@@ -5,9 +5,13 @@ import { eq } from "drizzle-orm";
 import { v4 as uuidv4 } from "uuid";
 import sharp from "sharp";
 
-// Utility function to convert image to WebP format
+// Utility function to convert image to WebP format and resize to 128x128
 async function convertToWebP(imageBuffer: Buffer): Promise<Buffer> {
   return await sharp(imageBuffer)
+    .resize(128, 128, { 
+      fit: 'cover', // Crop to fill the entire 128x128 area
+      position: 'center' // Center the crop
+    })
     .webp({ quality: 85 }) // Good quality with compression
     .toBuffer();
 }
