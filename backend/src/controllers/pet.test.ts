@@ -117,7 +117,7 @@ describe("Pet related test", () => {
       .send({
         name: "",
         birthday: "2020-01-01",
-        type: "DOG",
+        petType: "DOG",
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
@@ -133,7 +133,7 @@ describe("Pet related test", () => {
     });
   });
 
-  it("Should fail when trying to create a pet with an existing name and chipNumber", async () => {
+  it("Should fail when trying to create a pet with an existing chipNumber", async () => {
     app.locals.petService = new MockPetService();
     app.locals.petService = new MockPetService();
     const MockAuthService = {
@@ -173,7 +173,7 @@ describe("Pet related test", () => {
       .send({
         name: "Firulais",
         birthday: "2020-01-01",
-        type: "DOG",
+        petType: "DOG",
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
@@ -184,9 +184,9 @@ describe("Pet related test", () => {
       .post("/api/v1/pet")
       .set("Authorization", `Bearer ${mockToken}`)
       .send({
-        name: "Firulais",
+        name: "HOLAAAA",
         birthday: "2020-01-01",
-        type: "DOG",
+        petType: "DOG",
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
@@ -251,7 +251,7 @@ describe("GET /api/v1/pets", () => {
       .send({
         name: "Firulais",
         birthday: "2020-01-01",
-        type: "DOG",
+        petType: "DOG",
         breed: "Labrador",
         weight: 20,
         chipNumber: "1234567890",
@@ -263,7 +263,7 @@ describe("GET /api/v1/pets", () => {
       .send({
         name: "Milo",
         birthday: "2021-02-15",
-        type: "CAT",
+        petType: "CAT",
         breed: "Siamese",
         weight: 2,
         chipNumber: "456",

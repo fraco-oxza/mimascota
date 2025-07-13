@@ -20,7 +20,6 @@ export const getThreadById = async (req: Request, res: Response): Promise<any> =
     }
     res.json(thread);
   } catch (error) {
-    console.error("Error fetching thread:", error);
     res.status(500).json({ error: "Failed to fetch thread" });
   }
 };
