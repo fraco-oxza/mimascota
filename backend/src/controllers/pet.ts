@@ -18,7 +18,6 @@ export async function createPet(
         .json({ error: "Unauthorized: User ID not found in token" });
       return;
     }
-
     if (!name || !petType) {
       response.status(400).json({ error: "Name and Type field are required" });
       return;
