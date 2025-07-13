@@ -1,9 +1,21 @@
 import DefaultLayout from '@/components/ui/DefaultLayout';
-import { Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
+import {
+  Pressable,
+  RefreshControl,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import React, { useCallback, useState } from 'react';
 import { COLORS, LIB, MISC } from '@/constants/styles';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { createThreadResponse, getThreadLikeStatus, getThreadResponses, likeThread, unlikeThread } from '@/lib/api';
+import {
+  createThreadResponse,
+  getThreadLikeStatus,
+  getThreadResponses,
+  likeThread,
+  unlikeThread,
+} from '@/lib/api';
 import { ThreadResponse } from '@/constants/types';
 import { useAuthContext } from '@/contexts/AuthContext';
 import InputField from '@/components/ui/InputField';
@@ -78,7 +90,10 @@ export default function ThreadDetail() {
     if (!threadId) return;
 
     try {
-      const { data, error, statusCode } = await getThreadResponses(token, threadId);
+      const { data, error, statusCode } = await getThreadResponses(
+        token,
+        threadId,
+      );
       if (statusCode === 401 || statusCode === 403) {
         setToken('');
         return;
@@ -88,7 +103,12 @@ export default function ThreadDetail() {
         return;
       }
 
-      setResponses(data.sort((a: ThreadResponse, b: ThreadResponse) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()));
+      setResponses(
+        data.sort(
+          (a: ThreadResponse, b: ThreadResponse) =>
+            new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
+        ),
+      );
     } catch (error) {
       showMessage('Error de conexión');
     }
@@ -132,7 +152,11 @@ export default function ThreadDetail() {
 
     setIsLoading(true);
     try {
-      const { data, error, statusCode } = await createThreadResponse(token, threadId, newComment.trim());
+      const { data, error, statusCode } = await createThreadResponse(
+        token,
+        threadId,
+        newComment.trim(),
+      );
 
       if (statusCode === 401 || statusCode === 403) {
         setToken('');
@@ -202,18 +226,19 @@ export default function ThreadDetail() {
         <Text style={styles.threadDescription}>{description}</Text>
 
         <View style={styles.threadMeta}>
-          <Text style={styles.metaText}>
-            👤 {author} 🕗 {timeFormat(createdAt || '')}
-          </Text>
+          <View style={{ flexDirection: 'row', gap: 12 }}>
+            <Text style={styles.metaText}>👤 {author}</Text>
+            <Text style={styles.metaText}>
+              🕗 {timeFormat(createdAt || '')}
+            </Text>
+          </View>
           <View style={styles.likeContainer}>
             <Pressable style={styles.likeButton} onPress={handleLikeThread}>
               <Text style={[styles.likeText, isLiked && styles.likedText]}>
                 {isLiked ? '❤️' : '🤍'} {currentLikes}
               </Text>
             </Pressable>
-            <Text style={styles.metaText}>
-              💬 {responses.length}
-            </Text>
+            <Text style={styles.metaText}>💬 {responses.length}</Text>
           </View>
         </View>
       </View>
@@ -223,7 +248,9 @@ export default function ThreadDetail() {
 
       {/* Comments Section */}
       <View style={styles.commentsSection}>
-        <Text style={styles.sectionTitle}>Comentarios ({responses.length})</Text>
+        <Text style={styles.sectionTitle}>
+          Comentarios ({responses.length})
+        </Text>
 
         {responses.length === 0 ? (
           <View style={styles.noCommentsContainer}>
@@ -232,7 +259,7 @@ export default function ThreadDetail() {
             </Text>
           </View>
         ) : (
-          responses.map((response) => (
+          responses.map(response => (
             <Comment
               key={response.id}
               response={response}
@@ -256,8 +283,9 @@ export default function ThreadDetail() {
         </View>
         <TextButton
           text={isLoading ? 'Enviando...' : 'Comentar'}
-          onPress={(!newComment.trim() || isLoading) ? () => {
-          } : handleCreateResponse}
+          onPress={
+            !newComment.trim() || isLoading ? () => {} : handleCreateResponse
+          }
           variant="primary"
           disabled={!newComment.trim() || isLoading}
           isLoading={isLoading}
@@ -308,7 +336,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   metaText: {
-    fontSize: 12,
+    fontSize: 14,
     color: COLORS.gray,
   },
   likeContainer: {
@@ -320,7 +348,7 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   likeText: {
-    fontSize: 12,
+    fontSize: 14,
     color: COLORS.gray,
   },
   likedText: {

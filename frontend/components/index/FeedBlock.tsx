@@ -115,7 +115,7 @@ export default function FeedBlock() {
                     <FontAwesome5
                       name={reg.nombre === 'Agua' ? 'tint' : 'utensils'}
                       size={20}
-                      color={reg.nombre === 'Agua' ? COLORS.showerText : COLORS.foodText}
+                      color={reg.nombre === 'Agua' ? COLORS.darkBlue : COLORS.gold}
                     />
                   </View>
                   <View>
@@ -287,7 +287,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: MISC.largeFontSize,
     fontWeight: 'bold',
-    color: COLORS.foodText,
+    color: COLORS.gold,
     flex: 1,
   },
   modalBody: {
@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
     fontSize: MISC.smallFontSize,
     fontWeight: '600',
     marginBottom: 8,
-    color: COLORS.foodText,
+    color: COLORS.gold,
   },
   textInput: {
     borderWidth: 1,
@@ -344,7 +344,7 @@ const styles = StyleSheet.create({
   },
   addButton: {
     flex: 1,
-    backgroundColor: COLORS.foodText,
+    backgroundColor: COLORS.gold,
     padding: 14,
     borderRadius: MISC.borderInnerRadius,
     alignItems: 'center',
@@ -367,15 +367,15 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderWidth: 1,
     borderRadius: MISC.borderInnerRadius,
-    borderColor: COLORS.foodText,
+    borderColor: COLORS.gold,
     alignItems: 'center',
   },
   typeButtonSelected: {
-    backgroundColor: COLORS.foodText,
+    backgroundColor: COLORS.gold,
   },
   typeButtonText: {
     fontSize: MISC.smallFontSize,
-    color: COLORS.foodText,
+    color: COLORS.gold,
     fontWeight: '500',
   },
   typeButtonTextSelected: {

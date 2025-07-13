@@ -14,7 +14,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { COLORS, LIB, MISC } from '@/constants/styles';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { usePetContext } from '@/contexts/PetContext';
-import { getRegisters, addRegister} from '@/lib/api';
+import { getRegisters, addRegister } from '@/lib/api';
 import { PetRegisterResponse } from '@/constants/types';
 import { FontAwesome5 } from '@expo/vector-icons';
 
@@ -46,7 +46,9 @@ export default function EventsBlock() {
           return eventDate.getTime() >= today.getTime();
         })
         .sort((a, b) => {
-          return new Date(a.visitDate).getTime() - new Date(b.visitDate).getTime();
+          return (
+            new Date(a.visitDate).getTime() - new Date(b.visitDate).getTime()
+          );
         });
       setEvents(filteredEvents);
     }
@@ -93,13 +95,19 @@ export default function EventsBlock() {
         title.trim(),
         'evento',
         selectedDate.toISOString(),
-        description.trim()
+        description.trim(),
       );
       if (error) {
         Alert.alert('Error', 'No se pudo agregar el evento');
       } else {
         Alert.alert('Éxito', 'Evento agregado con éxito', [
-          { text: 'OK', onPress: () => { closeModal(); fetchEvents(); } },
+          {
+            text: 'OK',
+            onPress: () => {
+              closeModal();
+              fetchEvents();
+            },
+          },
         ]);
       }
     } catch (err) {
@@ -112,154 +120,198 @@ export default function EventsBlock() {
   const getIcon = (type: string) => {
     switch (type.toLowerCase()) {
       case 'baño':
-        return <FontAwesome5 name="shower" size={MISC.largeIconSize} color={COLORS.showerText}/>;
+        return (
+          <FontAwesome5
+            name="shower"
+            size={MISC.largeIconSize}
+            color={COLORS.lightBlue}
+          />
+        );
       case 'paseo':
-        return <FontAwesome5 name="tree" size={MISC.largeIconSize} color={COLORS.rideText} />;
+        return (
+          <FontAwesome5
+            name="tree"
+            size={MISC.largeIconSize}
+            color={COLORS.darkGreen}
+          />
+        );
       case 'salud':
-        return <FontAwesome5 name="heartbeat" size={MISC.largeIconSize} color={COLORS.healthText} />;
+        return (
+          <FontAwesome5
+            name="heartbeat"
+            size={MISC.largeIconSize}
+            color={COLORS.darkRed}
+          />
+        );
       default:
-        return <Ionicons name="time-outline" size={MISC.largeIconSize} color={COLORS.eventText} />;
+        return (
+          <Ionicons
+            name="time-outline"
+            size={MISC.largeIconSize}
+            color={COLORS.mediumPurple}
+          />
+        );
     }
-    };
+  };
 
-const formatDate = (date: Date) => {
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const tomorrow = new Date(today);
-  tomorrow.setDate(tomorrow.getDate() + 1);
+  const formatDate = (date: Date) => {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
 
-  const inputDate = new Date(date);
-  const inputDateOnly = new Date(inputDate.getFullYear(), inputDate.getMonth(), inputDate.getDate());
+    const inputDate = new Date(date);
+    const inputDateOnly = new Date(
+      inputDate.getFullYear(),
+      inputDate.getMonth(),
+      inputDate.getDate(),
+    );
 
-  if (inputDateOnly.getTime() === today.getTime()) {
-    return 'Hoy';
-  } else if (inputDateOnly.getTime() === tomorrow.getTime()) {
-    return 'Mañana';
-  } else {
-    return inputDate.toLocaleDateString('es-ES', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    });
-  }
-};
+    if (inputDateOnly.getTime() === today.getTime()) {
+      return 'Hoy';
+    } else if (inputDateOnly.getTime() === tomorrow.getTime()) {
+      return 'Mañana';
+    } else {
+      return inputDate.toLocaleDateString('es-ES', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+      });
+    }
+  };
 
+  const displayedEvents = showAll ? events : events.slice(0, 2);
 
-const displayedEvents = showAll ? events : events.slice(0, 2);
+  return (
+    <>
+      <View style={[styles.card, LIB.shadow]}>
+        <View style={styles.header}>
+          <Text style={styles.title}>Próximos eventos</Text>
+          <TouchableOpacity style={styles.plusButton} onPress={openModal}>
+            <Ionicons
+              name="add"
+              size={MISC.smallIconSize}
+              color={COLORS.mediumPurple}
+            />
+          </TouchableOpacity>
+        </View>
 
-return (
-  <>
-    <View style={[styles.card, LIB.shadow]}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Próximos eventos</Text>
-        <TouchableOpacity style={styles.plusButton} onPress={openModal}>
-          <Ionicons name="add" size={MISC.smallIconSize} color={COLORS.mediumPurple} />
+        <ScrollView
+          style={showAll ? styles.scrollExpanded : styles.scrollCompact}>
+          {displayedEvents.length > 0 ? (
+            displayedEvents.map(event => (
+              <View key={event.id}>
+                <TouchableOpacity
+                  key={event.id}
+                  style={styles.eventItem}
+                  onPress={() =>
+                    Alert.alert(
+                      event.nombre,
+                      event.detalles || 'Sin descripción',
+                    )
+                  }>
+                  <View style={styles.iconLeft}>{getIcon(event.tipo)}</View>
+                  <View style={styles.eventTextContainer}>
+                    <Text style={styles.eventTitle}>{event.nombre}</Text>
+                    <Text style={styles.eventDate}>
+                      {formatDate(new Date(event.visitDate))}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+              </View>
+            ))
+          ) : (
+            <Text style={styles.placeholder}>No hay eventos registrados.</Text>
+          )}
+        </ScrollView>
+
+        <TouchableOpacity onPress={() => setShowAll(!showAll)}>
+          <Text style={styles.linkText}>
+            {showAll ? 'Ver menos' : 'Ver todos'}
+          </Text>
         </TouchableOpacity>
       </View>
 
-      <ScrollView style={showAll ? styles.scrollExpanded : styles.scrollCompact}>
-        {displayedEvents.length > 0 ? (
-          displayedEvents.map(event => (
-            <View key={event.id} >
-              <TouchableOpacity
-                key={event.id}
-                style={styles.eventItem}
-                onPress={() =>
-                  Alert.alert(event.nombre, event.detalles || 'Sin descripción')
-                }
-              >
-              <View style={styles.iconLeft}>
-                {getIcon(event.tipo)}
-              </View>
-              <View style={styles.eventTextContainer}>
-                <Text style={styles.eventTitle}>{event.nombre}</Text>
-                <Text style={styles.eventDate}>{formatDate(new Date(event.visitDate))}</Text>
-              </View>
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={closeModal}>
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Registrar Evento</Text>
+              <TouchableOpacity onPress={closeModal}>
+                <Ionicons name="close" size={24} color={COLORS.gray} />
               </TouchableOpacity>
             </View>
-          ))
-        ) : (
-          <Text style={styles.placeholder}>No hay eventos registrados.</Text>
-        )}
-      </ScrollView>
 
-      <TouchableOpacity onPress={() => setShowAll(!showAll)}>
-        <Text style={styles.linkText}>{showAll ? 'Ver menos' : 'Ver todos'}</Text>
-      </TouchableOpacity>
-    </View>
-
-    <Modal
-      animationType="slide"
-      transparent={true}
-      visible={modalVisible}
-      onRequestClose={closeModal}
-    >
-      <View style={styles.modalOverlay}>
-        <View style={styles.modalContent}>
-          <View style={styles.modalHeader}>
-            <Text style={styles.modalTitle}>Registrar Evento</Text>
-            <TouchableOpacity onPress={closeModal}>
-              <Ionicons name="close" size={24} color={COLORS.gray} />
-            </TouchableOpacity>
-          </View>
-
-          <View style={styles.modalBody}>
-            <Text style={styles.inputLabel}>Título</Text>
-            <TextInput
-              style={styles.textInput}
-              placeholder="Ej: Entrenamiento de obediencia"
-              value={title}
-              onChangeText={setTitle}
-            />
-            <Text style={styles.inputLabel}>Descripción</Text>
-            <TextInput
-              style={styles.textInput}
-              placeholder="Ej: Sesión de refuerzo con entrenador"
-              value={description}
-              onChangeText={setDescription}
-              multiline
-            />
-            <Text style={styles.inputLabel}>Fecha</Text>
-            <TouchableOpacity style={styles.dateButton} onPress={() => setShowDatePicker(true)}>
-              <Text style={styles.dateButtonText}>{formatDate(selectedDate)}</Text>
-              <Ionicons name="calendar-outline" size={20} color={COLORS.gray} />
-            </TouchableOpacity>
-
-            {showDatePicker && (
-              <DateTimePicker
-                value={selectedDate}
-                mode="date"
-                display="default"
-                onChange={handleDateChange}
-                minimumDate={new Date()}
+            <View style={styles.modalBody}>
+              <Text style={styles.inputLabel}>Título</Text>
+              <TextInput
+                style={styles.textInput}
+                placeholder="Ej: Entrenamiento de obediencia"
+                value={title}
+                onChangeText={setTitle}
               />
-            )}
-          </View>
+              <Text style={styles.inputLabel}>Descripción</Text>
+              <TextInput
+                style={styles.textInput}
+                placeholder="Ej: Sesión de refuerzo con entrenador"
+                value={description}
+                onChangeText={setDescription}
+                multiline
+              />
+              <Text style={styles.inputLabel}>Fecha</Text>
+              <TouchableOpacity
+                style={styles.dateButton}
+                onPress={() => setShowDatePicker(true)}>
+                <Text style={styles.dateButtonText}>
+                  {formatDate(selectedDate)}
+                </Text>
+                <Ionicons
+                  name="calendar-outline"
+                  size={20}
+                  color={COLORS.gray}
+                />
+              </TouchableOpacity>
 
-          <View style={styles.modalFooter}>
-            <TouchableOpacity style={styles.cancelButton} onPress={closeModal}>
-              <Text style={styles.cancelButtonText}>Cancelar</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.addButton, loading && styles.addButtonDisabled]}
-              onPress={handleAddEvent}
-              disabled={loading}
-            >
-              <Text style={styles.addButtonText}>
-                {loading ? 'Guardando...' : 'Agregar'}
-              </Text>
-            </TouchableOpacity>
+              {showDatePicker && (
+                <DateTimePicker
+                  value={selectedDate}
+                  mode="date"
+                  display="default"
+                  onChange={handleDateChange}
+                  minimumDate={new Date()}
+                />
+              )}
+            </View>
+
+            <View style={styles.modalFooter}>
+              <TouchableOpacity
+                style={styles.cancelButton}
+                onPress={closeModal}>
+                <Text style={styles.cancelButtonText}>Cancelar</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.addButton, loading && styles.addButtonDisabled]}
+                onPress={handleAddEvent}
+                disabled={loading}>
+                <Text style={styles.addButtonText}>
+                  {loading ? 'Guardando...' : 'Agregar'}
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
-      </View>
-    </Modal>
-  </>
-);
+      </Modal>
+    </>
+  );
 }
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: COLORS.eventContainer,
+    backgroundColor: COLORS.lighterPink,
     padding: 16,
     borderRadius: MISC.borderRadius,
   },
@@ -281,8 +333,7 @@ const styles = StyleSheet.create({
   scrollCompact: {
     maxHeight: 200,
   },
-  scrollExpanded: {
-  },
+  scrollExpanded: {},
   eventItem: {
     flexDirection: 'row',
     alignItems: 'center',

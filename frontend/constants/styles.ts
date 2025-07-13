@@ -22,6 +22,7 @@ export const COLORS = {
   transparent: 'transparent',
   gold: '#af8a4b',
   mediumPurple: '#A052B0',
+  lighterPink : '#F2D9F1',
   lightPink: '#F8D2D2',
   darkRed: '#941515',
   lightBlue: '#D2EBFB',
