@@ -153,7 +153,7 @@ return (
       <View style={styles.header}>
         <Text style={styles.title}>Próximos eventos</Text>
         <TouchableOpacity style={styles.plusButton} onPress={openModal}>
-          <Ionicons name="add" size={MISC.smallIconSize} color={COLORS.eventText} />
+          <Ionicons name="add" size={MISC.smallIconSize} color={COLORS.mediumPurple} />
         </TouchableOpacity>
       </View>
 
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    color: COLORS.eventText,
+    color: COLORS.mediumPurple,
     fontWeight: 'bold',
     fontSize: MISC.midFontSize,
   },
@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
     fontStyle: 'italic',
   },
   linkText: {
-    color: COLORS.eventText,
+    color: COLORS.mediumPurple,
     fontSize: MISC.minimumFontSize,
     textAlign: 'center',
     textDecorationLine: 'underline',
@@ -339,7 +339,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: MISC.largeFontSize,
     fontWeight: 'bold',
-    color: COLORS.eventText,
+    color: COLORS.mediumPurple,
   },
   modalBody: {
     padding: 10,
@@ -347,7 +347,7 @@ const styles = StyleSheet.create({
   inputLabel: {
     fontSize: MISC.smallFontSize,
     fontWeight: '600',
-    color: COLORS.eventText,
+    color: COLORS.mediumPurple,
   },
   textInput: {
     borderWidth: 1,
@@ -392,7 +392,7 @@ const styles = StyleSheet.create({
   },
   addButton: {
     flex: 1,
-    backgroundColor: COLORS.eventText,
+    backgroundColor: COLORS.mediumPurple,
     padding: 14,
     borderRadius: MISC.borderInnerRadius,
     alignItems: 'center',

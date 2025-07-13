@@ -18,21 +18,21 @@ interface Props {
 }
 
 const TAG_COLORS: Record<string, string> = {
-  Ayuda: '#ffe6ee',
-  Adopcion: '#e6ffe6',
-  Salud: '#ffe6e6',
-  General: '#e6e6ff',
-  Perdidos: '#fff0cc',
-  Entrenamiento: '#f0f8ff',
+  Ayuda: COLORS.helpFntClr,
+  Adopcion: COLORS.adoptionFntClr,
+  Salud: COLORS.healthFntClr,
+  General: COLORS.generalFntClr,
+  Perdidos: COLORS.lostFntClr,
+  Entrenamiento: COLORS.trainingFntClr,
 };
 
 const TAG_TEXT_COLORS: Record<string, string> = {
-  Ayuda: '#d63384',
-  Adopcion: '#28a745',
-  Salud: '#dc3545',
-  General: '#6c63ff',
-  Perdidos: '#e69500',
-  Entrenamiento: '#007bff',
+  Ayuda: COLORS.helpTagClr,
+  Adopcion: COLORS.adoptionTagClr,
+  Salud: COLORS.healthTagClr,
+  General: COLORS.generalTagClr,
+  Perdidos: COLORS.lostTagClr,
+  Entrenamiento: COLORS.trainingTagClr,
 };
 
 export default function Thread({
@@ -123,9 +123,8 @@ export default function Thread({
       </Text>
 
       <View style={styles.meta}>
-        <Text style={styles.metaText}>
-          👤 {author} 🕗 {createdAt}
-        </Text>
+        <Text style={styles.metaText}>👤 {author}</Text>
+        <Text style={styles.metaText}>🕗 {createdAt}</Text>
       </View>
 
       <View style={styles.stats}>
@@ -169,8 +168,9 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   meta: {
-    flexDirection: 'column',
+    flexDirection: 'row',
     marginBottom: 8,
+    gap: 12,
   },
   metaText: {
     fontSize: 12,
@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   stat: {
-    fontSize: 12,
+    fontSize: 14,
     color: COLORS.gray,
   },
 });
