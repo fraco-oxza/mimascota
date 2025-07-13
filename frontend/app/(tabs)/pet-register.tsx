@@ -39,6 +39,7 @@ export default function PetRegisterScreen() {
   const [petBirthdateError, setPetBirthdateError] = useState<string>('');
   const { token, setToken } = useAuthContext();
   const { message, isVisible, showMessage } = useFadingText(2500);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -88,6 +89,7 @@ export default function PetRegisterScreen() {
 
   const handleSecondStep = async () => {
     cleanAllErrors();
+    setIsLoading(true);
 
     const validateFields = SecondStepPetRegisterSchema.safeParse({
       microchip: petChipNum,
@@ -102,6 +104,7 @@ export default function PetRegisterScreen() {
       if (errors.weight) setPetWeightError(errors.weight[0]);
       if (errors.birthdate) setPetBirthdateError(errors.birthdate[0]);
 
+      setIsLoading(false);
       return;
     }
 
@@ -120,7 +123,10 @@ export default function PetRegisterScreen() {
 
       const response = await uploadPetImage(token, formData);
 
-      if (response.error || !response.data?.success) return;
+      if (response.error || !response.data?.success) {
+        setIsLoading(false);
+        return;
+      }
 
       imageUUId = response.data?.imageId;
     }
@@ -140,15 +146,18 @@ export default function PetRegisterScreen() {
 
     if (statusCode === 401 || statusCode === 403) {
       setToken('');
+      setIsLoading(false);
       return;
     }
 
     if (error || data === null) {
       showMessage(error);
+      setIsLoading(false);
       return;
     }
 
     router.replace('/');
+    setIsLoading(false);
   };
 
   const goBackFirstStep = () => {
@@ -218,8 +227,10 @@ export default function PetRegisterScreen() {
 
             <TextButton
               onPress={handleSecondStep}
-              text={'Añadir mascota'}
+              text={isLoading ? 'Añadiendo mascota...' : 'Añadir mascota'}
               variant={'primary'}
+              disabled={isLoading}
+              isLoading={isLoading}
             />
             <TextButton
               onPress={goBackFirstStep}
@@ -265,8 +276,8 @@ const styles = StyleSheet.create({
     zIndex: 3,
   },
   form: {
-    marginTop: 50,
     alignItems: 'center',
+    justifyContent: 'center',
     gap: 20,
   },
 });

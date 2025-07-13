@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import TextButton from '@/components/ui/TextButton';
-import React from 'react';
+import { useState } from 'react';
 import SelectPetButton from '@/components/pets/SelectPetButton';
 import { deletePetWithID } from '@/lib/api';
 import { usePetContext } from '@/contexts/PetContext';
@@ -10,28 +10,35 @@ import FadingText from '@/components/ui/FadingText';
 
 interface Props {
   imageUrl: string | undefined;
+  updatePetList: () => Promise<void>;
 }
 
-export default function SelectedPet({ imageUrl }: Props) {
+export default function SelectedPet({ imageUrl, updatePetList }: Props) {
   const { selectedPet, setSelectedPet } = usePetContext();
   const { token } = useAuthContext();
   const { message, isVisible, showMessage } = useFadingText(2000);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const handleDeletePet = async () => {
     const petId = selectedPet?.id;
 
     if (!petId) return;
 
+    setIsLoading(true);
+
     const { error } = await deletePetWithID(petId, token);
 
     if (error) {
       showMessage('No se pudo borrar tu mascota');
+      setIsLoading(false);
       return;
     }
 
     setSelectedPet(null);
+    await updatePetList();
 
     showMessage('Mascota borrada correctamente');
+    setIsLoading(false);
   };
 
   return (
@@ -47,8 +54,10 @@ export default function SelectedPet({ imageUrl }: Props) {
 
       <TextButton
         onPress={handleDeletePet}
-        text={'Quitar mascota'}
+        text={isLoading ? 'Quitando mascota...' : 'Quitar mascota'}
         variant={'secondary'}
+        disabled={!selectedPet || isLoading}
+        isLoading={isLoading}
       />
     </View>
   );

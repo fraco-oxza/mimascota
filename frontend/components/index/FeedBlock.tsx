@@ -23,6 +23,8 @@ export default function FeedBlock() {
 
   const fetchRegisters = async () => {
     if (!selectedPet?.id) return;
+    setRegisters([]);
+
     try {
       const response = await getRegisters(token, selectedPet.id.toString());
       if (!response.error && response.data) {

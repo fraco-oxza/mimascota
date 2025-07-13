@@ -1,15 +1,33 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import SelectPetButton from '@/components/pets/SelectPetButton';
 import React from 'react';
 import { Pet } from '@/constants/types';
 import { usePetContext } from '@/contexts/PetContext';
+import LoadingIndicator from '@/components/ui/LoadingIndicator';
+import { COLORS, MISC } from '@/constants/styles';
 
 interface Props {
   pets: Pet[] | null;
+  isLoading?: boolean;
 }
 
-export default function MyPetsContainer({ pets }: Props) {
+export default function MyPetsContainer({ pets, isLoading = false }: Props) {
   const { selectedPet, setSelectedPet } = usePetContext();
+
+  if (isLoading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <LoadingIndicator color={COLORS.accent} size={'large'} />
+        <Text style={styles.loadingText}>Cargando todas tus mascotas...</Text>
+      </View>
+    );
+  }
+
+  const handlePetSelection = (pet: Pet) => {
+    if (pet.id === selectedPet?.id) return;
+
+    setSelectedPet(pet);
+  };
 
   return (
     <View style={styles.myPetsContainer}>
@@ -22,7 +40,7 @@ export default function MyPetsContainer({ pets }: Props) {
           key={pet.id}
           small={true}
           isActive={pet.id === selectedPet?.id}
-          onPress={() => setSelectedPet(pet)}
+          onPress={() => handlePetSelection(pet)}
         />
       ))}
     </View>
@@ -33,10 +51,21 @@ const styles = StyleSheet.create({
   myPetsContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    justifyContent: 'space-between',
+    justifyContent: 'space-evenly',
     alignItems: 'center',
     gap: 10,
     paddingVertical: 10,
-    paddingHorizontal: 15,
+    paddingHorizontal: 8,
+  },
+  loadingContainer: {
+    padding: 10,
+    alignItems: 'center',
+    display: 'flex',
+    justifyContent: 'center',
+    gap: 10,
+  },
+  loadingText: {
+    fontSize: MISC.midFontSize,
+    color: COLORS.gray,
   },
 });

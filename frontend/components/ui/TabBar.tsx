@@ -1,6 +1,7 @@
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import { COLORS, MISC } from '@/constants/styles';
 import IconButton from '@/components/ui/IconButton';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type TabBarProps = {
   state: any;
@@ -8,8 +9,15 @@ type TabBarProps = {
 };
 
 export default function TabBar({ state, navigation }: TabBarProps) {
+  const insets = useSafeAreaInsets();
+  const TAB_BAR_HORIZONTAL_PADDING = insets.left + insets.right;
+
   return (
-    <View style={styles.tabBar}>
+    <View
+      style={[
+        styles.tabBar,
+        { paddingHorizontal: TAB_BAR_HORIZONTAL_PADDING },
+      ]}>
       {['profile', 'index', 'pets', 'forum'].map(routeName => {
         const routeIndex = state.routes.findIndex(
           (route: { name: string }) => route.name === routeName,

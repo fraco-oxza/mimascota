@@ -1,8 +1,8 @@
 import DefaultLayout from '@/components/ui/DefaultLayout';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import TextHeader from '@/components/ui/TextHeader';
 import React, { useCallback, useEffect, useState } from 'react';
-import { COLORS, LIB, MISC } from '@/constants/styles';
+import { COLORS } from '@/constants/styles';
 import IconTextButton from '@/components/ui/IconTextButton';
 import SearchBar from '@/components/ui/SearchBar';
 import Thread from '@/components/forum/Thread';
@@ -15,14 +15,46 @@ import { useAuthContext } from '@/contexts/AuthContext';
 export default function Forum() {
   const { token, setToken } = useAuthContext();
   const [search, setSearch] = useState<string>('');
+  const [allThreads, setAllThreads] = useState<TypeThread[]>([]);
   const [threads, setThreads] = useState<TypeThread[]>([]);
+  const [activeFilters, setActiveFilters] = useState<Record<string, boolean>>({
+    Everything: true,
+  });
 
   const goToCreateNewThread = () => {
     router.replace('/new-thread');
   };
-  const updateFilters = (filters: Record<string, boolean>) => {
-    console.log(filters);
-  };
+
+  useEffect(() => {
+    let filtered = [...allThreads];
+
+    // Filtrar por tipo de hilo si no está 'Everything'
+    if (!activeFilters['Everything']) {
+      filtered = filtered.filter(
+        thread =>
+          activeFilters[
+            THREAD_TYPES[
+              thread.threadType as unknown as keyof typeof THREAD_TYPES
+            ]
+          ],
+      );
+    }
+
+    // Aplicar filtro de búsqueda
+    if (search.trim() !== '') {
+      filtered = filtered.filter(
+        thread =>
+          thread.title.toLowerCase().includes(search.toLowerCase()) ||
+          thread.description.toLowerCase().includes(search.toLowerCase()),
+      );
+    }
+
+    setThreads(filtered);
+  }, [allThreads, activeFilters, search]);
+
+  const updateFilters = useCallback((filters: Record<string, boolean>) => {
+    setActiveFilters(filters);
+  }, []);
 
   useFocusEffect(
     useCallback(() => {
@@ -42,7 +74,7 @@ export default function Forum() {
       return;
     }
 
-    setThreads(
+    setAllThreads(
       data.sort(
         (a, b) =>
           new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
@@ -103,14 +135,13 @@ export default function Forum() {
             description={thread.description}
             tag={
               THREAD_TYPES[
-              thread.threadType as unknown as keyof typeof THREAD_TYPES
+                thread.threadType as unknown as keyof typeof THREAD_TYPES
               ] || thread.threadType
             }
             createdAt={timeFormat(thread.createdAt.toString())}
             author={`Usuario #${thread.ownerId}`}
             likes={thread.likeCount}
-            replies={0}
-            liked={false}
+            replies={thread.threadCountResponses}
             onPress={() => {
               (router as any).navigate({
                 pathname: '/thread-detail',
@@ -118,16 +149,16 @@ export default function Forum() {
                   threadId: thread.id,
                   title: thread.title,
                   description: thread.description,
-                  tag: THREAD_TYPES[
-                    thread.threadType as unknown as keyof typeof THREAD_TYPES
-                  ] || thread.threadType,
+                  tag:
+                    THREAD_TYPES[
+                      thread.threadType as unknown as keyof typeof THREAD_TYPES
+                    ] || thread.threadType,
                   author: `Usuario #${thread.ownerId}`,
                   createdAt: thread.createdAt.toString(),
                   likes: thread.likeCount.toString(),
-                }
+                },
               });
             }}
-            onLike={() => console.log('Like en hilo', thread.id)}
             threadId={thread.id}
           />
         ))}
@@ -141,7 +172,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 20,
+    marginBottom: 12,
   },
   headerText: {
     justifyContent: 'center',

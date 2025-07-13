@@ -1,5 +1,5 @@
 import DefaultLayout from '@/components/ui/DefaultLayout';
-import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import React, { useCallback, useState } from 'react';
 import { COLORS, LIB, MISC } from '@/constants/styles';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -177,96 +177,92 @@ export default function ThreadDetail() {
   };
 
   return (
-    <DefaultLayout>
-      <ScrollView
-        style={styles.container}
-        refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-        }
-      >
-        <RouteHeader text={'Volver al Foro'} />
-        {/* Thread Header */}
-        <View style={[styles.threadContainer, LIB.shadow]}>
-          <View
+    <DefaultLayout
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+      }>
+      <RouteHeader text={'Volver al Foro'} />
+      {/* Thread Header */}
+      <View style={[styles.threadContainer, LIB.shadow]}>
+        <View
+          style={[
+            styles.tagContainer,
+            { backgroundColor: TAG_COLORS[tag || ''] || COLORS.baseDk },
+          ]}>
+          <Text
             style={[
-              styles.tagContainer,
-              { backgroundColor: TAG_COLORS[tag || ''] || COLORS.baseDk },
+              styles.tagText,
+              { color: TAG_TEXT_COLORS[tag || ''] || COLORS.gray },
             ]}>
-            <Text
-              style={[
-                styles.tagText,
-                { color: TAG_TEXT_COLORS[tag || ''] || COLORS.gray },
-              ]}>
-              {tag}
-            </Text>
-          </View>
+            {tag}
+          </Text>
+        </View>
 
-          <Text style={styles.threadTitle}>{title}</Text>
-          <Text style={styles.threadDescription}>{description}</Text>
+        <Text style={styles.threadTitle}>{title}</Text>
+        <Text style={styles.threadDescription}>{description}</Text>
 
-          <View style={styles.threadMeta}>
+        <View style={styles.threadMeta}>
+          <Text style={styles.metaText}>
+            👤 {author} 🕗 {timeFormat(createdAt || '')}
+          </Text>
+          <View style={styles.likeContainer}>
+            <Pressable style={styles.likeButton} onPress={handleLikeThread}>
+              <Text style={[styles.likeText, isLiked && styles.likedText]}>
+                {isLiked ? '❤️' : '🤍'} {currentLikes}
+              </Text>
+            </Pressable>
             <Text style={styles.metaText}>
-              👤 {author} 🕗 {timeFormat(createdAt || '')}
+              💬 {responses.length}
             </Text>
-            <View style={styles.likeContainer}>
-              <Pressable style={styles.likeButton} onPress={handleLikeThread}>
-                <Text style={[styles.likeText, isLiked && styles.likedText]}>
-                  {isLiked ? '❤️' : '🤍'} {currentLikes}
-                </Text>
-              </Pressable>
-              <Text style={styles.metaText}>
-                💬 {responses.length}
-              </Text>
-            </View>
           </View>
         </View>
+      </View>
 
-        {/* Separator */}
-        <View style={styles.separator} />
+      {/* Separator */}
+      <View style={styles.separator} />
 
-        {/* Comments Section */}
-        <View style={styles.commentsSection}>
-          <Text style={styles.sectionTitle}>Comentarios ({responses.length})</Text>
+      {/* Comments Section */}
+      <View style={styles.commentsSection}>
+        <Text style={styles.sectionTitle}>Comentarios ({responses.length})</Text>
 
-          {responses.length === 0 ? (
-            <View style={styles.noCommentsContainer}>
-              <Text style={styles.noCommentsText}>
-                No hay comentarios aún. ¡Sé el primero en comentar!
-              </Text>
-            </View>
-          ) : (
-            responses.map((response) => (
-              <Comment
-                key={response.id}
-                response={response}
-                timeFormat={timeFormat}
-              />
-            ))
-          )}
-        </View>
-
-        {/* New Comment Form */}
-        <View style={[styles.newCommentContainer, LIB.shadow]}>
-          <Text style={styles.newCommentTitle}>Agregar Comentario</Text>
-          <View style={styles.inputContainer}>
-            <InputField
-              label=""
-              placeholder="Escribe tu comentario..."
-              value={newComment}
-              setValue={setNewComment}
-              large={true}
+        {responses.length === 0 ? (
+          <View style={styles.noCommentsContainer}>
+            <Text style={styles.noCommentsText}>
+              No hay comentarios aún. ¡Sé el primero en comentar!
+            </Text>
+          </View>
+        ) : (
+          responses.map((response) => (
+            <Comment
+              key={response.id}
+              response={response}
+              timeFormat={timeFormat}
             />
-          </View>
-          <TextButton
-            text={isLoading ? 'Enviando...' : 'Comentar'}
-            onPress={(!newComment.trim() || isLoading) ? () => {
-            } : handleCreateResponse}
-            variant="primary"
-            style={(!newComment.trim() || isLoading) ? styles.disabledButton : undefined}
+          ))
+        )}
+      </View>
+
+      {/* New Comment Form */}
+      <View style={[styles.newCommentContainer, LIB.shadow]}>
+        <Text style={styles.newCommentTitle}>Agregar Comentario</Text>
+        <View style={styles.inputContainer}>
+          <InputField
+            label=""
+            placeholder="Escribe tu comentario..."
+            value={newComment}
+            setValue={setNewComment}
+            large={true}
           />
         </View>
-      </ScrollView>
-
+        <TextButton
+          text={isLoading ? 'Enviando...' : 'Comentar'}
+          onPress={(!newComment.trim() || isLoading) ? () => {
+          } : handleCreateResponse}
+          variant="primary"
+          disabled={!newComment.trim() || isLoading}
+          isLoading={isLoading}
+        />
+      </View>
       <FadingText message={message} isVisible={isVisible} />
     </DefaultLayout>
   );

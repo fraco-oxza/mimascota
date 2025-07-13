@@ -32,6 +32,8 @@ export default function EventsBlock() {
 
   const fetchEvents = async () => {
     if (!selectedPet?.id) return;
+    setEvents([]);
+
     const { data, error } = await getRegisters(token, selectedPet.id);
     if (!error && data) {
       const filteredEvents = data

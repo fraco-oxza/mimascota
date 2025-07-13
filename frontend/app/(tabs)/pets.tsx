@@ -20,23 +20,30 @@ export default function PetsScreen() {
   const { token, setToken } = useAuthContext();
   const [allUserPets, setAllUserPets] = useState<Pet[] | null>(null);
   const [isPetError, setIsPetError] = useState(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const requestAllPets = async () => {
+    setIsLoading(true);
+
     const { data, error, statusCode } = await getAllPets(token);
 
     if (statusCode === 401 || statusCode === 403) {
       setToken('');
+      setIsLoading(false);
+
       return;
     }
 
-    if (error || data === null) {
+    if (error || data === null || data.length === 0) {
       setIsPetError(true);
+      setIsLoading(false);
       return;
     }
 
     setIsPetError(false);
 
     setAllUserPets(data);
+    setIsLoading(false);
 
     if (!selectedPet) setSelectedPet(data[0]);
   };
@@ -48,7 +55,7 @@ export default function PetsScreen() {
   useFocusEffect(
     useCallback(() => {
       requestAllPets();
-    }, [selectedPet]),
+    }, []),
   );
 
   return (
@@ -57,12 +64,15 @@ export default function PetsScreen() {
 
       {!isPetError ? (
         <View style={styles.page}>
-          <SelectedPet imageUrl={selectedPet?.photo} />
+          <SelectedPet
+            imageUrl={selectedPet?.photo}
+            updatePetList={requestAllPets}
+          />
           <ContentCard label={'MisMascotas'}>
-            <MyPetsContainer pets={allUserPets} />
+            <MyPetsContainer pets={allUserPets} isLoading={isLoading} />
           </ContentCard>
           <ContentCard label={'MiDetalle'}>
-            <PetInfoContainer pet={selectedPet} />
+            <PetInfoContainer pet={selectedPet} isLoading={isLoading} />
           </ContentCard>
         </View>
       ) : (

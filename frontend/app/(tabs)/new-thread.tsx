@@ -26,6 +26,7 @@ export default function NewThreadScreen() {
     useState<string>('');
   const { token, setToken } = useAuthContext();
   const { message, isVisible, showMessage } = useFadingText(2000);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -48,6 +49,7 @@ export default function NewThreadScreen() {
 
   const handlePublishThread = async () => {
     cleanAllErrors();
+    setIsLoading(true);
 
     const validateFields = CreateNewThreadSchema.safeParse({
       threadType,
@@ -63,6 +65,8 @@ export default function NewThreadScreen() {
       if (errors.threadDescription)
         setThreadDescriptionError(errors.threadDescription[0]);
 
+      setIsLoading(false);
+
       return;
     }
 
@@ -76,14 +80,19 @@ export default function NewThreadScreen() {
 
     if (statusCode === 401 || statusCode === 403) {
       setToken('');
+      setIsLoading(false);
+
       return;
     }
 
     if (error || data === null) {
       showMessage(error);
+      setIsLoading(false);
+
       return;
     }
 
+    setIsLoading(false);
     router.replace('/forum');
   };
 
@@ -136,8 +145,10 @@ export default function NewThreadScreen() {
         </View>
         <TextButton
           onPress={handlePublishThread}
-          text={'Publicar Hilo'}
+          text={isLoading ? 'Publicando...' : 'Publicar Hilo'}
           variant={'primary'}
+          disabled={isLoading}
+          isLoading={isLoading}
         />
         <FadingText message={message} isVisible={isVisible} />
       </View>

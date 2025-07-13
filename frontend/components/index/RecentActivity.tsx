@@ -29,7 +29,7 @@ export default function RecentActivity() {
     fetchActivities();
     const interval = setInterval(() => {
       fetchActivities();
-    }, 5000);
+    }, 2000);
 
     return () => clearInterval(interval);
   }, [selectedPet]);

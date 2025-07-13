@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { Link, router } from 'expo-router';
+import { router } from 'expo-router';
 import React, { useState } from 'react';
 import DefaultLayout from '@/components/ui/DefaultLayout';
 import GradientText from '@/components/ui/GradientText';
@@ -20,6 +20,7 @@ export default function LoginScreen() {
   const [passwordErrorMsg, setPasswordErrorMsg] = useState<string>('');
   const { setToken } = useAuthContext();
   const { message, isVisible, showMessage } = useFadingText(2500);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const cleanErrors = () => {
     setEmailErrorMsg('');
@@ -28,6 +29,7 @@ export default function LoginScreen() {
 
   const handleLogin = async () => {
     cleanErrors();
+    setIsLoading(true);
 
     const validateFields = LoginSchema.safeParse({
       email,
@@ -40,6 +42,8 @@ export default function LoginScreen() {
       if (errors.email) setEmailErrorMsg(errors.email[0]);
       if (errors.password) setPasswordErrorMsg(errors.password[0]);
 
+      setIsLoading(false);
+
       return;
     }
 
@@ -48,6 +52,8 @@ export default function LoginScreen() {
 
       if (error || data == null) {
         showMessage(error);
+        setIsLoading(false);
+
         return;
       }
 
@@ -58,7 +64,10 @@ export default function LoginScreen() {
       });
     } catch (e) {
       showMessage('Algo pasó :$');
+      setIsLoading(false);
     }
+
+    setIsLoading(false);
   };
 
   return (
@@ -86,12 +95,13 @@ export default function LoginScreen() {
         <FadingText message={message} isVisible={isVisible} />
 
         <TextButton
-          text={'Iniciar sesión'}
+          text={isLoading ? 'Iniciando sesión...' : 'Iniciar sesión'}
           variant={'primary'}
           onPress={handleLogin}
           style={styles.button}
+          disabled={isLoading}
+          isLoading={isLoading}
         />
-
         <RegisterText />
       </View>
     </DefaultLayout>
@@ -109,5 +119,11 @@ const styles = StyleSheet.create({
   },
   button: {
     marginTop: 20,
+  },
+  loadingContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 10,
   },
 });

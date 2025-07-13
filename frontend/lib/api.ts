@@ -219,6 +219,7 @@ export async function getRegister(
     headers: createTokenHeader(token),
   });
 }
+
 export async function getRegisters(
   token: string,
   petId: string,
@@ -227,7 +228,6 @@ export async function getRegisters(
     headers: createTokenHeader(token),
   });
 }
-
 
 export async function getThreads(
   token: string,
@@ -265,7 +265,7 @@ export async function unlikeThread(
   });
 }
 
-export async function getLikedFromThread(
+export async function getThreadLikeStatus(
   token: string,
   threadId: string,
 ): Promise<ApiResponse<{ isLiked: boolean }>> {
@@ -298,15 +298,6 @@ export function blobToDataUri(blob: Blob): Promise<string> {
       reject(error);
     };
     reader.readAsDataURL(blob);
-  });
-}
-
-export async function getThreadLikeStatus(
-  token: string,
-  threadId: string,
-): Promise<ApiResponse<{ isLiked: boolean }>> {
-  return fetchAPI(`/api/v1/threads/${threadId}/like/status`, 'GET', {
-    headers: createTokenHeader(token),
   });
 }
 
