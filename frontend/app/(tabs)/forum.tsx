@@ -1,8 +1,8 @@
 import DefaultLayout from '@/components/ui/DefaultLayout';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import TextHeader from '@/components/ui/TextHeader';
 import React, { useCallback, useEffect, useState } from 'react';
-import { COLORS, LIB } from '@/constants/styles';
+import { COLORS } from '@/constants/styles';
 import IconTextButton from '@/components/ui/IconTextButton';
 import SearchBar from '@/components/ui/SearchBar';
 import Thread from '@/components/forum/Thread';
@@ -12,7 +12,6 @@ import { Thread as TypeThread, THREAD_TYPES } from '@/constants/types';
 import { getThreads } from '@/lib/api';
 import { useAuthContext } from '@/contexts/AuthContext';
 import LoadingTextIndicator from '@/components/ui/LoadingTextIndicator';
-import Ionicons from '@expo/vector-icons/Ionicons';
 
 export default function Forum() {
   const { token, setToken } = useAuthContext();
@@ -24,6 +23,7 @@ export default function Forum() {
   });
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isEmpty, setIsEmpty] = useState<boolean>(true);
+  const [refreshing, setRefreshing] = useState<boolean>(false);
 
   const goToCreateNewThread = () => {
     router.replace('/new-thread');
@@ -39,8 +39,8 @@ export default function Forum() {
           activeFilters[
             THREAD_TYPES[
               thread.threadType as unknown as keyof typeof THREAD_TYPES
-            ]
-          ],
+              ]
+            ],
       );
     }
 
@@ -73,6 +73,13 @@ export default function Forum() {
       setSearch('');
     }, []),
   );
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    setIsLoading(true);
+    fetchThreads();
+    setRefreshing(false);
+  }, [allThreads]);
 
   const fetchThreads = async () => {
     const { data, error, statusCode } = await getThreads(token);
@@ -120,7 +127,11 @@ export default function Forum() {
   }
 
   return (
-    <DefaultLayout style={{ backgroundColor: COLORS.background }}>
+    <DefaultLayout
+      style={{ backgroundColor: COLORS.background, position: 'relative' }}
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+      }>
       <View style={styles.header}>
         <View style={styles.headerText}>
           <TextHeader text={'Foro de Mascotas'} />
@@ -139,11 +150,16 @@ export default function Forum() {
         <SearchBar
           placeholder={'Buscar en el foro...'}
           value={search}
-          setValue={setSearch} />
+          setValue={setSearch}
+        />
       </View>
       <Filters onFiltersChange={updateFilters} />
       <ScrollView showsVerticalScrollIndicator={true} style={{ marginTop: 16 }}>
-        {isLoading && <LoadingTextIndicator text={'Cargando hilos...'} />}
+        {isLoading && (
+          <LoadingTextIndicator
+            text={'Cargando hilos...'}
+          />
+        )}
         {!isLoading && isEmpty && (
           <View>
             <Text style={styles.sadEmoji}>😟</Text>
@@ -161,7 +177,7 @@ export default function Forum() {
               tag={
                 THREAD_TYPES[
                   thread.threadType as unknown as keyof typeof THREAD_TYPES
-                ] || thread.threadType
+                  ] || thread.threadType
               }
               createdAt={timeFormat(thread.createdAt.toString())}
               author={thread.ownerName}
@@ -210,5 +226,5 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     color: COLORS.primaryDk,
     textAlign: 'center',
-  },
+  }
 });
