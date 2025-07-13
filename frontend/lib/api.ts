@@ -110,14 +110,14 @@ export async function fetchAPI<T = any>(
 }
 
 export async function getAllPets(token: string): Promise<ApiResponse<Pet[]>> {
-  return fetchAPI(`api/v1/pets`, 'GET', { headers: createTokenHeader(token) });
+  return fetchAPI("api/v1/pets", 'GET', { headers: createTokenHeader(token) });
 }
 
 export async function createPet(
   petData: Pet,
   token: string,
 ): Promise<ApiResponse<Pet>> {
-  return fetchAPI(`api/v1/pet`, 'POST', {
+  return fetchAPI("api/v1/pet", 'POST', {
     body: petData,
     headers: createTokenHeader(token),
   });
@@ -180,7 +180,7 @@ export async function updateUserProfile(
 export async function getUserProfile(
   token: string,
 ): Promise<ApiResponse<User>> {
-  return fetchAPI(`api/v1/owner/profile`, 'GET', {
+  return fetchAPI("api/v1/owner/profile", 'GET', {
     headers: createTokenHeader(token),
   });
 }
@@ -199,7 +199,7 @@ export async function addRegister(
   visitDate: string,
   detalles: string,
 ): Promise<PetRegisterResponse> {
-  return fetchAPI(`api/v1/register`, 'POST', {
+  return fetchAPI("api/v1/register", 'POST', {
     headers: createTokenHeader(token),
     body: {
       petId,
@@ -232,7 +232,7 @@ export async function getRegisters(
 export async function getThreads(
   token: string,
 ): Promise<ApiResponse<Thread[]>> {
-  return fetchAPI(`api/v1/threads`, 'GET', {
+  return fetchAPI("api/v1/threads", 'GET', {
     headers: createTokenHeader(token),
   });
 }

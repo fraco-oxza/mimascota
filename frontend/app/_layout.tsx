@@ -52,7 +52,7 @@ export default function RootLayout() {
 
     if (loaded && !userToken) {
       router.replace({
-        pathname: `/login`,
+        pathname: "/login",
       });
     }
   }, [loaded, userToken, router]);

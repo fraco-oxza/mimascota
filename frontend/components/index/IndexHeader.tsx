@@ -8,7 +8,7 @@ import { router } from 'expo-router';
 export default function IndexHeader() {
   const goToPetRegister = () => {
     router.replace({
-      pathname: `/pet-register`,
+      pathname: "/pet-register",
     });
   };
 

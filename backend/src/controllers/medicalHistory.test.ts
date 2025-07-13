@@ -327,7 +327,7 @@ describe("Get all medical register related a one pet", () => {
       .expect("Content-Type", /json/);
     const petId = postResponse2.body.id;
     const response = await request(app)
-      .get(`/api/v1/registers/555`)
+      .get("/api/v1/registers/555")
       .set("Authorization", `Bearer ${mockToken}`)
       .expect(404)
       .expect("Content-Type", /json/);
