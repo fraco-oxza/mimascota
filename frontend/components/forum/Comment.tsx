@@ -14,7 +14,7 @@ export default function Comment({ response, timeFormat }: Props) {
       <Text style={styles.commentText}>{response.text}</Text>
       <View style={styles.commentMeta}>
         <Text style={styles.commentMetaText}>
-          👤 Usuario #{response.ownerId}   🕗 {timeFormat(response.createdAt.toString())}
+          👤 {response.ownerName}   🕗 {timeFormat(response.createdAt.toString())}
         </Text>
       </View>
     </View>
