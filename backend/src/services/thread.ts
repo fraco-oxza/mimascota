@@ -52,9 +52,10 @@ export class ThreadServiceWithPG implements ThreadService {
         threadTable.description,
         threadTable.createdAt,
         threadTable.ownerId,
-        threadTable.threadType
+        threadTable.threadType,
+        responseTable.threadId
       );
-
+    
     if (type && threadTypeEnum.enumValues.includes(type as any)) {
       return baseQuery.where(eq(threadTable.threadType, type as any));
     }
