@@ -23,3 +23,28 @@ export async function deleteToken() {
     console.log(error);
   }
 }
+
+export async function saveSelectedPetId(petId: string) {
+  try {
+    await SecureStore.setItemAsync('selectedPetId', petId);
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+export async function getSelectedPetId() {
+  try {
+    return await SecureStore.getItemAsync('selectedPetId');
+  } catch (error) {
+    console.log(error);
+    return null;
+  }
+}
+
+export async function deleteSelectedPetId() {
+  try {
+    await SecureStore.deleteItemAsync('selectedPetId');
+  } catch (error) {
+    console.log(error);
+  }
+}

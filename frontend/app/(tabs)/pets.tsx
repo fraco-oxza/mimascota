@@ -14,6 +14,7 @@ import { useAuthContext } from '@/contexts/AuthContext';
 import { COLORS, MISC } from '@/constants/styles';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { getAllPets } from '@/lib/api';
+import { getSelectedPetId } from '@/lib/handleUserToken';
 
 export default function PetsScreen() {
   const { selectedPet, setSelectedPet } = usePetContext();
@@ -45,7 +46,23 @@ export default function PetsScreen() {
     setAllUserPets(data);
     setIsLoading(false);
 
-    if (!selectedPet || forceSelectFirst) setSelectedPet(data[0]);
+    // Si no hay mascota seleccionada o se fuerza seleccionar la primera
+    if (!selectedPet || forceSelectFirst) {
+      // Intentar obtener la mascota seleccionada persistida
+      const savedPetId = await getSelectedPetId();
+      
+      if (savedPetId && !forceSelectFirst) {
+        // Buscar la mascota con el ID guardado
+        const savedPet = data.find(pet => pet.id?.toString() === savedPetId);
+        if (savedPet) {
+          setSelectedPet(savedPet);
+          return;
+        }
+      }
+      
+      // Si no se encontró la mascota guardada o se fuerza la primera, seleccionar la primera
+      setSelectedPet(data[0]);
+    }
   };
 
   const goToPetRegister = () => {

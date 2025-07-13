@@ -7,6 +7,7 @@ import { usePetContext } from '@/contexts/PetContext';
 import { useAuthContext } from '@/contexts/AuthContext';
 import useFadingText from '@/hooks/useFadingText';
 import FadingText from '@/components/ui/FadingText';
+import { deleteSelectedPetId } from '@/lib/handleUserToken';
 
 interface Props {
   imageUrl: string | undefined;
@@ -35,6 +36,7 @@ export default function SelectedPet({ imageUrl, updatePetList }: Props) {
     }
 
     setSelectedPet(null);
+    await deleteSelectedPetId(); // Eliminar el ID de la mascota seleccionada del almacenamiento
     await updatePetList(true);
 
     showMessage('Mascota borrada correctamente');

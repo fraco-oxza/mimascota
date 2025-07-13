@@ -6,7 +6,7 @@ import 'react-native-reanimated';
 import { AuthContext } from '@/contexts/AuthContext';
 import { PetContext } from '@/contexts/PetContext';
 import { Pet } from '@/constants/types';
-import { deleteToken, getToken, saveToken } from '@/lib/handleUserToken';
+import { deleteToken, getToken, saveToken, saveSelectedPetId, getSelectedPetId } from '@/lib/handleUserToken';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
@@ -28,6 +28,13 @@ export default function RootLayout() {
     }
 
     setUserToken(token);
+  };
+
+  const handleSetSelectedPet = async (pet: Pet | null) => {
+    if (pet && pet.id) {
+      await saveSelectedPetId(pet.id.toString());
+    }
+    setSelectedPet(pet);
   };
 
   useEffect(() => {
@@ -71,7 +78,7 @@ export default function RootLayout() {
         <PetContext.Provider
           value={{
             selectedPet,
-            setSelectedPet,
+            setSelectedPet: handleSetSelectedPet,
           }}>
           <Stack>
             <Stack.Screen name="login" options={{ headerShown: false }} />
