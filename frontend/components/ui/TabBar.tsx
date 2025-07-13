@@ -92,8 +92,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: '100%',
     alignItems: 'center',
-    borderColor: COLORS.base,
-    borderWidth: 2,
     gap: 5,
   },
   pressed: {
@@ -124,10 +122,11 @@ const styles = StyleSheet.create({
     color: COLORS.accent,
   },
   container: {
+    paddingHorizontal: 10,
     justifyContent: 'center',
     alignItems: 'center',
     width: 'auto',
-    minWidth: 100,
+    minWidth: 80,
     flexDirection: 'column',
     transform: [
       {

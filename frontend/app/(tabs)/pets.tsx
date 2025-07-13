@@ -22,7 +22,7 @@ export default function PetsScreen() {
   const [isPetError, setIsPetError] = useState(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const requestAllPets = async () => {
+  const requestAllPets = async (forceSelectFirst = false) => {
     setIsLoading(true);
 
     const { data, error, statusCode } = await getAllPets(token);
@@ -45,7 +45,7 @@ export default function PetsScreen() {
     setAllUserPets(data);
     setIsLoading(false);
 
-    if (!selectedPet) setSelectedPet(data[0]);
+    if (!selectedPet || forceSelectFirst) setSelectedPet(data[0]);
   };
 
   const goToPetRegister = () => {
