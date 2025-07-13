@@ -2,12 +2,13 @@ import { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { threadTable, threadTypeEnum } from "../models/thread";
 import { responseTable } from "../models/response";
 import { threadLikeTable } from "../models/threadLike";
+import { ownerTable } from "../models/owner";
 import { InferInsertModel, eq, and, count, sql } from "drizzle-orm";
 
 export interface ThreadService {
   getThreads(
     type?: string
-  ): Promise<(typeof threadTable.$inferSelect & { likeCount: number })[]>;
+  ): Promise<(typeof threadTable.$inferSelect & { likeCount: number; ownerName: string })[]>;
   createThread(
     thread: InferInsertModel<typeof threadTable>
   ): Promise<typeof threadTable.$inferSelect>;
@@ -40,10 +41,12 @@ export class ThreadServiceWithPG implements ThreadService {
         createdAt: threadTable.createdAt,
         ownerId: threadTable.ownerId,
         threadType: threadTable.threadType,
+        ownerName: ownerTable.name,
         likeCount: sql<number>`COALESCE(COUNT(${threadLikeTable.threadId}), 0)`.as("likeCount"),
         threadCountResponses: sql<number>`COALESCE(COUNT(${responseTable.threadId}), 0)`.as("threadCountResponses"),
       })
       .from(threadTable)
+      .innerJoin(ownerTable, eq(threadTable.ownerId, ownerTable.id))
       .leftJoin(threadLikeTable, eq(threadTable.id, threadLikeTable.threadId))
       .leftJoin(responseTable, eq(threadTable.id, responseTable.threadId))
       .groupBy(
@@ -53,7 +56,8 @@ export class ThreadServiceWithPG implements ThreadService {
         threadTable.createdAt,
         threadTable.ownerId,
         threadTable.threadType,
-        responseTable.threadId
+        responseTable.threadId,
+        ownerTable.name
       );
     
     if (type && threadTypeEnum.enumValues.includes(type as any)) {
