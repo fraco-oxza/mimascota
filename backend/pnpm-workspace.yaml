@@ -3,3 +3,4 @@ ignoredBuiltDependencies:
 
 onlyBuiltDependencies:
   - argon2
+  - sharp
