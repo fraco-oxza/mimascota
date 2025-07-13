@@ -13,13 +13,9 @@ export async function authorize(
     );
     response.status(200).send({ token });
   } catch (err) {
-    if (err instanceof Error && err.message === "Invalid credentials") {
+    if (err instanceof Error && (err.message === "Invalid password" || err.message === "User not found")) {
       response.status(401).send({
         error: "Invalid credentials. Please check your email and password."
-      });
-    } else if (err instanceof Error && err.message === "User not found") {
-      response.status(404).send({
-        error: "User not found. Please check the provided email."
       });
     } else if (err instanceof Error && err.message === "Database error") {
       response.status(500).send({
