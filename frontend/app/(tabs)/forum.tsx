@@ -2,7 +2,7 @@ import DefaultLayout from '@/components/ui/DefaultLayout';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import TextHeader from '@/components/ui/TextHeader';
 import React, { useCallback, useEffect, useState } from 'react';
-import { COLORS, LIB } from '@/constants/styles';
+import { COLORS} from '@/constants/styles';
 import IconTextButton from '@/components/ui/IconTextButton';
 import SearchBar from '@/components/ui/SearchBar';
 import Thread from '@/components/forum/Thread';
@@ -12,7 +12,6 @@ import { Thread as TypeThread, THREAD_TYPES } from '@/constants/types';
 import { getThreads } from '@/lib/api';
 import { useAuthContext } from '@/contexts/AuthContext';
 import LoadingTextIndicator from '@/components/ui/LoadingTextIndicator';
-import Ionicons from '@expo/vector-icons/Ionicons';
 
 export default function Forum() {
   const { token, setToken } = useAuthContext();

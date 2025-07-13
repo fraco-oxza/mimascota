@@ -45,7 +45,9 @@ export default function RecentActivity() {
     let filtered = [...activities];
 
     if (filterType !== 'all') {
-      filtered = filtered.filter((act) => act.tipo.toLowerCase() === filterType.toLowerCase());
+      filtered = filtered.filter(
+        act => act.tipo.toLowerCase() === filterType.toLowerCase(),
+      );
     }
 
     filtered.sort((a, b) => {
@@ -106,7 +108,11 @@ export default function RecentActivity() {
         );
       case 'necesidades':
         return (
-          <FontAwesome5 name="poop" size={MISC.midIconSize} color={COLORS.darkBrown} />
+          <FontAwesome5
+            name="poop"
+            size={MISC.midIconSize}
+            color={COLORS.darkBrown}
+          />
         );
       default:
         return (
@@ -133,7 +139,10 @@ export default function RecentActivity() {
     <View style={styles.container}>
       <Text style={styles.title}>Actividad reciente</Text>
       <View style={styles.filterRow}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterScroll}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.filterScroll}>
           {FILTERS.map(({ label, value }) => (
             <Text
               key={value}
@@ -141,13 +150,14 @@ export default function RecentActivity() {
               style={[
                 styles.filterButton,
                 filterType === value && styles.filterButtonActive,
-              ]}
-            >
+              ]}>
               {label.toUpperCase()}
             </Text>
           ))}
         </ScrollView>
-        <Text onPress={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')} style={styles.sortText}>
+        <Text
+          onPress={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
+          style={styles.sortText}>
           Fecha: {sortOrder === 'asc' ? '↑' : '↓'}
         </Text>
       </View>
@@ -261,5 +271,4 @@ const styles = StyleSheet.create({
     textDecorationLine: 'underline',
     marginLeft: 10,
   },
-
 });

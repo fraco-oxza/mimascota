@@ -81,7 +81,7 @@ export default function ThreadDetail() {
       }
 
       setThread(data);
-      setCurrentLikes(data.likeCount);
+      setCurrentLikes(Number(data.likeCount));
     } catch (error) {
       showMessage('Error de conexión');
     }
@@ -140,29 +140,25 @@ export default function ThreadDetail() {
     setRefreshing(false);
   }, [threadId]);
 
-  const handleLikeThread = async () => {
-    if (!threadId) return;
+  const handleLikeThread = async (e: any) => {
+    e.stopPropagation();
 
-    try {
-      if (isLiked) {
-        const { statusCode } = await unlikeThread(token, threadId);
-        if (statusCode === 401 || statusCode === 403) {
-          setToken('');
-          return;
-        }
-        setIsLiked(false);
-        setCurrentLikes(prev => prev - 1);
-      } else {
-        const { statusCode } = await likeThread(token, threadId);
-        if (statusCode === 401 || statusCode === 403) {
-          setToken('');
-          return;
-        }
-        setIsLiked(true);
-        setCurrentLikes(prev => prev + 1);
-      }
-    } catch (error) {
-      showMessage('Error al dar like');
+    const newLiked = !isLiked;
+    setIsLiked(newLiked);
+    setCurrentLikes(prev => (newLiked ? prev + 1 : prev - 1));
+
+    const { error, statusCode } = newLiked
+      ? await likeThread(token, threadId)
+      : await unlikeThread(token, threadId);
+
+    if (statusCode === 401) {
+      setToken('');
+      return;
+    }
+
+    if (error) {
+      setIsLiked(!newLiked);
+      console.error(error);
     }
   };
 
@@ -231,14 +227,30 @@ export default function ThreadDetail() {
           <View
             style={[
               styles.tagContainer,
-              { backgroundColor: TAG_COLORS[THREAD_TYPES[thread.threadType as unknown as keyof typeof THREAD_TYPES] || thread.threadType] || COLORS.baseDk },
+              {
+                backgroundColor:
+                  TAG_COLORS[
+                    THREAD_TYPES[
+                      thread.threadType as unknown as keyof typeof THREAD_TYPES
+                    ] || thread.threadType
+                  ] || COLORS.baseDk,
+              },
             ]}>
             <Text
               style={[
                 styles.tagText,
-                { color: TAG_TEXT_COLORS[THREAD_TYPES[thread.threadType as unknown as keyof typeof THREAD_TYPES] || thread.threadType] || COLORS.gray },
+                {
+                  color:
+                    TAG_TEXT_COLORS[
+                      THREAD_TYPES[
+                        thread.threadType as unknown as keyof typeof THREAD_TYPES
+                      ] || thread.threadType
+                    ] || COLORS.gray,
+                },
               ]}>
-              {THREAD_TYPES[thread.threadType as unknown as keyof typeof THREAD_TYPES] || thread.threadType}
+              {THREAD_TYPES[
+                thread.threadType as unknown as keyof typeof THREAD_TYPES
+              ] || thread.threadType}
             </Text>
           </View>
 
@@ -258,9 +270,7 @@ export default function ThreadDetail() {
                   {isLiked ? '❤️' : '🤍'} {currentLikes}
                 </Text>
               </Pressable>
-              <Text style={styles.metaText}>
-                💬 {responses.length}
-              </Text>
+              <Text style={styles.metaText}>💬 {responses.length}</Text>
             </View>
           </View>
         </View>
