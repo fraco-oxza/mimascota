@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View, TouchableOpacity  } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { COLORS, LIB, MISC } from '@/constants/styles';
 import { getRegisters } from '@/lib/api';
@@ -7,6 +7,7 @@ import { useAuthContext } from '@/contexts/AuthContext';
 import { usePetContext } from '@/contexts/PetContext';
 import { PetRegister } from '@/constants/types';
 import Ionicons from '@expo/vector-icons/Ionicons';
+
 
 export default function RecentActivity() {
   const { token } = useAuthContext();
@@ -147,9 +148,18 @@ export default function RecentActivity() {
             </Text>
           ))}
         </ScrollView>
-        <Text onPress={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')} style={styles.sortText}>
-          Fecha: {sortOrder === 'asc' ? '↑' : '↓'}
-        </Text>
+        <TouchableOpacity
+          onPress={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
+          style={styles.sortButton}
+        >
+          <Ionicons
+            name={sortOrder === 'asc' ? 'arrow-up' : 'arrow-down'}
+            size={16}
+            color={COLORS.gray}
+            style={{ marginRight: 4 }}
+          />
+          <Text style={styles.sortText}>Fecha</Text>
+        </TouchableOpacity>
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={{ gap: 12 }}>
@@ -258,8 +268,11 @@ const styles = StyleSheet.create({
     fontSize: MISC.minimumFontSize,
     fontWeight: 'bold',
     color: COLORS.gray,
-    textDecorationLine: 'underline',
-    marginLeft: 10,
+  },
+  sortButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 6,
   },
 
 });
