@@ -7,6 +7,7 @@ import { usePetContext } from '@/contexts/PetContext';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { getRegisters, addRegister } from '@/lib/api';
 import { PetRegisterResponse } from '@/constants/types';
+import { FontAwesome5 } from '@expo/vector-icons';
 
 export default function FeedBlock() {
   const { selectedPet } = usePetContext();
@@ -104,24 +105,26 @@ export default function FeedBlock() {
           </TouchableOpacity>
         </View>
         <ScrollView style={showAll ? styles.scrollExpanded : styles.scrollCompact}>
-          {registers.map((reg, index) => (
-            <View key={reg.id || index} style={styles.cardItem}>
-              <View style={styles.cardLeft}>
-                <View style={styles.iconCircle}>
-                  <Ionicons
-                    name={reg.nombre === 'Agua' ? 'water-outline' : 'restaurant-outline'}
-                    size={20}
-                    color={reg.nombre === 'Agua' ? '#00d0e1' : '#af8a4b'}
-                  />
+          {(showAll ? registers : registers.slice(0, 2)).map((reg, index) => {
+            return (
+              <View key={reg.id || index} style={styles.cardItem}>
+                <View style={styles.cardLeft}>
+                  <View style={styles.iconCircle}>
+                    <FontAwesome5
+                      name={reg.nombre === 'Agua' ? 'tint' : 'utensils'}
+                      size={20}
+                      color={reg.nombre === 'Agua' ? COLORS.showerText : COLORS.foodText}
+                    />
+                  </View>
+                  <View>
+                    <Text style={styles.cardTitle}>{reg.nombre}</Text>
+                    <Text style={styles.cardSubtitle}>{reg.detalles}</Text>
+                  </View>
                 </View>
-                <View>
-                  <Text style={styles.cardTitle}>{reg.nombre}</Text>
-                  <Text style={styles.cardSubtitle}>{reg.detalles}</Text>
-                </View>
+                <Text style={styles.cardDate}>{formatDate(new Date(reg.visitDate))}</Text>
               </View>
-              <Text style={styles.cardDate}>{formatDate(new Date(reg.visitDate))}</Text>
-            </View>
-          ))}
+            );
+          })}
         </ScrollView>
 
         <TouchableOpacity onPress={() => setShowAll(!showAll)}>
@@ -225,16 +228,13 @@ const styles = StyleSheet.create({
   plusButton: {
     backgroundColor: COLORS.background,
     borderRadius: MISC.borderInnerRadius,
-    padding: 6,
+    padding: 3,
   },
   cardItem: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: 0,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.baseDk,
+    paddingVertical: 5,
   },
   cardLeft: {
     flexDirection: 'row',
@@ -243,27 +243,24 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 14,
-    fontWeight: 'bold',
-    color: '#3c3c3c',
   },
   cardSubtitle: {
     fontSize: 12,
-    color: '#888',
+    color:COLORS.labelText,
   },
   cardDate: {
     fontSize: 12,
-    color: '#666',
+    color: COLORS.labelText,
     fontStyle: 'italic',
   },
   iconCircle: {
-    width: 24,
-    height: 24,
+    width: 34,
+    height:34,
     borderRadius: 12,
     backgroundColor: '#ffffff',
     justifyContent: 'center',
     alignItems: 'center',
   },
-  // Modal
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
@@ -281,24 +278,24 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 20,
+    padding: 10,
     borderBottomWidth: 1,
     borderBottomColor: COLORS.baseDk,
   },
   modalTitle: {
     fontSize: MISC.largeFontSize,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.foodText,
     flex: 1,
   },
   modalBody: {
-    padding: 20,
+    padding: 10,
   },
   inputLabel: {
     fontSize: MISC.smallFontSize,
     fontWeight: '600',
     marginBottom: 8,
-    color: COLORS.primary,
+    color: COLORS.foodText,
   },
   textInput: {
     borderWidth: 1,
@@ -306,7 +303,7 @@ const styles = StyleSheet.create({
     borderRadius: MISC.borderInnerRadius,
     padding: 12,
     fontSize: MISC.smallFontSize,
-    marginBottom: 16,
+    marginBottom: 8,
     minHeight: 80,
     textAlignVertical: 'top',
   },
@@ -318,7 +315,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.baseDk,
     borderRadius: MISC.borderInnerRadius,
     padding: 12,
-    marginBottom: 16,
+    marginBottom: 8,
   },
   dateButtonText: {
     fontSize: MISC.smallFontSize ?? 12,
@@ -334,19 +331,18 @@ const styles = StyleSheet.create({
   },
   cancelButton: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: COLORS.gray,
     padding: 14,
     borderRadius: MISC.borderInnerRadius,
     alignItems: 'center',
   },
   cancelButtonText: {
     fontSize: MISC.smallFontSize,
-    fontWeight: '600',
-    color: COLORS.gray,
+    color: COLORS.background,
   },
   addButton: {
     flex: 1,
-    backgroundColor: COLORS.primaryDk,
+    backgroundColor: COLORS.foodText,
     padding: 14,
     borderRadius: MISC.borderInnerRadius,
     alignItems: 'center',
@@ -355,9 +351,9 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.placeHolderText,
   },
   addButtonText: {
-    fontSize: MISC.smallFontSize ?? 12,
-    fontWeight: '600',
-    color: COLORS.secondary,
+    fontSize: MISC.smallFontSize,
+    fontWeight: 'bold',
+    color: COLORS.background,
   },
   typeSelector: {
     flexDirection: 'row',
@@ -369,15 +365,15 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderWidth: 1,
     borderRadius: MISC.borderInnerRadius,
-    borderColor: COLORS.primary,
+    borderColor: COLORS.foodText,
     alignItems: 'center',
   },
   typeButtonSelected: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: COLORS.foodText,
   },
   typeButtonText: {
     fontSize: MISC.smallFontSize,
-    color: COLORS.primary,
+    color: COLORS.foodText,
     fontWeight: '500',
   },
   typeButtonTextSelected: {
@@ -386,7 +382,7 @@ const styles = StyleSheet.create({
   },
   linkText: {
     color: COLORS.foodText,
-    fontSize: MISC.smallFontSize,
+    fontSize: MISC.minimumFontSize,
     textAlign: 'center',
     textDecorationLine: 'underline',
     marginTop: 6,

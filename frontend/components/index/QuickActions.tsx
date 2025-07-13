@@ -16,6 +16,7 @@ import { COLORS, LIB, MISC } from '@/constants/styles';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { usePetContext } from '@/contexts/PetContext';
 import { addRegister } from '@/lib/api';
+import { Picker } from '@react-native-picker/picker';
 
 export default function QuickActions() {
   const { token } = useAuthContext();
@@ -29,6 +30,15 @@ export default function QuickActions() {
   const [loading, setLoading] = useState(false);
   const [bathOption, setBathOption] = useState<'baño' | 'baño antipulgas'>('baño');
 
+  const [healthSubtype, setHealthSubtype] = useState<'default' | 'control' | 'vacuna' | 'medicamento' | 'enfermedad' | 'sintomas'| 'otro' >('control');
+
+  const [medicamento, setMedicamento] = useState('');
+  const [dosis, setDosis] = useState('');
+  const [vacuna, setVacuna] = useState('');
+  const [sintomas, setSintomas] = useState('');
+  const [enfermedad, setEnfermedad] = useState('');
+  const [otroTexto, setOtroTexto] = useState('');
+
 
   const openModal = (type: 'salud' | 'baño' | 'paseo') => {
     setActionType(type);
@@ -36,6 +46,14 @@ export default function QuickActions() {
     setSelectedDate(new Date());
     setBathOption('baño');
     setModalVisible(true);
+    if (type === 'salud') {
+      setHealthSubtype('default');
+      setMedicamento('');
+      setDosis('');
+      setVacuna('');
+      setSintomas('');
+      setEnfermedad('');
+    }
   };
 
   const closeModal = () => {
@@ -65,12 +83,50 @@ export default function QuickActions() {
     let finalType = '';
 
     if (actionType === 'salud') {
-      if (!description.trim()) {
-        Alert.alert('Error', 'Por favor ingresa una descripción');
+      finalType = 'salud';
+      if (healthSubtype === 'default') {
+        Alert.alert('Error', 'Por favor selecciona un tipo de acción de salud');
         return;
       }
-      finalDescription = description.trim();
-      finalType = 'salud';
+
+      switch (healthSubtype) {
+        case 'control':
+          finalDescription = 'Control veterinario';
+          break;
+        case 'vacuna':
+          if (!vacuna.trim()) {
+            Alert.alert('Error', 'Ingresa el nombre de la vacuna');
+            return;
+          }
+          finalDescription = `Vacuna: ${vacuna.trim()}`;
+          break;
+        case 'medicamento':
+          if (!medicamento.trim() || !dosis.trim()) {
+            Alert.alert('Error', 'Ingresa el nombre y la dosis del medicamento');
+            return;
+          }
+          finalDescription = `Medicamento: ${medicamento.trim()}, Dosis: ${dosis.trim()}`;
+          break;
+        case 'enfermedad':
+          if (!enfermedad.trim()) {
+            Alert.alert('Error', 'Ingresa el nombre de la enfermedad');
+            return;
+          }
+          finalDescription = `Enfermedad: ${enfermedad.trim()}`;
+          break;
+        case 'sintomas':
+          if (!sintomas.trim()) {
+            Alert.alert('Error', 'Describe los síntomas');
+            return;
+          }
+        case 'otro':
+          if (!otroTexto.trim()) {
+            Alert.alert('Error', 'Por favor describe el motivo');
+            return;
+          }
+          finalDescription = `Síntomas: ${sintomas.trim()}`;
+          break;
+      }
     }
 
     if (actionType === 'baño') {
@@ -171,26 +227,88 @@ export default function QuickActions() {
             </Text>
 
             {actionType === 'salud' && (
-              <TextInput
-                style={styles.input}
-                placeholder="Descripción"
-                value={description}
-                onChangeText={setDescription}
-              />
+              <>
+                <View style={styles.pickerWrapper}>
+                  <Picker
+                    selectedValue={healthSubtype}
+                    onValueChange={(value) => setHealthSubtype(value)}
+                    dropdownIconColor={getTextColor()}
+                  >
+                    <Picker.Item label="Control veterinario" value="control" />
+                    <Picker.Item label="Vacuna" value="vacuna" />
+                    <Picker.Item label="Medicamento" value="medicamento" />
+                    <Picker.Item label="Enfermedad" value="enfermedad" />
+                    <Picker.Item label="Síntomas" value="sintomas" />
+                    <Picker.Item label="Otro" value="otro" />
+                  </Picker>
+                </View>
+
+                {healthSubtype === 'vacuna' && (
+                  <TextInput
+                    style={styles.input}
+                    placeholder="Nombre de la vacuna"
+                    value={vacuna}
+                    onChangeText={setVacuna}
+                  />
+                )}
+
+                {healthSubtype === 'medicamento' && (
+                  <>
+                    <TextInput
+                      style={styles.input}
+                      placeholder="Nombre del medicamento"
+                      value={medicamento}
+                      onChangeText={setMedicamento}
+                    />
+                    <TextInput
+                      style={styles.input}
+                      placeholder="Dosis"
+                      value={dosis}
+                      onChangeText={setDosis}
+                    />
+                  </>
+                )}
+
+                {healthSubtype === 'enfermedad' && (
+                  <TextInput
+                    style={styles.input}
+                    placeholder="Nombre de la enfermedad"
+                    value={enfermedad}
+                    onChangeText={setEnfermedad}
+                  />
+                )}
+
+                {healthSubtype === 'sintomas' && (
+                  <TextInput
+                    style={styles.input}
+                    placeholder="Describe los síntomas"
+                    value={sintomas}
+                    onChangeText={setSintomas}
+                    multiline
+                  />
+                )}
+                {healthSubtype === 'otro' && (
+                  <TextInput
+                    style={styles.input}
+                    placeholder="Describe el motivo"
+                    value={otroTexto}
+                    onChangeText={setOtroTexto}
+                    multiline
+                  />
+                )}
+              </>
             )}
 
             {actionType === 'baño' && (
               <View style={styles.selector}>
-                {['Baño', 'Baño antipulgas'].map((option) => (
+                {['baño', 'baño antipulgas'].map((option) => (
                   <TouchableOpacity
                     key={option}
                     style={[
                       styles.optionButton,
                       {
                         backgroundColor:
-                          bathOption === option
-                            ? COLORS.showerText
-                            : COLORS.base,
+                          bathOption === option ? COLORS.showerText : COLORS.base,
                         borderColor: COLORS.showerText,
                         borderWidth: 1,
                       },
@@ -199,27 +317,23 @@ export default function QuickActions() {
                   >
                     <Text
                       style={{
-                        color: bathOption === option
-                          ? COLORS.ShowerContainer
-                          : COLORS.showerText,
+                        color:
+                          bathOption === option
+                            ? COLORS.ShowerContainer
+                            : COLORS.showerText,
                         fontWeight: 'bold',
                         textAlign: 'center',
                       }}
                     >
-                      {option}
+                      {option.charAt(0).toUpperCase() + option.slice(1)}
                     </Text>
                   </TouchableOpacity>
                 ))}
               </View>
             )}
 
-            <TouchableOpacity
-              style={styles.dateButton}
-              onPress={() => setShowDatePicker(true)}
-            >
-              <Text style={styles.dateButtonText}>
-                {formatDate(selectedDate)}
-              </Text>
+            <TouchableOpacity style={styles.dateButton} onPress={() => setShowDatePicker(true)}>
+              <Text style={styles.dateButtonText}>{formatDate(selectedDate)}</Text>
               <Ionicons name="calendar-outline" size={20} color={COLORS.gray} />
             </TouchableOpacity>
 
@@ -229,7 +343,6 @@ export default function QuickActions() {
                 mode="date"
                 display="default"
                 onChange={handleDateChange}
-                maximumDate={new Date()}
               />
             )}
 
@@ -241,11 +354,7 @@ export default function QuickActions() {
                 onPress={handleSave}
                 style={[
                   styles.saveButtonBase,
-                  {
-                    backgroundColor: loading
-                      ? COLORS.placeHolderText
-                      : getTextColor(),
-                  },
+                  { backgroundColor: loading ? COLORS.placeHolderText : getTextColor() },
                 ]}
                 disabled={loading}
               >
@@ -257,6 +366,7 @@ export default function QuickActions() {
           </View>
         </View>
       </Modal>
+
     </View>
   );
 }
@@ -358,5 +468,10 @@ const styles = StyleSheet.create({
   },
   saveText: {
     fontWeight: '600',
+  },
+  pickerWrapper: {
+    backgroundColor: COLORS.base,
+    borderRadius: 8,
+    marginBottom: 16,
   },
 });
