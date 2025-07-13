@@ -1,6 +1,20 @@
-import { Image, StyleSheet, Text, TouchableNativeFeedback, View } from 'react-native';
+import {
+  Image,
+  StyleSheet,
+  Text,
+  TouchableNativeFeedback,
+  View,
+} from 'react-native';
 import { COLORS, LIB, MISC } from '@/constants/styles';
-import { Bird, Cat, Dog, Fish, PawPrint, Rat, Turtle } from 'lucide-react-native';
+import {
+  Bird,
+  Cat,
+  Dog,
+  Fish,
+  PawPrint,
+  Rat,
+  Turtle,
+} from 'lucide-react-native';
 import React, { useEffect, useState } from 'react';
 import { PET_TYPES } from '@/constants/types';
 import { blobToDataUri, getPetImage } from '@/lib/api';
@@ -16,14 +30,14 @@ interface Props {
 }
 
 export default function SelectPetButton({
-                                          name,
-                                          type,
-                                          isPressable,
-                                          onPress,
-                                          imageUrl,
-                                          small = false,
-                                          isActive,
-                                        }: Props) {
+  name,
+  type,
+  isPressable,
+  onPress,
+  imageUrl,
+  small = false,
+  isActive,
+}: Props) {
   const [imageUri, setImageUri] = useState<string | undefined>(undefined);
   const buttonSize = small ? 80 : 125;
   let petIcon;
