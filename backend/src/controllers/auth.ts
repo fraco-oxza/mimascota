@@ -1,24 +1,31 @@
 import express from "express";
-import { 
-  ValidationError, 
-  AuthenticationError 
-} from "../types/errors";
-import { catchAsync, sendSuccess } from "../middleware/errorHandler";
 
-export const authorize = catchAsync(async (
+export async function authorize(
   request: express.Request,
   response: express.Response
-) => {
-  const { email, password } = request.body;
+) {
+  const { email, password } = await request.body;
 
-  if (!email || !password) {
-    throw new AuthenticationError("Email and password are required");
+  try {
+    const token = await request.app.locals.authService.createSession(
+      email,
+      password
+    );
+    response.status(200).send({ token });
+  } catch (err) {
+    if (err instanceof Error && (err.message === "Invalid password" || err.message === "User not found")) {
+      response.status(401).send({
+        error: "Invalid credentials. Please check your email and password."
+      });
+    } else if (err instanceof Error && err.message === "Database error") {
+      response.status(500).send({
+        error: "There was an issue connecting to the server. Please try again later."
+      });
+    } else {
+      console.error("Error details:", err);
+      response.status(500).send({
+        error: "Internal server error. Please try again later."
+      });
+    }
   }
-
-  const token = await request.app.locals.authService.createSession(
-    email,
-    password
-  );
-  
-  response.status(200).json({ token });
-});
+}
