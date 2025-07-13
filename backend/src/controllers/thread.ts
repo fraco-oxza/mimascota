@@ -1,57 +1,58 @@
 /// <reference path="../types/express.d.ts" />
 import { Request, Response } from "express";
 import { ThreadService } from "../services/thread";
+import { 
+  AuthenticationError, 
+  NotFoundError 
+} from "../types/errors";
+import { catchAsync, sendSuccess } from "../middleware/errorHandler";
 
-export const getThreads = async (req: Request, res: Response) => {
+export const getThreads = catchAsync(async (req: Request, res: Response) => {
   const { type } = req.query;
   const threadService: ThreadService = req.app.locals.threadService;
   const threads = await threadService.getThreads(type as string);
-  res.json(threads);
-};
+  sendSuccess(res, threads);
+});
 
-export const getThreadById = async (req: Request, res: Response): Promise<any> => {
+export const getThreadById = catchAsync(async (req: Request, res: Response): Promise<any> => {
   const { id } = req.params;
   const threadService: ThreadService = req.app.locals.threadService;
   
-  try {
-    const thread = await threadService.getThreadById(parseInt(id));
-    if (!thread) {
-      return res.status(404).json({ error: "Thread not found" });
-    }
-    res.json(thread);
-  } catch (error) {
-    res.status(500).json({ error: "Failed to fetch thread" });
+  const thread = await threadService.getThreadById(parseInt(id));
+  if (!thread) {
+    throw new NotFoundError("Thread");
   }
-};
+  sendSuccess(res, thread);
+});
 
-export const createThread = async (
+export const createThread = catchAsync(async (
   req: Request,
   res: Response
 ): Promise<any> => {
   if (!req.user) {
-    return res.status(401).json({ error: "Unauthorized" });
+    throw new AuthenticationError("Unauthorized");
   }
   const threadService: ThreadService = req.app.locals.threadService;
   const thread = await threadService.createThread({
     ...req.body,
     ownerId: req.user.id,
   });
-  res.status(201).json(thread);
-};
+  sendSuccess(res, thread, 201);
+});
 
-export const getThreadResponses = async (req: Request, res: Response) => {
+export const getThreadResponses = catchAsync(async (req: Request, res: Response) => {
   const { id } = req.params;
   const threadService: ThreadService = req.app.locals.threadService;
   const responses = await threadService.getThreadResponses(parseInt(id));
-  res.json(responses);
-};
+  sendSuccess(res, responses);
+});
 
-export const createResponse = async (
+export const createResponse = catchAsync(async (
   req: Request,
   res: Response
 ): Promise<any> => {
   if (!req.user) {
-    return res.status(401).json({ error: "Unauthorized" });
+    throw new AuthenticationError("Unauthorized");
   }
   const { id } = req.params;
   const threadService: ThreadService = req.app.locals.threadService;
@@ -60,59 +61,47 @@ export const createResponse = async (
     req.body.text,
     req.user.id
   );
-  res.status(201).json(response);
-};
+  sendSuccess(res, response, 201);
+});
 
-export const likeThread = async (req: Request, res: Response): Promise<any> => {
+export const likeThread = catchAsync(async (req: Request, res: Response): Promise<any> => {
   if (!req.user) {
-    return res.status(401).json({ error: "Unauthorized" });
+    throw new AuthenticationError("Unauthorized");
   }
   const { id } = req.params;
   const threadService: ThreadService = req.app.locals.threadService;
 
-  try {
-    await threadService.likeThread(parseInt(id), req.user.id);
-    res.status(200).json({ message: "Thread liked successfully" });
-  } catch (error) {
-    res.status(500).json({ error: "Failed to like thread" });
-  }
-};
+  await threadService.likeThread(parseInt(id), req.user.id);
+  sendSuccess(res, { message: "Thread liked successfully" });
+});
 
-export const unlikeThread = async (
+export const unlikeThread = catchAsync(async (
   req: Request,
   res: Response
 ): Promise<any> => {
   if (!req.user) {
-    return res.status(401).json({ error: "Unauthorized" });
+    throw new AuthenticationError("Unauthorized");
   }
   const { id } = req.params;
   const threadService: ThreadService = req.app.locals.threadService;
 
-  try {
-    await threadService.unlikeThread(parseInt(id), req.user.id);
-    res.status(200).json({ message: "Thread unliked successfully" });
-  } catch (error) {
-    res.status(500).json({ error: "Failed to unlike thread" });
-  }
-};
+  await threadService.unlikeThread(parseInt(id), req.user.id);
+  sendSuccess(res, { message: "Thread unliked successfully" });
+});
 
-export const getThreadLikeStatus = async (
+export const getThreadLikeStatus = catchAsync(async (
   req: Request,
   res: Response
 ): Promise<any> => {
   if (!req.user) {
-    return res.status(401).json({ error: "Unauthorized" });
+    throw new AuthenticationError("Unauthorized");
   }
   const { id } = req.params;
   const threadService: ThreadService = req.app.locals.threadService;
 
-  try {
-    const isLiked = await threadService.getThreadLikeStatus(
-      parseInt(id),
-      req.user.id
-    );
-    res.status(200).json({ isLiked });
-  } catch (error) {
-    res.status(500).json({ error: "Failed to get like status" });
-  }
-};
+  const isLiked = await threadService.getThreadLikeStatus(
+    parseInt(id),
+    req.user.id
+  );
+  sendSuccess(res, { isLiked });
+});
