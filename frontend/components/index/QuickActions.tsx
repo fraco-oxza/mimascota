@@ -51,7 +51,6 @@ export default function QuickActions() {
     setModalVisible(true);
 
     if (type === 'salud') {
-      setHealthSubtype('default');
       setMedicamento('');
       setDosis('');
       setVacuna('');
