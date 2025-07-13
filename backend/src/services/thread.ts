@@ -14,12 +14,12 @@ export interface ThreadService {
   ): Promise<typeof threadTable.$inferSelect>;
   getThreadResponses(
     threadId: number
-  ): Promise<(typeof responseTable.$inferSelect)[]>;
+  ): Promise<(typeof responseTable.$inferSelect & { ownerName: string })[]>;
   createResponse(
     threadId: number,
     text: string,
     ownerId: number
-  ): Promise<typeof responseTable.$inferSelect>;
+  ): Promise<typeof responseTable.$inferSelect & { ownerName: string }>;
   likeThread(threadId: number, ownerId: number): Promise<void>;
   unlikeThread(threadId: number, ownerId: number): Promise<void>;
   getThreadLikeStatus(threadId: number, ownerId: number): Promise<boolean>;
@@ -76,8 +76,16 @@ export class ThreadServiceWithPG implements ThreadService {
 
   async getThreadResponses(threadId: number) {
     return this.db
-      .select()
+      .select({
+        id: responseTable.id,
+        text: responseTable.text,
+        createdAt: responseTable.createdAt,
+        threadId: responseTable.threadId,
+        ownerId: responseTable.ownerId,
+        ownerName: ownerTable.name,
+      })
       .from(responseTable)
+      .innerJoin(ownerTable, eq(responseTable.ownerId, ownerTable.id))
       .where(eq(responseTable.threadId, threadId));
   }
 
@@ -86,7 +94,18 @@ export class ThreadServiceWithPG implements ThreadService {
       .insert(responseTable)
       .values({ threadId, text, ownerId })
       .returning();
-    return newResponse;
+    
+    // Get the owner name for the response
+    const ownerResult = await this.db
+      .select({ name: ownerTable.name })
+      .from(ownerTable)
+      .where(eq(ownerTable.id, ownerId))
+      .limit(1);
+    
+    return {
+      ...newResponse,
+      ownerName: ownerResult[0]?.name || 'Usuario desconocido'
+    };
   }
 
   async likeThread(threadId: number, ownerId: number): Promise<void> {

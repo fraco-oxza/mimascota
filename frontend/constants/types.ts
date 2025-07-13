@@ -86,6 +86,7 @@ export interface ThreadResponse {
   createdAt: Date;
   threadId: number;
   ownerId: number;
+  ownerName: string;
 }
 
 export interface ImageResponse {
