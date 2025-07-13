@@ -46,8 +46,9 @@ export class ThreadServiceWithPG implements ThreadService {
         threadCountResponses: sql<number>`COALESCE(COUNT(DISTINCT ${responseTable.id}), 0)`.as("threadCountResponses"),
       })
       .from(threadTable)
-      .innerJoin(threadLikeTable, eq(threadTable.id, threadLikeTable.threadId))
-      .innerJoin(responseTable, eq(threadTable.id, responseTable.threadId))
+      .innerJoin(ownerTable, eq(threadTable.ownerId, ownerTable.id))
+      .leftJoin(threadLikeTable, eq(threadTable.id, threadLikeTable.threadId))
+      .leftJoin(responseTable, eq(threadTable.id, responseTable.threadId))
       .groupBy(
         threadTable.id,
         threadTable.title,
@@ -55,7 +56,6 @@ export class ThreadServiceWithPG implements ThreadService {
         threadTable.createdAt,
         threadTable.ownerId,
         threadTable.threadType,
-        responseTable.threadId,
         ownerTable.name
       );
     
