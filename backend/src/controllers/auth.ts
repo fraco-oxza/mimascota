@@ -13,11 +13,19 @@ export async function authorize(
     );
     response.status(200).send({ token });
   } catch (err) {
-    if (err instanceof Error && err.message == "Invalid credentials") {
-      response.status(401).send({ error: "Invalid credentials" });
+    if (err instanceof Error && (err.message === "Invalid password" || err.message === "User not found")) {
+      response.status(401).send({
+        error: "Invalid credentials. Please check your email and password."
+      });
+    } else if (err instanceof Error && err.message === "Database error") {
+      response.status(500).send({
+        error: "There was an issue connecting to the server. Please try again later."
+      });
     } else {
-      console.error(err);
-      response.status(500).send({ error: "Internal server error" });
+      console.error("Error details:", err);
+      response.status(500).send({
+        error: "Internal server error. Please try again later."
+      });
     }
   }
 }

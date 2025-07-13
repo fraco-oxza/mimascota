@@ -144,7 +144,11 @@ export class MockPetService implements PetService {
         birthdayDate = birthday;
       }
     }
-
+    for (const pet of this.pets.values()) {
+      if (pet.chipNumber === chipNumber) {
+        throw new Error("Pet already exists");
+      }
+    }
     const id = this.counter++;
     this.pets.set(id, {
       ownerId,

@@ -8,9 +8,10 @@ import SearchBar from '@/components/ui/SearchBar';
 import Thread from '@/components/forum/Thread';
 import { router, useFocusEffect } from 'expo-router';
 import Filters from '@/components/forum/Filters';
-import { THREAD_TYPES, Thread as TypeThread } from '@/constants/types';
+import { Thread as TypeThread, THREAD_TYPES } from '@/constants/types';
 import { getThreads } from '@/lib/api';
 import { useAuthContext } from '@/contexts/AuthContext';
+import LoadingTextIndicator from '@/components/ui/LoadingTextIndicator';
 
 export default function Forum() {
   const { token, setToken } = useAuthContext();
@@ -20,6 +21,7 @@ export default function Forum() {
   const [activeFilters, setActiveFilters] = useState<Record<string, boolean>>({
     Everything: true,
   });
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const goToCreateNewThread = () => {
     router.replace('/new-thread');
@@ -35,8 +37,8 @@ export default function Forum() {
           activeFilters[
             THREAD_TYPES[
               thread.threadType as unknown as keyof typeof THREAD_TYPES
-            ]
-          ],
+              ]
+            ],
       );
     }
 
@@ -50,6 +52,7 @@ export default function Forum() {
     }
 
     setThreads(filtered);
+    setIsLoading(false);
   }, [allThreads, activeFilters, search]);
 
   const updateFilters = useCallback((filters: Record<string, boolean>) => {
@@ -58,19 +61,23 @@ export default function Forum() {
 
   useFocusEffect(
     useCallback(() => {
+      setIsLoading(true);
       fetchThreads();
     }, []),
   );
 
   const fetchThreads = async () => {
     const { data, error, statusCode } = await getThreads(token);
+
     if (statusCode === 401 || statusCode === 403) {
       setToken('');
       return;
     }
+
     if (error || data === null) {
       const errorMsg = error ? error : 'Error';
       console.error(errorMsg);
+
       return;
     }
 
@@ -128,31 +135,34 @@ export default function Forum() {
       </View>
       <Filters onFiltersChange={updateFilters}></Filters>
       <ScrollView showsVerticalScrollIndicator={true} style={{ marginTop: 16 }}>
-        {threads.map(thread => (
-          <Thread
-            key={thread.id}
-            title={thread.title}
-            description={thread.description}
-            tag={
-              THREAD_TYPES[
-                thread.threadType as unknown as keyof typeof THREAD_TYPES
-              ] || thread.threadType
-            }
-            createdAt={timeFormat(thread.createdAt.toString())}
-            author={thread.ownerName}
-            likes={thread.likeCount}
-            replies={thread.threadCountResponses}
-            onPress={() => {
-              (router as any).navigate({
-                pathname: '/thread-detail',
-                params: {
-                  threadId: thread.id,
-                },
-              });
-            }}
-            threadId={thread.id}
-          />
-        ))}
+        {isLoading && <LoadingTextIndicator text={'Cargando hilos...'} />}
+
+        {!isLoading &&
+          threads.map(thread => (
+            <Thread
+              key={thread.id}
+              title={thread.title}
+              description={thread.description}
+              tag={
+                THREAD_TYPES[
+                  thread.threadType as unknown as keyof typeof THREAD_TYPES
+                  ] || thread.threadType
+              }
+              createdAt={timeFormat(thread.createdAt.toString())}
+              author={thread.ownerName}
+              likes={thread.likeCount}
+              replies={thread.threadCountResponses}
+              onPress={() => {
+                (router as any).navigate({
+                  pathname: '/thread-detail',
+                  params: {
+                    threadId: thread.id,
+                  },
+                });
+              }}
+              threadId={thread.id}
+            />
+          ))}
       </ScrollView>
     </DefaultLayout>
   );
