@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Entypo, FontAwesome5, MaterialCommunityIcons } from '@expo/vector-icons';
+import { FontAwesome5 } from '@expo/vector-icons';
 import { COLORS, LIB, MISC } from '@/constants/styles';
 import { getRegisters } from '@/lib/api';
 import { useAuthContext } from '@/contexts/AuthContext';
@@ -14,10 +14,14 @@ export default function RecentActivity() {
 
   const fetchActivities = async () => {
     if (!selectedPet?.id) return;
-    const { data, error } = await getRegisters(token, selectedPet.id.toString());
+    const { data, error } = await getRegisters(
+      token,
+      selectedPet.id.toString(),
+    );
     if (!error && data) {
-      const sorted = [...data].sort((a, b) =>
-        new Date(b.visitDate).getTime() - new Date(a.visitDate).getTime()
+      const sorted = [...data].sort(
+        (a, b) =>
+          new Date(b.visitDate).getTime() - new Date(a.visitDate).getTime(),
       );
       setActivities(sorted);
     } else {
@@ -32,17 +36,13 @@ export default function RecentActivity() {
     }, 2000);
 
     return () => clearInterval(interval);
-  }, [selectedPet]);
+  }, [fetchActivities, selectedPet]);
 
   const getIcon = (type: string) => {
     switch (type.toLowerCase()) {
       case 'evento':
         return (
-          <FontAwesome5
-            name="bell"
-            size={MISC.midIconSize}
-            color="#ffdc2d"
-          />
+          <FontAwesome5 name="bell" size={MISC.midIconSize} color="#ffdc2d" />
         );
       case 'food':
         return (
@@ -57,7 +57,9 @@ export default function RecentActivity() {
           <FontAwesome5 name="tint" size={MISC.midIconSize} color="#1D5B82" />
         );
       case 'paseo':
-        return <FontAwesome5 name="tree" size={MISC.midIconSize} color="#207325" />;
+        return (
+          <FontAwesome5 name="tree" size={MISC.midIconSize} color="#207325" />
+        );
       case 'salud':
         return (
           <FontAwesome5
@@ -109,7 +111,7 @@ export default function RecentActivity() {
                   </View>
                 </View>
                 <Text style={styles.value}>
-                  {formatDate(activity.visitDate ?? '')}
+                  {formatDate((activity.visitDate as string) ?? '')}
                 </Text>
               </View>
             );
