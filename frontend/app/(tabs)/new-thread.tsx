@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
     fontWeight: 500,
   },
   threadHeaderIcon: {
-    backgroundColor: COLORS.iconCircle,
+    backgroundColor: COLORS.pink,
     padding: 20,
     borderRadius: '50%',
   },

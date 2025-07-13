@@ -167,11 +167,11 @@ export default function QuickActions() {
   const getModalColor = () => {
     switch (actionType) {
       case 'salud':
-        return COLORS.healthContainer;
+        return COLORS.lightPink;
       case 'baño':
-        return COLORS.ShowerContainer;
+        return COLORS.lightBlue;
       case 'paseo':
-        return COLORS.rideContainer;
+        return COLORS.lightGreen;
       default:
         return COLORS.base;
     }
@@ -180,11 +180,11 @@ export default function QuickActions() {
   const getTextColor = () => {
     switch (actionType) {
       case 'salud':
-        return COLORS.healthText;
+        return COLORS.darkRed;
       case 'baño':
-        return COLORS.showerText;
+        return COLORS.darkBlue;
       case 'paseo':
-        return COLORS.rideText;
+        return COLORS.darkGreen;
       default:
         return COLORS.gray;
     }
@@ -195,27 +195,27 @@ export default function QuickActions() {
       <Text style={styles.title}>Acciones rápidas</Text>
       <View style={styles.actionsRow}>
         <TouchableOpacity
-          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.healthContainer }]}
+          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.lightPink }]}
           onPress={() => openModal('salud')}
         >
-          <FontAwesome name="heartbeat" size={MISC.largeIconSize} color={COLORS.healthText} />
-          <Text style={[styles.label, { color: COLORS.healthText }]}>Salud</Text>
+          <FontAwesome name="heartbeat" size={MISC.largeIconSize} color={COLORS.darkRed} />
+          <Text style={[styles.label, { color: COLORS.darkRed }]}>Salud</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.ShowerContainer }]}
+          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.lightBlue }]}
           onPress={() => openModal('baño')}
         >
-          <FontAwesome5 name="shower" size={MISC.largeIconSize} color={COLORS.showerText} />
-          <Text style={[styles.label, { color: COLORS.showerText }]}>Baño</Text>
+          <FontAwesome5 name="shower" size={MISC.largeIconSize} color={COLORS.darkBlue} />
+          <Text style={[styles.label, { color: COLORS.darkBlue }]}>Baño</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.rideContainer }]}
+          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.lightGreen }]}
           onPress={() => openModal('paseo')}
         >
-          <FontAwesome5 name="tree" size={MISC.largeIconSize} color={COLORS.rideText} />
-          <Text style={[styles.label, { color: COLORS.rideText }]}>Paseo</Text>
+          <FontAwesome5 name="tree" size={MISC.largeIconSize} color={COLORS.darkGreen} />
+          <Text style={[styles.label, { color: COLORS.darkGreen }]}>Paseo</Text>
         </TouchableOpacity>
       </View>
 
@@ -308,8 +308,10 @@ export default function QuickActions() {
                       styles.optionButton,
                       {
                         backgroundColor:
-                          bathOption === option ? COLORS.showerText : COLORS.base,
-                        borderColor: COLORS.showerText,
+                          bathOption === option
+                            ? COLORS.darkBlue
+                            : COLORS.base,
+                        borderColor: COLORS.darkBlue,
                         borderWidth: 1,
                       },
                     ]}
@@ -317,10 +319,9 @@ export default function QuickActions() {
                   >
                     <Text
                       style={{
-                        color:
-                          bathOption === option
-                            ? COLORS.ShowerContainer
-                            : COLORS.showerText,
+                        color: bathOption === option
+                          ? COLORS.lightBlue
+                          : COLORS.darkBlue,
                         fontWeight: 'bold',
                         textAlign: 'center',
                       }}

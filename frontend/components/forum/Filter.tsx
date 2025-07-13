@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import { COLORS, MISC } from '@/constants/styles';
+import { THREAD_TYPES } from '@/constants/types';
 
 interface Props {
   text: string;
@@ -8,13 +9,13 @@ interface Props {
   onToggle: (selected: boolean) => void;
 }
 
-export default function Filters({ text, selected, onToggle }: Props) {
+export default function Filter({ text, selected, onToggle }: Props) {
   return (
     <Pressable onPress={() => onToggle(!selected)}>
       <View
         style={selected ? styles.containerAccent : styles.containerSecondary}>
         <Text style={selected ? styles.textAccent : styles.textSecondary}>
-          {text}
+          {selected && text === '❓ Ayuda' ? '❔ Ayuda' : text}
         </Text>
       </View>
     </Pressable>

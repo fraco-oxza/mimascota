@@ -14,21 +14,21 @@ import FadingText from '@/components/ui/FadingText';
 import RouteHeader from '@/components/ui/RouteHeader';
 
 const TAG_COLORS: Record<string, string> = {
-  'Ayuda': COLORS.accent,
-  'Adopción': COLORS.rideContainer,
-  'Salud': COLORS.healthContainer,
-  'Entrenamiento': COLORS.ShowerContainer,
-  'General': COLORS.primary,
-  'Perdidos': COLORS.red,
+  Ayuda: COLORS.helpFntClr,
+  Adopcion: COLORS.adoptionFntClr,
+  Salud: COLORS.healthFntClr,
+  General: COLORS.generalFntClr,
+  Perdidos: COLORS.lostFntClr,
+  Entrenamiento: COLORS.trainingFntClr,
 };
 
 const TAG_TEXT_COLORS: Record<string, string> = {
-  'Ayuda': COLORS.base,
-  'Adopción': COLORS.rideText,
-  'Salud': COLORS.healthText,
-  'Entrenamiento': COLORS.showerText,
-  'General': COLORS.base,
-  'Perdidos': COLORS.base,
+  Ayuda: COLORS.helpTagClr,
+  Adopcion: COLORS.adoptionTagClr,
+  Salud: COLORS.healthTagClr,
+  General: COLORS.generalTagClr,
+  Perdidos: COLORS.lostTagClr,
+  Entrenamiento: COLORS.trainingTagClr,
 };
 
 export default function ThreadDetail() {

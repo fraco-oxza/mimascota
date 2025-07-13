@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    color: COLORS.foodText,
+    color: COLORS.gold,
     fontWeight: 'bold',
     fontSize: MISC.midFontSize,
   },
@@ -383,7 +383,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   linkText: {
-    color: COLORS.foodText,
+    color: COLORS.gold,
     fontSize: MISC.minimumFontSize,
     textAlign: 'center',
     textDecorationLine: 'underline',
