@@ -1,8 +1,8 @@
 import DefaultLayout from '@/components/ui/DefaultLayout';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import TextHeader from '@/components/ui/TextHeader';
 import React, { useCallback, useEffect, useState } from 'react';
-import { COLORS } from '@/constants/styles';
+import { COLORS, LIB } from '@/constants/styles';
 import IconTextButton from '@/components/ui/IconTextButton';
 import SearchBar from '@/components/ui/SearchBar';
 import Thread from '@/components/forum/Thread';
@@ -12,6 +12,7 @@ import { Thread as TypeThread, THREAD_TYPES } from '@/constants/types';
 import { getThreads } from '@/lib/api';
 import { useAuthContext } from '@/contexts/AuthContext';
 import LoadingTextIndicator from '@/components/ui/LoadingTextIndicator';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 export default function Forum() {
   const { token, setToken } = useAuthContext();
@@ -22,6 +23,7 @@ export default function Forum() {
     Everything: true,
   });
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isEmpty, setIsEmpty] = useState<boolean>(true);
 
   const goToCreateNewThread = () => {
     router.replace('/new-thread');
@@ -37,8 +39,8 @@ export default function Forum() {
           activeFilters[
             THREAD_TYPES[
               thread.threadType as unknown as keyof typeof THREAD_TYPES
-              ]
-            ],
+            ]
+          ],
       );
     }
 
@@ -53,7 +55,12 @@ export default function Forum() {
 
     setThreads(filtered);
     setIsLoading(false);
-  }, [allThreads, activeFilters, search]);
+    if (threads.length === 0) {
+      setIsEmpty(true);
+    } else {
+      setIsEmpty(false);
+    }
+  }, [allThreads, activeFilters, search, threads.length]);
 
   const updateFilters = useCallback((filters: Record<string, boolean>) => {
     setActiveFilters(filters);
@@ -63,6 +70,7 @@ export default function Forum() {
     useCallback(() => {
       setIsLoading(true);
       fetchThreads();
+      setSearch('');
     }, []),
   );
 
@@ -136,7 +144,14 @@ export default function Forum() {
       <Filters onFiltersChange={updateFilters}></Filters>
       <ScrollView showsVerticalScrollIndicator={true} style={{ marginTop: 16 }}>
         {isLoading && <LoadingTextIndicator text={'Cargando hilos...'} />}
-
+        {!isLoading && isEmpty && (
+          <View>
+            <Text style={styles.sadEmoji}>😟</Text>
+            <Text style={styles.noThreadsText}>
+              Ups! No se encontraron hilos
+            </Text>
+          </View>
+        )}
         {!isLoading &&
           threads.map(thread => (
             <Thread
@@ -146,7 +161,7 @@ export default function Forum() {
               tag={
                 THREAD_TYPES[
                   thread.threadType as unknown as keyof typeof THREAD_TYPES
-                  ] || thread.threadType
+                ] || thread.threadType
               }
               createdAt={timeFormat(thread.createdAt.toString())}
               author={thread.ownerName}
@@ -183,5 +198,17 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     justifyContent: 'center',
     marginBottom: 14,
+  },
+  sadEmoji: {
+    marginTop: 20,
+    fontSize: 48,
+    textAlign: 'center',
+  },
+  noThreadsText: {
+    marginTop: 10,
+    fontSize: 24,
+    fontWeight: '400',
+    color: COLORS.primaryDk,
+    textAlign: 'center',
   },
 });
