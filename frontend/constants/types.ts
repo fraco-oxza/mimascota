@@ -61,6 +61,7 @@ export interface Thread {
   threadType: typeof THREAD_TYPES;
   createdAt: Date;
   ownerId: string;
+  ownerName: string;
   likeCount: number;
   threadCountResponses: number;
 }

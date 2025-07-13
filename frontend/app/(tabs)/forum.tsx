@@ -139,7 +139,7 @@ export default function Forum() {
               ] || thread.threadType
             }
             createdAt={timeFormat(thread.createdAt.toString())}
-            author={`Usuario #${thread.ownerId}`}
+            author={thread.ownerName}
             likes={thread.likeCount}
             replies={thread.threadCountResponses}
             onPress={() => {
@@ -153,7 +153,7 @@ export default function Forum() {
                     THREAD_TYPES[
                       thread.threadType as unknown as keyof typeof THREAD_TYPES
                     ] || thread.threadType,
-                  author: `Usuario #${thread.ownerId}`,
+                  author: thread.ownerName,
                   createdAt: thread.createdAt.toString(),
                   likes: thread.likeCount.toString(),
                 },
