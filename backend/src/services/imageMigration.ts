@@ -104,7 +104,7 @@ export class ImageMigrationService {
           const response = await this.s3Client.send(getCommand);
           const imageBuffer = Buffer.from(await response.Body!.transformToByteArray());
 
-          // Convert to WebP
+          // Convert to WebP and resize
           const webpBuffer = await this.convertToWebP(imageBuffer);
 
           // Generate new filename and S3 key
@@ -112,7 +112,7 @@ export class ImageMigrationService {
           const newFilename = `${imageId}.webp`;
           const newS3Key = `images/${newFilename}`;
 
-          // Upload WebP version to S3
+          // Upload WebP version to S3 (this will replace the existing file if it has the same key)
           const putCommand = new PutObjectCommand({
             Bucket: this.bucketName,
             Key: newS3Key,
@@ -133,17 +133,6 @@ export class ImageMigrationService {
               s3Key: newS3Key,
             })
             .where(eq(imageTable.id, image.id));
-
-          // Delete original image from S3
-          try {
-            const deleteCommand = new DeleteObjectCommand({
-              Bucket: image.s3Bucket,
-              Key: image.s3Key,
-            });
-            await this.s3Client.send(deleteCommand);
-          } catch (deleteError) {
-            console.warn(`⚠️  Could not delete original ${image.filename}:`, deleteError);
-          }
 
           console.log(`✅ Processed ${image.filename} -> ${newFilename} (resized to 128x128)`);
           converted++;
