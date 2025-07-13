@@ -88,7 +88,7 @@ export default function RegisterScreen() {
       setToken(dataSession.token);
 
       router.replace({
-        pathname: `/`,
+        pathname: "/",
       });
 
       setIsLoading(false);

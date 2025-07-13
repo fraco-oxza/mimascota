@@ -60,7 +60,7 @@ export default function LoginScreen() {
       setToken(data.token);
 
       router.replace({
-        pathname: `/`,
+        pathname: "/",
       });
     } catch (e) {
       showMessage('Algo pasó :$');
