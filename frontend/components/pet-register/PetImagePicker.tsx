@@ -41,8 +41,8 @@ export default function PetImagePicker({ setValue, value }: Props) {
             iconColor={COLORS.background}
             style={styles.uploadImageButton}
           />
-          <View style={styles.uploadImageFirstCircle}></View>
-          <View style={styles.uploadImageSecondCircle}></View>
+          <View style={styles.uploadImageFirstCircle} />
+          <View style={styles.uploadImageSecondCircle} />
         </GradientBackground>
       </>
     );

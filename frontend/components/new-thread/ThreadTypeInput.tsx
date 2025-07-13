@@ -69,7 +69,7 @@ export default function ThreadTypeInput({ value, setValue, errorMsg }: Props) {
             setValue={setValue}
             text={t.text}
             iconEmoji={t.iconEmoji}
-            isSelected={value === t.value}></ThreadTypeButton>
+            isSelected={value === t.value} />
         ))}
       </View>
       {errorMsg && <Text style={styles.errorText}>{errorMsg}</Text>}
