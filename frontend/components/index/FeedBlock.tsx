@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: MISC.borderRadius,
     gap: 10,
-    elevation: 2,
+    marginHorizontal: 8,
   },
   header: {
     flexDirection: 'row',

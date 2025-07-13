@@ -33,7 +33,7 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   spacedBlock: {
-    marginTop: 16,
+    marginTop: 24,
   },
   linkContainer: {
     marginTop: 24,

@@ -201,6 +201,7 @@ export default function RecentActivity() {
 const styles = StyleSheet.create({
   container: {
     gap: 12,
+    marginHorizontal: 8,
   },
   scroll: {
     flexGrow: 1,

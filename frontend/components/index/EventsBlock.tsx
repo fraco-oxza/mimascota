@@ -314,6 +314,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.lighterPink,
     padding: 16,
     borderRadius: MISC.borderRadius,
+    marginHorizontal: 8,
   },
   header: {
     flexDirection: 'row',

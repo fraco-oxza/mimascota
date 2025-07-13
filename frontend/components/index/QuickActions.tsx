@@ -23,32 +23,16 @@ export default function QuickActions() {
   const { selectedPet } = usePetContext();
 
   const [modalVisible, setModalVisible] = useState(false);
-  const [actionType, setActionType] = useState<
-    'salud' | 'baño' | 'paseo' | 'necesidades' | null
-  >(null);
+  const [actionType, setActionType] = useState<'salud' | 'baño' | 'paseo' | 'necesidades' | null>(null);
   const [description, setDescription] = useState('');
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [bathOption, setBathOption] = useState<'baño' | 'baño antipulgas'>(
-    'baño',
-  );
+  const [bathOption, setBathOption] = useState<'baño' | 'baño antipulgas'>('baño');
   const [duracionPaseo, setDuracionPaseo] = useState('');
-  const [healthSubtype, setHealthSubtype] = useState<
-    | 'default'
-    | 'control'
-    | 'vacuna'
-    | 'medicamento'
-    | 'enfermedad'
-    | 'sintomas'
-    | 'otro'
-  >('control');
-  const [necesidadTipo, setNecesidadTipo] = useState<'pipí' | 'popó' | 'ambos'>(
-    'pipí',
-  );
-  const [necesidadEstado, setNecesidadEstado] = useState<'normal' | 'anormal'>(
-    'normal',
-  );
+  const [healthSubtype, setHealthSubtype] = useState<'default' | 'control' | 'vacuna' | 'medicamento' | 'enfermedad' | 'sintomas'| 'otro' >('control');
+  const [necesidadTipo, setNecesidadTipo] = useState<'pipí' | 'popó' | 'ambos'>('pipí');
+  const [necesidadEstado, setNecesidadEstado] = useState<'normal' | 'anormal'>('normal');
   const [descripcionIrregularidad, setDescripcionIrregularidad] = useState('');
 
   const [medicamento, setMedicamento] = useState('');
@@ -131,10 +115,7 @@ export default function QuickActions() {
           break;
         case 'medicamento':
           if (!medicamento.trim() || !dosis.trim()) {
-            Alert.alert(
-              'Error',
-              'Ingresa el nombre y la dosis del medicamento',
-            );
+            Alert.alert('Error', 'Ingresa el nombre y la dosis del medicamento');
             return;
           }
           finalDescription = `Medicamento: ${medicamento.trim()}, Dosis: ${dosis.trim()}`;
@@ -176,7 +157,6 @@ export default function QuickActions() {
         finalDescription = 'Paseo sin duración';
       }
     }
-
     if (actionType === 'necesidades') {
       finalType = 'necesidades';
       if (necesidadEstado === 'anormal' && !descripcionIrregularidad.trim()) {
@@ -184,9 +164,7 @@ export default function QuickActions() {
         return;
       }
       finalDescription = `Tipo: ${necesidadTipo}, Estado: ${necesidadEstado}${
-        necesidadEstado === 'anormal'
-          ? `, Detalle: ${descripcionIrregularidad.trim()}`
-          : ''
+        necesidadEstado === 'anormal' ? `, Detalle: ${descripcionIrregularidad.trim()}` : ''
       }`;
     }
 
@@ -253,27 +231,17 @@ export default function QuickActions() {
             LIB.shadow,
             { backgroundColor: COLORS.lightPink },
           ]}
-          onPress={() => openModal('salud')}>
-          <FontAwesome
-            name="heartbeat"
-            size={MISC.largeIconSize}
-            color={COLORS.darkRed}
-          />
+          onPress={() => openModal('salud')}
+        >
+          <FontAwesome name="heartbeat" size={MISC.largeIconSize} color={COLORS.darkRed} />
           <Text style={[styles.label, { color: COLORS.darkRed }]}>Salud</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[
-            styles.card,
-            LIB.shadow,
-            { backgroundColor: COLORS.lightBlue },
-          ]}
-          onPress={() => openModal('baño')}>
-          <FontAwesome5
-            name="shower"
-            size={MISC.largeIconSize}
-            color={COLORS.darkBlue}
-          />
+          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.lightBlue }]}
+          onPress={() => openModal('baño')}
+        >
+          <FontAwesome5 name="shower" size={MISC.largeIconSize} color={COLORS.darkBlue} />
           <Text style={[styles.label, { color: COLORS.darkBlue }]}>Baño</Text>
         </TouchableOpacity>
 
@@ -283,12 +251,9 @@ export default function QuickActions() {
             LIB.shadow,
             { backgroundColor: COLORS.lightGreen },
           ]}
-          onPress={() => openModal('paseo')}>
-          <FontAwesome5
-            name="tree"
-            size={MISC.largeIconSize}
-            color={COLORS.darkGreen}
-          />
+          onPress={() => openModal('paseo')}
+        >
+          <FontAwesome5 name="tree" size={MISC.largeIconSize} color={COLORS.darkGreen} />
           <Text style={[styles.label, { color: COLORS.darkGreen }]}>Paseo</Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -297,24 +262,17 @@ export default function QuickActions() {
             LIB.shadow,
             { backgroundColor: COLORS.lightBrown },
           ]}
-          onPress={() => openModal('necesidades' as any)}>
-          <FontAwesome5
-            name="poop"
-            size={MISC.largeIconSize}
-            color={COLORS.darkBrown}
-          />
+          onPress={() => openModal('necesidades' as any)}
+        >
+          <FontAwesome5 name="poop" size={MISC.largeIconSize} color={COLORS.darkBrown} />
           <Text style={[styles.label, { color: COLORS.darkBrown }]}>WC</Text>
         </TouchableOpacity>
+
       </View>
 
-      <Modal
-        animationType="slide"
-        transparent={true}
-        visible={modalVisible}
-        onRequestClose={closeModal}>
+      <Modal animationType="slide" transparent={true} visible={modalVisible} onRequestClose={closeModal}>
         <View style={styles.modalOverlay}>
-          <View
-            style={[styles.modalContent, { backgroundColor: getModalColor() }]}>
+          <View style={[styles.modalContent, { backgroundColor: getModalColor() }]}>
             <Text style={[styles.modalTitle, { color: getTextColor() }]}>
               Registrar {actionType}
             </Text>
@@ -324,13 +282,11 @@ export default function QuickActions() {
                 <View style={styles.stepperControls}>
                   <TouchableOpacity
                     onPress={() => {
-                      const nueva = Math.max(
-                        0,
-                        Number(duracionPaseo || '0') - 1,
-                      );
+                      const nueva = Math.max(0, Number(duracionPaseo || '0') - 1);
                       setDuracionPaseo(nueva === 0 ? '' : String(nueva));
                     }}
-                    style={styles.stepButton}>
+                    style={styles.stepButton}
+                  >
                     <Text style={styles.stepText}>−</Text>
                   </TouchableOpacity>
 
@@ -339,7 +295,7 @@ export default function QuickActions() {
                     value={duracionPaseo}
                     placeholder="0"
                     keyboardType="numeric"
-                    onChangeText={text => {
+                    onChangeText={(text) => {
                       const soloNumeros = text.replace(/[^0-9]/g, '');
                       setDuracionPaseo(soloNumeros);
                     }}
@@ -350,7 +306,8 @@ export default function QuickActions() {
                       const nueva = Number(duracionPaseo || '0') + 1;
                       setDuracionPaseo(String(nueva));
                     }}
-                    style={styles.stepButton}>
+                    style={styles.stepButton}
+                  >
                     <Text style={styles.stepText}>+</Text>
                   </TouchableOpacity>
                 </View>
@@ -362,8 +319,9 @@ export default function QuickActions() {
                 <View style={styles.pickerWrapper}>
                   <Picker
                     selectedValue={healthSubtype}
-                    onValueChange={value => setHealthSubtype(value)}
-                    dropdownIconColor={getTextColor()}>
+                    onValueChange={(value) => setHealthSubtype(value)}
+                    dropdownIconColor={getTextColor()}
+                  >
                     <Picker.Item label="Control veterinario" value="control" />
                     <Picker.Item label="Vacuna" value="vacuna" />
                     <Picker.Item label="Medicamento" value="medicamento" />
@@ -431,21 +389,22 @@ export default function QuickActions() {
 
             {actionType === 'baño' && (
               <View style={styles.selector}>
-                {['baño', 'baño antipulgas'].map(option => (
+                {['baño', 'baño antipulgas'].map((option) => (
                   <TouchableOpacity
                     key={option}
                     style={[
                       styles.optionButton,
                       {
                         backgroundColor:
-                          bathOption === option ? COLORS.darkBlue : COLORS.base,
+                          bathOption === option
+                            ? COLORS.darkBlue
+                            : COLORS.base,
                         borderColor: COLORS.darkBlue,
                         borderWidth: 1,
                       },
                     ]}
-                    onPress={() =>
-                      setBathOption(option as 'baño' | 'baño antipulgas')
-                    }>
+                    onPress={() => setBathOption(option as 'baño' | 'baño antipulgas')}
+                  >
                     <Text
                       style={{
                         color:
@@ -454,7 +413,8 @@ export default function QuickActions() {
                             : COLORS.darkBlue,
                         fontWeight: 'bold',
                         textAlign: 'center',
-                      }}>
+                      }}
+                    >
                       {option.charAt(0).toUpperCase() + option.slice(1)}
                     </Text>
                   </TouchableOpacity>
@@ -465,29 +425,20 @@ export default function QuickActions() {
               <>
                 <Text style={styles.label}>Tipo:</Text>
                 <View style={styles.selector}>
-                  {['pipí', 'popó', 'ambos'].map(option => (
+                  {['pipí', 'popó', 'ambos'].map((option) => (
                     <TouchableOpacity
                       key={option}
                       style={[
                         styles.optionButton,
                         {
-                          backgroundColor:
-                            necesidadTipo === option
-                              ? COLORS.darkBrown
-                              : COLORS.base,
+                          backgroundColor: necesidadTipo === option ? COLORS.darkBrown : COLORS.base,
                           borderColor: COLORS.darkBrown,
                           borderWidth: 1,
                         },
                       ]}
-                      onPress={() =>
-                        setNecesidadTipo(option as 'pipí' | 'popó' | 'ambos')
-                      }>
-                      <Text
-                        style={
-                          necesidadTipo === option
-                            ? styles.optionTextSelected
-                            : styles.optionTextUnselected
-                        }>
+                      onPress={() => setNecesidadTipo(option as 'pipí' | 'popó' | 'ambos')}
+                    >
+                      <Text style={necesidadTipo === option ? styles.optionTextSelected : styles.optionTextUnselected}>
                         {option}
                       </Text>
                     </TouchableOpacity>
@@ -496,32 +447,24 @@ export default function QuickActions() {
 
                 <Text style={styles.label}>Estado:</Text>
                 <View style={styles.selector}>
-                  {['normal', 'anormal'].map(option => (
+                  {['normal', 'anormal'].map((option) => (
                     <TouchableOpacity
                       key={option}
                       style={[
                         styles.optionButton,
                         {
-                          backgroundColor:
-                            necesidadEstado === option
-                              ? COLORS.darkBrown
-                              : COLORS.base,
+                          backgroundColor: necesidadEstado === option ? COLORS.darkBrown : COLORS.base,
                           borderColor: COLORS.darkBrown,
                           borderWidth: 1,
                         },
                       ]}
-                      onPress={() =>
-                        setNecesidadEstado(option as 'normal' | 'anormal')
-                      }>
-                      <Text
-                        style={{
-                          color:
-                            necesidadEstado === option
-                              ? '#FFF5E5'
-                              : COLORS.darkBrown,
-                          fontWeight: 'bold',
-                          textAlign: 'center',
-                        }}>
+                      onPress={() => setNecesidadEstado(option as 'normal' | 'anormal')}
+                    >
+                      <Text style={{
+                        color: necesidadEstado === option ? '#FFF5E5' : COLORS.darkBrown,
+                        fontWeight: 'bold',
+                        textAlign: 'center',
+                      }}>
                         {option === 'normal' ? 'Normal' : 'Anormal'}
                       </Text>
                     </TouchableOpacity>
@@ -540,12 +483,8 @@ export default function QuickActions() {
               </>
             )}
 
-            <TouchableOpacity
-              style={styles.dateButton}
-              onPress={() => setShowDatePicker(true)}>
-              <Text style={styles.dateButtonText}>
-                {formatDate(selectedDate)}
-              </Text>
+            <TouchableOpacity style={styles.dateButton} onPress={() => setShowDatePicker(true)}>
+              <Text style={styles.dateButtonText}>{formatDate(selectedDate)}</Text>
               <Ionicons name="calendar-outline" size={20} color={COLORS.gray} />
             </TouchableOpacity>
 
@@ -559,22 +498,17 @@ export default function QuickActions() {
             )}
 
             <View style={styles.modalFooter}>
-              <TouchableOpacity
-                onPress={closeModal}
-                style={styles.cancelButton}>
+              <TouchableOpacity onPress={closeModal} style={styles.cancelButton}>
                 <Text style={styles.cancelText}>Cancelar</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={handleSave}
                 style={[
                   styles.saveButtonBase,
-                  {
-                    backgroundColor: loading
-                      ? COLORS.placeHolderText
-                      : getTextColor(),
-                  },
+                  { backgroundColor: loading ? COLORS.placeHolderText : getTextColor() },
                 ]}
-                disabled={loading}>
+                disabled={loading}
+              >
                 <Text style={[styles.saveText, { color: COLORS.base }]}>
                   {loading ? 'Guardando...' : 'Guardar'}
                 </Text>
@@ -583,6 +517,7 @@ export default function QuickActions() {
           </View>
         </View>
       </Modal>
+
     </View>
   );
 }
@@ -590,6 +525,7 @@ export default function QuickActions() {
 const styles = StyleSheet.create({
   container: {
     gap: 12,
+    marginHorizontal: 8,
   },
   title: {
     color: COLORS.placeHolderText,
@@ -740,4 +676,5 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     textAlign: 'center',
   },
+
 });
