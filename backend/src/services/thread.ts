@@ -56,7 +56,6 @@ export class ThreadServiceWithPG implements ThreadService {
         threadTable.ownerId,
         threadTable.threadType,
         responseTable.threadId
-        responseTable.threadId
       );
     
     if (type && threadTypeEnum.enumValues.includes(type as any)) {
