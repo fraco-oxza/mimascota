@@ -9,6 +9,22 @@ export const getThreads = async (req: Request, res: Response) => {
   res.json(threads);
 };
 
+export const getThreadById = async (req: Request, res: Response): Promise<any> => {
+  const { id } = req.params;
+  const threadService: ThreadService = req.app.locals.threadService;
+  
+  try {
+    const thread = await threadService.getThreadById(parseInt(id));
+    if (!thread) {
+      return res.status(404).json({ error: "Thread not found" });
+    }
+    res.json(thread);
+  } catch (error) {
+    console.error("Error fetching thread:", error);
+    res.status(500).json({ error: "Failed to fetch thread" });
+  }
+};
+
 export const createThread = async (
   req: Request,
   res: Response

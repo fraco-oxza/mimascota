@@ -9,6 +9,7 @@ describe("Thread Likes API", () => {
 
   const mockThreadService: ThreadService = {
     getThreads: jest.fn(),
+    getThreadById: jest.fn(),
     createThread: jest.fn(),
     getThreadResponses: jest.fn(),
     createResponse: jest.fn(),

@@ -147,15 +147,6 @@ export default function Forum() {
                 pathname: '/thread-detail',
                 params: {
                   threadId: thread.id,
-                  title: thread.title,
-                  description: thread.description,
-                  tag:
-                    THREAD_TYPES[
-                      thread.threadType as unknown as keyof typeof THREAD_TYPES
-                    ] || thread.threadType,
-                  author: thread.ownerName,
-                  createdAt: thread.createdAt.toString(),
-                  likes: thread.likeCount.toString(),
                 },
               });
             }}
