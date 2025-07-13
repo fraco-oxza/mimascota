@@ -180,6 +180,7 @@ export default function EventsBlock() {
     }
   };
 
+  // @ts-ignore
   const displayedEvents = showAll ? events : events.slice(0, 2);
 
   return (
@@ -198,7 +199,7 @@ export default function EventsBlock() {
 
         <ScrollView
           style={showAll ? styles.scrollExpanded : styles.scrollCompact}>
-          {displayedEvents.length > 0 ? (
+          {displayedEvents &&  displayedEvents.length > 0 ? (
             displayedEvents.map(event => (
               <View key={event.id}>
                 <TouchableOpacity

@@ -6,11 +6,22 @@ import { getRegisters } from '@/lib/api';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { usePetContext } from '@/contexts/PetContext';
 import { PetRegister } from '@/constants/types';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 export default function RecentActivity() {
   const { token } = useAuthContext();
   const { selectedPet } = usePetContext();
   const [activities, setActivities] = useState<PetRegister[]>([]);
+  const [filterType, setFilterType] = useState<'all' | string>('all');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
+  const FILTERS = [
+    { label: 'Todo', value: 'all' },
+    { label: 'Evento', value: 'evento' },
+    { label: 'Alimentación', value: 'food' },
+    { label: 'Paseo', value: 'paseo' },
+    { label: 'Salud', value: 'salud' },
+    { label: 'Baño', value: 'baño' },
+  ];
 
   const fetchActivities = async () => {
     if (!selectedPet?.id) return;
@@ -23,6 +34,22 @@ export default function RecentActivity() {
     } else {
       setActivities([]);
     }
+  };
+
+  const getFilteredActivities = () => {
+    let filtered = [...activities];
+
+    if (filterType !== 'all') {
+      filtered = filtered.filter((act) => act.tipo.toLowerCase() === filterType.toLowerCase());
+    }
+
+    filtered.sort((a, b) => {
+      const dateA = new Date(a.visitDate).getTime();
+      const dateB = new Date(b.visitDate).getTime();
+      return sortOrder === 'asc' ? dateA - dateB : dateB - dateA;
+    });
+
+    return filtered;
   };
 
   useEffect(() => {
@@ -38,10 +65,10 @@ export default function RecentActivity() {
     switch (type.toLowerCase()) {
       case 'evento':
         return (
-          <FontAwesome5
-            name="bell"
+          <Ionicons
+            name="time-outline"
             size={MISC.midIconSize}
-            color="#ffdc2d"
+            color={COLORS.mediumPurple}
           />
         );
       case 'food':
@@ -81,7 +108,7 @@ export default function RecentActivity() {
     }
   };
 
-  const formatDate = (dateStr: string) => {
+  const formatDate = (dateStr: string | number | Date) => {
     if (!dateStr) return '';
     const date = new Date(dateStr);
     return date.toLocaleDateString('es-CL', {
@@ -94,9 +121,29 @@ export default function RecentActivity() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Actividad reciente</Text>
+      <View style={styles.filterRow}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterScroll}>
+          {FILTERS.map(({ label, value }) => (
+            <Text
+              key={value}
+              onPress={() => setFilterType(value)}
+              style={[
+                styles.filterButton,
+                filterType === value && styles.filterButtonActive,
+              ]}
+            >
+              {label.toUpperCase()}
+            </Text>
+          ))}
+        </ScrollView>
+        <Text onPress={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')} style={styles.sortText}>
+          Fecha: {sortOrder === 'asc' ? '↑' : '↓'}
+        </Text>
+      </View>
+
       <ScrollView style={styles.scroll} contentContainerStyle={{ gap: 12 }}>
         {activities.length > 0 ? (
-          activities.map(activity => {
+          getFilteredActivities().map(activity => {
             return (
               <View key={activity.id} style={[styles.card, LIB.shadow]}>
                 <View style={styles.left}>
@@ -171,4 +218,37 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 10,
   },
+  filterRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+
+  filterScroll: {
+    gap: 10,
+  },
+
+  filterButton: {
+    paddingVertical: 4,
+    paddingHorizontal: 10,
+    backgroundColor: COLORS.baseLt,
+    color: COLORS.labelText,
+    borderRadius: 12,
+    fontSize: MISC.minimumFontSize,
+  },
+
+  filterButtonActive: {
+    backgroundColor: COLORS.primary,
+    color: 'white',
+  },
+
+  sortText: {
+    fontSize: MISC.minimumFontSize,
+    fontWeight: 'bold',
+    color: COLORS.gray,
+    textDecorationLine: 'underline',
+    marginLeft: 10,
+  },
+
 });

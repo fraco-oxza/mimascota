@@ -29,7 +29,7 @@ export default function QuickActions() {
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [loading, setLoading] = useState(false);
   const [bathOption, setBathOption] = useState<'baño' | 'baño antipulgas'>('baño');
-
+  const [duracionPaseo, setDuracionPaseo] = useState('');
   const [healthSubtype, setHealthSubtype] = useState<'default' | 'control' | 'vacuna' | 'medicamento' | 'enfermedad' | 'sintomas'| 'otro' >('control');
 
   const [medicamento, setMedicamento] = useState('');
@@ -53,6 +53,9 @@ export default function QuickActions() {
       setVacuna('');
       setSintomas('');
       setEnfermedad('');
+    }
+    if (type === 'paseo') {
+      setDuracionPaseo('');
     }
   };
 
@@ -135,8 +138,12 @@ export default function QuickActions() {
     }
 
     if (actionType === 'paseo') {
-      finalDescription = 'paseo';
       finalType = 'paseo';
+      if (duracionPaseo.trim()) {
+        finalDescription = `Duración: ${duracionPaseo.trim()} min`;
+      } else {
+        finalDescription = 'Paseo sin duración';
+      }
     }
 
     setLoading(true);
@@ -225,6 +232,43 @@ export default function QuickActions() {
             <Text style={[styles.modalTitle, { color: getTextColor() }]}>
               Registrar {actionType}
             </Text>
+            {actionType === 'paseo' && (
+              <View style={styles.stepperContainer}>
+                <Text style={styles.label}>Duración del paseo (min):</Text>
+                <View style={styles.stepperControls}>
+                  <TouchableOpacity
+                    onPress={() => {
+                      const nueva = Math.max(0, Number(duracionPaseo || '0') - 1);
+                      setDuracionPaseo(nueva === 0 ? '' : String(nueva));
+                    }}
+                    style={styles.stepButton}
+                  >
+                    <Text style={styles.stepText}>−</Text>
+                  </TouchableOpacity>
+
+                  <TextInput
+                    style={styles.stepInput}
+                    value={duracionPaseo}
+                    placeholder="0"
+                    keyboardType="numeric"
+                    onChangeText={(text) => {
+                      const soloNumeros = text.replace(/[^0-9]/g, '');
+                      setDuracionPaseo(soloNumeros);
+                    }}
+                  />
+
+                  <TouchableOpacity
+                    onPress={() => {
+                      const nueva = Number(duracionPaseo || '0') + 1;
+                      setDuracionPaseo(String(nueva));
+                    }}
+                    style={styles.stepButton}
+                  >
+                    <Text style={styles.stepText}>+</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            )}
 
             {actionType === 'salud' && (
               <>
@@ -475,4 +519,43 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginBottom: 16,
   },
+  stepperContainer: {
+    marginBottom: 16,
+    alignItems: 'center',
+  },
+  stepperControls: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    gap: 16,
+  },
+  stepButton: {
+    backgroundColor: COLORS.base,
+    paddingVertical: 6,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+  },
+  stepText: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: COLORS.gray,
+  },
+  durationValue: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: COLORS.darkGreen,
+  },
+  stepInput: {
+    backgroundColor: COLORS.baseLt,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 8,
+    textAlign: 'center',
+    fontSize: 16,
+    fontWeight: '600',
+    color: COLORS.darkGreen,
+    minWidth: 60,
+  },
+
+
 });
