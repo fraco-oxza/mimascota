@@ -1,8 +1,6 @@
 services:
   api:
-    build: 
-      context: ./backend
-      dockerfile: Dockerfile.dev
+    build: ./backend 
     develop:
       watch:
         - action: sync

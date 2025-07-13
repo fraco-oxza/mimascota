@@ -5,9 +5,6 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon src/index.ts",
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "prod": "npm run build && npm start",
     "test": "jest --detectOpenHandles --collectCoverage",
     "generate-schema": "drizzle-kit generate",
     "reformat": "prettier --write \"src/**/*.ts\""
@@ -44,7 +41,6 @@
     "@types/multer": "^2.0.0",
     "@types/pg": "^8.15.4",
     "@types/uuid": "^10.0.0",
-    "@types/jest": "30.0.0",
     "depcheck": "^1.4.7",
     "eslint": "^9.31.0",
     "globals": "^16.3.0",
