@@ -1,13 +1,13 @@
 import { useFonts } from 'expo-font';
 import { Stack, useRouter } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import 'react-native-reanimated';
 import { AuthContext } from '@/contexts/AuthContext';
 import { PetContext } from '@/contexts/PetContext';
 import { Pet } from '@/constants/types';
 import { deleteToken, getToken, saveToken } from '@/lib/handleUserToken';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -62,25 +62,26 @@ export default function RootLayout() {
   }
 
   return (
-    <AuthContext.Provider
-      value={{
-        token: userToken,
-        setToken: handleSetToken,
-      }}>
-      <PetContext.Provider
+    <SafeAreaProvider>
+      <AuthContext.Provider
         value={{
-          selectedPet,
-          setSelectedPet,
+          token: userToken,
+          setToken: handleSetToken,
         }}>
-        <Stack>
-          <Stack.Screen name="login" options={{ headerShown: false }} />
-          <Stack.Screen name="register" options={{ headerShown: false }} />
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="thread-detail" options={{ headerShown: false }} />
-          <Stack.Screen name="+not-found" />
-        </Stack>
-        <StatusBar style="auto" />
-      </PetContext.Provider>
-    </AuthContext.Provider>
+        <PetContext.Provider
+          value={{
+            selectedPet,
+            setSelectedPet,
+          }}>
+          <Stack>
+            <Stack.Screen name="login" options={{ headerShown: false }} />
+            <Stack.Screen name="register" options={{ headerShown: false }} />
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="thread-detail" options={{ headerShown: false }} />
+            <Stack.Screen name="+not-found" />
+          </Stack>
+        </PetContext.Provider>
+      </AuthContext.Provider>
+    </SafeAreaProvider>
   );
 }

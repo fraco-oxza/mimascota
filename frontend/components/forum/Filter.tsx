@@ -1,7 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import { COLORS, MISC } from '@/constants/styles';
-import { THREAD_TYPES } from '@/constants/types';
 
 interface Props {
   text: string;

@@ -237,6 +237,15 @@ export async function getThreads(
   });
 }
 
+export async function getThreadById(
+  token: string,
+  threadId: string,
+): Promise<ApiResponse<Thread>> {
+  return fetchAPI(`api/v1/threads/${threadId}`, 'GET', {
+    headers: createTokenHeader(token),
+  });
+}
+
 export async function createNewThread(
   token: string,
   thread: NewThread,

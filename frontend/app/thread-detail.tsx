@@ -11,12 +11,13 @@ import { COLORS, LIB, MISC } from '@/constants/styles';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import {
   createThreadResponse,
+  getThreadById,
   getThreadLikeStatus,
   getThreadResponses,
   likeThread,
   unlikeThread,
 } from '@/lib/api';
-import { ThreadResponse } from '@/constants/types';
+import { Thread, ThreadResponse, THREAD_TYPES } from '@/constants/types';
 import { useAuthContext } from '@/contexts/AuthContext';
 import InputField from '@/components/ui/InputField';
 import TextButton from '@/components/ui/TextButton';
@@ -47,27 +48,44 @@ export default function ThreadDetail() {
   const { token, setToken } = useAuthContext();
   const params = useLocalSearchParams();
   const threadId = params.threadId as string;
-  const title = params.title as string;
-  const description = params.description as string;
-  const tag = params.tag as string;
-  const author = params.author as string;
-  const createdAt = params.createdAt as string;
-  const likes = params.likes as string;
 
+  const [thread, setThread] = useState<Thread | null>(null);
   const [responses, setResponses] = useState<ThreadResponse[]>([]);
   const [newComment, setNewComment] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
-  const [currentLikes, setCurrentLikes] = useState(parseInt(likes || '0'));
+  const [currentLikes, setCurrentLikes] = useState(0);
   const { message, isVisible, showMessage } = useFadingText(3000);
 
   useFocusEffect(
     useCallback(() => {
+      fetchThread();
       fetchResponses();
       fetchLikeStatus();
     }, [threadId]),
   );
+
+  const fetchThread = async () => {
+    if (!threadId) return;
+
+    try {
+      const { data, error, statusCode } = await getThreadById(token, threadId);
+      if (statusCode === 401 || statusCode === 403) {
+        setToken('');
+        return;
+      }
+      if (error || data === null) {
+        showMessage('Error al cargar el thread');
+        return;
+      }
+
+      setThread(data);
+      setCurrentLikes(data.likeCount);
+    } catch (error) {
+      showMessage('Error de conexión');
+    }
+  };
 
   const fetchLikeStatus = async () => {
     if (!threadId) return;
@@ -116,6 +134,7 @@ export default function ThreadDetail() {
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
+    await fetchThread();
     await fetchResponses();
     await fetchLikeStatus();
     setRefreshing(false);
@@ -207,41 +226,49 @@ export default function ThreadDetail() {
       }>
       <RouteHeader text={'Volver al Foro'} />
       {/* Thread Header */}
-      <View style={[styles.threadContainer, LIB.shadow]}>
-        <View
-          style={[
-            styles.tagContainer,
-            { backgroundColor: TAG_COLORS[tag || ''] || COLORS.baseDk },
-          ]}>
-          <Text
+      {thread ? (
+        <View style={[styles.threadContainer, LIB.shadow]}>
+          <View
             style={[
-              styles.tagText,
-              { color: TAG_TEXT_COLORS[tag || ''] || COLORS.gray },
+              styles.tagContainer,
+              { backgroundColor: TAG_COLORS[THREAD_TYPES[thread.threadType as unknown as keyof typeof THREAD_TYPES] || thread.threadType] || COLORS.baseDk },
             ]}>
-            {tag}
-          </Text>
-        </View>
-
-        <Text style={styles.threadTitle}>{title}</Text>
-        <Text style={styles.threadDescription}>{description}</Text>
-
-        <View style={styles.threadMeta}>
-          <View style={{ flexDirection: 'row', gap: 12 }}>
-            <Text style={styles.metaText}>👤 {author}</Text>
-            <Text style={styles.metaText}>
-              🕗 {timeFormat(createdAt || '')}
+            <Text
+              style={[
+                styles.tagText,
+                { color: TAG_TEXT_COLORS[THREAD_TYPES[thread.threadType as unknown as keyof typeof THREAD_TYPES] || thread.threadType] || COLORS.gray },
+              ]}>
+              {THREAD_TYPES[thread.threadType as unknown as keyof typeof THREAD_TYPES] || thread.threadType}
             </Text>
           </View>
-          <View style={styles.likeContainer}>
-            <Pressable style={styles.likeButton} onPress={handleLikeThread}>
-              <Text style={[styles.likeText, isLiked && styles.likedText]}>
-                {isLiked ? '❤️' : '🤍'} {currentLikes}
+
+          <Text style={styles.threadTitle}>{thread.title}</Text>
+          <Text style={styles.threadDescription}>{thread.description}</Text>
+
+          <View style={styles.threadMeta}>
+            <View style={{ flexDirection: 'row', gap: 12 }}>
+              <Text style={styles.metaText}>👤 {thread.ownerName}</Text>
+              <Text style={styles.metaText}>
+                🕗 {timeFormat(thread.createdAt?.toString() || '')}
               </Text>
-            </Pressable>
-            <Text style={styles.metaText}>💬 {responses.length}</Text>
+            </View>
+            <View style={styles.likeContainer}>
+              <Pressable style={styles.likeButton} onPress={handleLikeThread}>
+                <Text style={[styles.likeText, isLiked && styles.likedText]}>
+                  {isLiked ? '❤️' : '🤍'} {currentLikes}
+                </Text>
+              </Pressable>
+              <Text style={styles.metaText}>
+                💬 {responses.length}
+              </Text>
+            </View>
           </View>
         </View>
-      </View>
+      ) : (
+        <View style={[styles.threadContainer, LIB.shadow]}>
+          <Text style={styles.loadingText}>Cargando thread...</Text>
+        </View>
+      )}
 
       {/* Separator */}
       <View style={styles.separator} />
@@ -394,5 +421,11 @@ const styles = StyleSheet.create({
   },
   disabledButton: {
     opacity: 0.6,
+  },
+  loadingText: {
+    fontSize: MISC.midFontSize,
+    color: COLORS.gray,
+    textAlign: 'center',
+    padding: 20,
   },
 });

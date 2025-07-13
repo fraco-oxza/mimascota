@@ -16,6 +16,7 @@ import { getMedicalHistoryByPetId } from "../controllers/medicalHistory";
 import { getOneMedicalHistory } from "../controllers/medicalHistory";
 import {
   getThreads,
+  getThreadById,
   createThread,
   getThreadResponses,
   createResponse,
@@ -54,6 +55,7 @@ app.get(
   getOneMedicalHistory
 );
 app.get("/api/v1/threads", authenticateToken, getThreads);
+app.get("/api/v1/threads/:id", authenticateToken, getThreadById);
 app.post("/api/v1/threads", authenticateToken, createThread);
 app.get("/api/v1/threads/:id/responses", authenticateToken, getThreadResponses);
 app.post("/api/v1/threads/:id/responses", authenticateToken, createResponse);

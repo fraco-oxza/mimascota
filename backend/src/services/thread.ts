@@ -9,6 +9,9 @@ export interface ThreadService {
   getThreads(
     type?: string
   ): Promise<(typeof threadTable.$inferSelect & { likeCount: number; ownerName: string })[]>;
+  getThreadById(
+    id: number
+  ): Promise<(typeof threadTable.$inferSelect & { likeCount: number; ownerName: string }) | null>;
   createThread(
     thread: InferInsertModel<typeof threadTable>
   ): Promise<typeof threadTable.$inferSelect>;
@@ -142,5 +145,37 @@ export class ThreadServiceWithPG implements ThreadService {
       .limit(1);
 
     return result.length > 0;
+  }
+
+  async getThreadById(id: number) {
+    const result = await this.db
+      .select({
+        id: threadTable.id,
+        title: threadTable.title,
+        description: threadTable.description,
+        createdAt: threadTable.createdAt,
+        ownerId: threadTable.ownerId,
+        threadType: threadTable.threadType,
+        ownerName: ownerTable.name,
+        likeCount: sql<number>`COALESCE(COUNT(DISTINCT ${threadLikeTable.ownerId}), 0)`.as("likeCount"),
+        threadCountResponses: sql<number>`COALESCE(COUNT(DISTINCT ${responseTable.id}), 0)`.as("threadCountResponses"),
+      })
+      .from(threadTable)
+      .innerJoin(ownerTable, eq(threadTable.ownerId, ownerTable.id))
+      .leftJoin(threadLikeTable, eq(threadTable.id, threadLikeTable.threadId))
+      .leftJoin(responseTable, eq(threadTable.id, responseTable.threadId))
+      .where(eq(threadTable.id, id))
+      .groupBy(
+        threadTable.id,
+        threadTable.title,
+        threadTable.description,
+        threadTable.createdAt,
+        threadTable.ownerId,
+        threadTable.threadType,
+        ownerTable.name
+      )
+      .limit(1);
+
+    return result.length > 0 ? result[0] : null;
   }
 }

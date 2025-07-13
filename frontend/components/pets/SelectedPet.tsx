@@ -10,7 +10,7 @@ import FadingText from '@/components/ui/FadingText';
 
 interface Props {
   imageUrl: string | undefined;
-  updatePetList: () => Promise<void>;
+  updatePetList: (forceSelectFirst: boolean) => Promise<void>;
 }
 
 export default function SelectedPet({ imageUrl, updatePetList }: Props) {
@@ -35,7 +35,7 @@ export default function SelectedPet({ imageUrl, updatePetList }: Props) {
     }
 
     setSelectedPet(null);
-    await updatePetList();
+    await updatePetList(true);
 
     showMessage('Mascota borrada correctamente');
     setIsLoading(false);

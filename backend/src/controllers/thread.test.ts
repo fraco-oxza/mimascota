@@ -9,6 +9,7 @@ describe("Thread API", () => {
 
   const mockThreadService: ThreadService = {
     getThreads: jest.fn(),
+    getThreadById: jest.fn(),
     createThread: jest.fn(),
     getThreadResponses: jest.fn(),
     createResponse: jest.fn(),
@@ -78,5 +79,61 @@ describe("Thread API", () => {
       "test",
       321
     );
+  });
+
+  // Test for getThreadById
+  describe("GET /api/v1/threads/:id", () => {
+    it("should get a specific thread", async () => {
+      const mockThread = {
+        id: 1,
+        title: "Test Thread",
+        description: "Test Description",
+        createdAt: new Date("2025-07-13T01:25:30.945Z"),
+        ownerId: 1,
+        threadType: "General",
+        ownerName: "Test User",
+        likeCount: 5,
+        threadCountResponses: 3,
+      };
+
+      (mockThreadService.getThreadById as jest.Mock).mockResolvedValue(mockThread);
+
+      const response = await request(app)
+        .get("/api/v1/threads/1")
+        .set("Authorization", `Bearer ${token}`)
+        .expect(200)
+        .expect("Content-Type", /json/);
+
+      expect(response.body).toEqual({
+        ...mockThread,
+        createdAt: mockThread.createdAt.toISOString(),
+      });
+      expect(mockThreadService.getThreadById).toHaveBeenCalledWith(1);
+    });
+
+    it("should return 404 when thread not found", async () => {
+      (mockThreadService.getThreadById as jest.Mock).mockResolvedValue(null);
+
+      const response = await request(app)
+        .get("/api/v1/threads/999")
+        .set("Authorization", `Bearer ${token}`)
+        .expect(404)
+        .expect("Content-Type", /json/);
+
+      expect(response.body).toEqual({ error: "Thread not found" });
+      expect(mockThreadService.getThreadById).toHaveBeenCalledWith(999);
+    });
+
+    it("should return 500 when service throws error", async () => {
+      (mockThreadService.getThreadById as jest.Mock).mockRejectedValue(new Error("Database error"));
+
+      await request(app)
+        .get("/api/v1/threads/1")
+        .set("Authorization", `Bearer ${token}`)
+        .expect(500)
+        .expect("Content-Type", /json/);
+
+      expect(mockThreadService.getThreadById).toHaveBeenCalledWith(1);
+    });
   });
 });

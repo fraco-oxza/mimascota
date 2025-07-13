@@ -1,4 +1,13 @@
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View, Modal, TextInput, Alert } from 'react-native';
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+  Modal,
+  TextInput,
+  Alert,
+} from 'react-native';
 import React, { useEffect, useState } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -18,7 +27,9 @@ export default function FeedBlock() {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [foodType, setFoodType] = useState<'Agua' | 'Alimento' | 'Snack'>('Alimento');
+  const [foodType, setFoodType] = useState<'Agua' | 'Alimento' | 'Snack'>(
+    'Alimento',
+  );
   const [showAll, setShowAll] = useState(false);
 
   const fetchRegisters = async () => {
@@ -28,8 +39,11 @@ export default function FeedBlock() {
     try {
       const response = await getRegisters(token, selectedPet.id.toString());
       if (!response.error && response.data) {
-        const filtered = response.data.filter((reg) => reg.tipo === 'food');
-        const ordered = filtered.sort((a, b) => new Date(b.visitDate).getTime() - new Date(a.visitDate).getTime());
+        const filtered = response.data.filter(reg => reg.tipo === 'food');
+        const ordered = filtered.sort(
+          (a, b) =>
+            new Date(b.visitDate).getTime() - new Date(a.visitDate).getTime(),
+        );
         setRegisters(ordered);
       }
     } catch (error) {
@@ -59,11 +73,14 @@ export default function FeedBlock() {
         foodType,
         'food',
         selectedDate.toISOString(),
-        description.trim()
+        description.trim(),
       );
 
       if (response.error) {
-        Alert.alert('Error', response.error || 'No se pudo agregar el registro');
+        Alert.alert(
+          'Error',
+          response.error || 'No se pudo agregar el registro',
+        );
       } else {
         Alert.alert('Éxito', 'Registro agregado con éxito', [
           {
@@ -102,12 +119,15 @@ export default function FeedBlock() {
       <View style={[styles.card, LIB.shadow]}>
         <View style={styles.header}>
           <Text style={styles.title}>Alimentación</Text>
-          <TouchableOpacity style={styles.plusButton} onPress={() => setModalVisible(true)}>
+          <TouchableOpacity
+            style={styles.plusButton}
+            onPress={() => setModalVisible(true)}>
             <Ionicons name="add" size={MISC.smallIconSize} color="#af8a4b" />
           </TouchableOpacity>
         </View>
-        <ScrollView style={showAll ? styles.scrollExpanded : styles.scrollCompact}>
-          {(showAll ? registers : registers.slice(0, 2)).map((reg, index) => {
+        <ScrollView
+          style={showAll ? styles.scrollExpanded : styles.scrollCompact}>
+          {(showAll ? registers : registers?.slice(0, 2))?.map((reg, index) => {
             return (
               <View key={reg.id || index} style={styles.cardItem}>
                 <View style={styles.cardLeft}>
@@ -115,7 +135,9 @@ export default function FeedBlock() {
                     <FontAwesome5
                       name={reg.nombre === 'Agua' ? 'tint' : 'utensils'}
                       size={20}
-                      color={reg.nombre === 'Agua' ? COLORS.darkBlue : COLORS.gold}
+                      color={
+                        reg.nombre === 'Agua' ? COLORS.darkBlue : COLORS.gold
+                      }
                     />
                   </View>
                   <View>
@@ -123,23 +145,33 @@ export default function FeedBlock() {
                     <Text style={styles.cardSubtitle}>{reg.detalles}</Text>
                   </View>
                 </View>
-                <Text style={styles.cardDate}>{formatDate(new Date(reg.visitDate))}</Text>
+                <Text style={styles.cardDate}>
+                  {formatDate(new Date(reg.visitDate))}
+                </Text>
               </View>
             );
           })}
         </ScrollView>
 
         <TouchableOpacity onPress={() => setShowAll(!showAll)}>
-          <Text style={styles.linkText}>{showAll ? 'Ver menos' : 'Ver todos'}</Text>
+          <Text style={styles.linkText}>
+            {showAll ? 'Ver menos' : 'Ver todos'}
+          </Text>
         </TouchableOpacity>
       </View>
 
       {}
-      <Modal animationType="slide" transparent={true} visible={modalVisible} onRequestClose={closeModal}>
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={closeModal}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Agregar Registro de Alimentación</Text>
+              <Text style={styles.modalTitle}>
+                Agregar Registro de Alimentación
+              </Text>
               <TouchableOpacity onPress={closeModal}>
                 <Ionicons name="close" size={24} color={COLORS.gray} />
               </TouchableOpacity>
@@ -148,13 +180,19 @@ export default function FeedBlock() {
             <View style={styles.modalBody}>
               <Text style={styles.inputLabel}>Tipo</Text>
               <View style={styles.typeSelector}>
-                {['Agua', 'Alimento', 'Snack'].map((type) => (
+                {['Agua', 'Alimento', 'Snack'].map(type => (
                   <TouchableOpacity
                     key={type}
-                    style={[styles.typeButton, foodType === type && styles.typeButtonSelected]}
-                    onPress={() => setFoodType(type as any)}
-                  >
-                    <Text style={[styles.typeButtonText, foodType === type && styles.typeButtonTextSelected]}>
+                    style={[
+                      styles.typeButton,
+                      foodType === type && styles.typeButtonSelected,
+                    ]}
+                    onPress={() => setFoodType(type as any)}>
+                    <Text
+                      style={[
+                        styles.typeButtonText,
+                        foodType === type && styles.typeButtonTextSelected,
+                      ]}>
                       {type}
                     </Text>
                   </TouchableOpacity>
@@ -171,9 +209,17 @@ export default function FeedBlock() {
               />
 
               <Text style={styles.inputLabel}>Fecha</Text>
-              <TouchableOpacity style={styles.dateButton} onPress={() => setShowDatePicker(true)}>
-                <Text style={styles.dateButtonText}>{formatDate(selectedDate)}</Text>
-                <Ionicons name="calendar-outline" size={20} color={COLORS.gray} />
+              <TouchableOpacity
+                style={styles.dateButton}
+                onPress={() => setShowDatePicker(true)}>
+                <Text style={styles.dateButtonText}>
+                  {formatDate(selectedDate)}
+                </Text>
+                <Ionicons
+                  name="calendar-outline"
+                  size={20}
+                  color={COLORS.gray}
+                />
               </TouchableOpacity>
 
               {showDatePicker && (
@@ -191,15 +237,19 @@ export default function FeedBlock() {
             </View>
 
             <View style={styles.modalFooter}>
-              <TouchableOpacity style={styles.cancelButton} onPress={closeModal} disabled={loading}>
+              <TouchableOpacity
+                style={styles.cancelButton}
+                onPress={closeModal}
+                disabled={loading}>
                 <Text style={styles.cancelButtonText}>Cancelar</Text>
               </TouchableOpacity>
               <TouchableOpacity
                 style={[styles.addButton, loading && styles.addButtonDisabled]}
                 onPress={handleAddRegister}
-                disabled={loading}
-              >
-                <Text style={styles.addButtonText}>{loading ? 'Agregando...' : 'Agregar'}</Text>
+                disabled={loading}>
+                <Text style={styles.addButtonText}>
+                  {loading ? 'Agregando...' : 'Agregar'}
+                </Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -248,7 +298,7 @@ const styles = StyleSheet.create({
   },
   cardSubtitle: {
     fontSize: 12,
-    color:COLORS.labelText,
+    color: COLORS.labelText,
   },
   cardDate: {
     fontSize: 12,
@@ -257,7 +307,7 @@ const styles = StyleSheet.create({
   },
   iconCircle: {
     width: 34,
-    height:34,
+    height: 34,
     borderRadius: 12,
     backgroundColor: '#ffffff',
     justifyContent: 'center',
@@ -395,5 +445,4 @@ const styles = StyleSheet.create({
   scrollExpanded: {
     maxHeight: '80%',
   },
-
 });

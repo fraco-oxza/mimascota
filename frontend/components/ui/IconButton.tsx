@@ -1,4 +1,9 @@
-import { StyleSheet, TouchableNativeFeedback, TouchableOpacity, View } from 'react-native';
+import {
+  StyleSheet,
+  TouchableNativeFeedback,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { MISC } from '@/constants/styles';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
@@ -13,14 +18,14 @@ interface Props {
 }
 
 export default function IconButton({
-                                     onPress,
-                                     rippleColor,
-                                     iconName,
-                                     style,
-                                     iconColor,
-                                     android = true,
-                                     iconSize = 'large',
-                                   }: Props) {
+  onPress,
+  rippleColor,
+  iconName,
+  style,
+  iconColor,
+  android = true,
+  iconSize = 'large',
+}: Props) {
   const iconSizeP =
     iconSize === 'small'
       ? MISC.smallIconSize

@@ -180,8 +180,7 @@ export default function EventsBlock() {
     }
   };
 
-  // @ts-ignore
-  const displayedEvents = showAll ? events : events.slice(0, 2);
+  const displayedEvents = showAll ? events : events?.slice(0, 2);
 
   return (
     <>
