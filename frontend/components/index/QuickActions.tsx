@@ -122,6 +122,7 @@ export default function QuickActions() {
             Alert.alert('Error', 'Describe los síntomas');
             return;
           }
+        // eslint-disable-next-line no-fallthrough
         case 'otro':
           if (!otroTexto.trim()) {
             Alert.alert('Error', 'Por favor describe el motivo');
@@ -202,7 +203,11 @@ export default function QuickActions() {
       <Text style={styles.title}>Acciones rápidas</Text>
       <View style={styles.actionsRow}>
         <TouchableOpacity
-          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.lightPink }]}
+          style={[
+            styles.card,
+            LIB.shadow,
+            { backgroundColor: COLORS.lightPink },
+          ]}
           onPress={() => openModal('salud')}
         >
           <FontAwesome name="heartbeat" size={MISC.largeIconSize} color={COLORS.darkRed} />
@@ -218,7 +223,11 @@ export default function QuickActions() {
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.card, LIB.shadow, { backgroundColor: COLORS.lightGreen }]}
+          style={[
+            styles.card,
+            LIB.shadow,
+            { backgroundColor: COLORS.lightGreen },
+          ]}
           onPress={() => openModal('paseo')}
         >
           <FontAwesome5 name="tree" size={MISC.largeIconSize} color={COLORS.darkGreen} />
@@ -360,12 +369,13 @@ export default function QuickActions() {
                       },
                     ]}
                     onPress={() => setBathOption(option as 'baño' | 'baño antipulgas')}
-                  >
+                    >
                     <Text
                       style={{
-                        color: bathOption === option
-                          ? COLORS.lightBlue
-                          : COLORS.darkBlue,
+                        color:
+                          bathOption === option
+                            ? COLORS.lightBlue
+                            : COLORS.darkBlue,
                         fontWeight: 'bold',
                         textAlign: 'center',
                       }}
@@ -376,7 +386,6 @@ export default function QuickActions() {
                 ))}
               </View>
             )}
-
             <TouchableOpacity style={styles.dateButton} onPress={() => setShowDatePicker(true)}>
               <Text style={styles.dateButtonText}>{formatDate(selectedDate)}</Text>
               <Ionicons name="calendar-outline" size={20} color={COLORS.gray} />
@@ -556,6 +565,4 @@ const styles = StyleSheet.create({
     color: COLORS.darkGreen,
     minWidth: 60,
   },
-
-
 });
