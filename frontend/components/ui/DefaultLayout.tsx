@@ -19,7 +19,7 @@ export default function DefaultLayout({
 }: DefaultLayoutProps) {
   const insets = useSafeAreaInsets();
   const TAB_BAR_HEIGHT = (Platform.OS === 'ios' ? 85 : 75) + insets.bottom;
-
+  console.log('insets', insets);
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView
@@ -43,6 +43,6 @@ const styles = StyleSheet.create({
   paddedContent: {
     paddingHorizontal: 16,
     paddingVertical: 24,
-    paddingTop: 40,
+    paddingTop: 20,
   },
 });
