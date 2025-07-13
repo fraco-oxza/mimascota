@@ -25,6 +25,7 @@ import Comment from '@/components/forum/Comment';
 import useFadingText from '@/hooks/useFadingText';
 import FadingText from '@/components/ui/FadingText';
 import RouteHeader from '@/components/ui/RouteHeader';
+import LoadingTextIndicator from '@/components/ui/LoadingTextIndicator';
 
 const TAG_COLORS: Record<string, string> = {
   Ayuda: COLORS.helpFntClr,
@@ -273,10 +274,12 @@ export default function ThreadDetail() {
               <Text style={styles.metaText}>💬 {responses.length}</Text>
             </View>
           </View>
+          <View style={[styles.threadContainerBottomColor, { backgroundColor: TAG_COLORS[THREAD_TYPES[thread.threadType as unknown as keyof typeof THREAD_TYPES] || thread.threadType] || COLORS.baseDk }]} >
+          </View>
         </View>
       ) : (
         <View style={[styles.threadContainer, LIB.shadow]}>
-          <Text style={styles.loadingText}>Cargando thread...</Text>
+          <LoadingTextIndicator text={'Cargando hilo...'} />
         </View>
       )}
 
@@ -343,6 +346,7 @@ const styles = StyleSheet.create({
     padding: 20,
     marginBottom: 16,
     marginTop: 10,
+    paddingBottom: 35,
   },
   tagContainer: {
     alignSelf: 'flex-start',
@@ -438,4 +442,13 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     padding: 20,
   },
+  threadContainerBottomColor: {
+    height: 20,
+    borderBottomLeftRadius: MISC.borderRadius,
+    borderBottomRightRadius: MISC.borderRadius,
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+  }
 });
