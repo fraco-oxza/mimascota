@@ -30,11 +30,6 @@ import {
   getImageMetadata,
   uploadImageMiddleware,
 } from "../controllers/image";
-// Import the new error handler
-import { errorHandler, catchAsync } from "../middleware/errorHandler";
-// Wrap auth middleware to handle async errors
-const authMiddleware = catchAsync(authenticateToken);
-
 export const app = express();
 
 app.use(cors());
@@ -42,40 +37,57 @@ app.use(express.json());
 
 app.post("/api/v1/authorize", authorize);
 app.post("/api/v1/owner", createOwner);
-app.get("/api/v1/owner/profile", authMiddleware, getOwnerProfile);
-app.put("/api/v1/owner/profile", authMiddleware, updateOwnerProfile);
-app.post("/api/v1/pet", authMiddleware, createPet);
-app.get("/api/v1/pets/", authMiddleware, getPetsByOwnerId);
-app.get("/api/v1/pet/:petId", authMiddleware, getAPetByPetId);
-app.delete("/api/v1/pet/:petId", authMiddleware, deletePetById);
-app.post("/api/v1/register", authMiddleware, createMedicalRegister);
+app.get("/api/v1/owner/profile", authenticateToken, getOwnerProfile);
+app.put("/api/v1/owner/profile", authenticateToken, updateOwnerProfile);
+app.post("/api/v1/pet", authenticateToken, createPet);
+app.get("/api/v1/pets/", authenticateToken, getPetsByOwnerId);
+app.get("/api/v1/pet/:petId", authenticateToken, getAPetByPetId);
+app.delete("/api/v1/pet/:petId", authenticateToken, deletePetById);
+app.post("/api/v1/register", authenticateToken, createMedicalRegister);
 app.get(
   "/api/v1/registers/:petId",
-  authMiddleware,
+  authenticateToken,
   getMedicalHistoryByPetId
 );
 app.get(
   "/api/v1/register/:petId/:registerId",
-  authMiddleware,
+  authenticateToken,
   getOneMedicalHistory
 );
-app.get("/api/v1/threads", authMiddleware, getThreads);
-app.get("/api/v1/threads/:id", authMiddleware, getThreadById);
-app.post("/api/v1/threads", authMiddleware, createThread);
-app.get("/api/v1/threads/:id/responses", authMiddleware, getThreadResponses);
-app.post("/api/v1/threads/:id/responses", authMiddleware, createResponse);
-app.post("/api/v1/threads/:id/like", authMiddleware, likeThread);
-app.delete("/api/v1/threads/:id/like", authMiddleware, unlikeThread);
+app.get("/api/v1/threads", authenticateToken, getThreads);
+app.get("/api/v1/threads/:id", authenticateToken, getThreadById);
+app.post("/api/v1/threads", authenticateToken, createThread);
+app.get("/api/v1/threads/:id/responses", authenticateToken, getThreadResponses);
+app.post("/api/v1/threads/:id/responses", authenticateToken, createResponse);
+app.post("/api/v1/threads/:id/like", authenticateToken, likeThread);
+app.delete("/api/v1/threads/:id/like", authenticateToken, unlikeThread);
 app.get(
   "/api/v1/threads/:id/like/status",
-  authMiddleware,
+  authenticateToken,
   getThreadLikeStatus
 );
 
 // Image endpoints
-app.post("/api/v1/images", authMiddleware, uploadImageMiddleware, uploadImage);
+app.post("/api/v1/images", authenticateToken, uploadImageMiddleware, uploadImage);
 app.get("/api/v1/images/:imageId", getImage);
 app.get("/api/v1/images/:imageId/metadata", getImageMetadata);
 
-// Use the new error handling middleware
-app.use(errorHandler);
+app.use(
+  (
+    err: Error,
+    req: express.Request,
+    res: express.Response,
+    next: express.NextFunction
+  ) => {
+    console.error(err.stack);
+    if (res.headersSent) {
+      return next(err);
+    }
+
+    res.status(500).json({
+      error: "Internal Server Error",
+      message: err.message,
+      stack: err.stack,
+    });
+  }
+);

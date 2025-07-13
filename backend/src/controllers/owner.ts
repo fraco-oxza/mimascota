@@ -1,86 +1,117 @@
 /// <reference path="../types/express.d.ts" />
 import express from "express";
 import { app } from "../services/app";
-import { 
-  ValidationError, 
-  AuthenticationError, 
-  NotFoundError 
-} from "../types/errors";
-import { catchAsync, sendSuccess } from "../middleware/errorHandler";
 
-export const createOwner = catchAsync(async (
+export async function createOwner(
   request: express.Request,
   response: express.Response
-) => {
-  const { email, password, name } = request.body;
-  
+) {
+  const { email, password, name } = await request.body;
   if (!email || !password || !name) {
-    throw new ValidationError("Email, password and name are required");
+    response
+      .status(400)
+      .json({ error: "Email, password and name is required" });
+    return;
   }
 
-  const id = await app.locals.authService.createUser(email, password, name);
-  sendSuccess(response, { id, name, email }, 200);
-});
+  try {
+    const id = await app.locals.authService.createUser(email, password, name);
+    response.status(200).send({ id, name, email });
+  } catch (err: any) {
+    if (err.message === "User already exists") {
+      response.status(400).json({ error: err.message });
+    } else {
+      console.error("Error creating owner:", err); // Log the actual error here
+      response.status(500).json({ error: "Internal server error" });
+    }
+  }
+}
 
-export const getOwnerProfile = catchAsync(async (
+export async function getOwnerProfile(
   request: express.Request,
   response: express.Response
-) => {
-  const ownerId = request.user?.id;
+) {
+  try {
+    const ownerId = request.user?.id;
 
-  if (!ownerId) {
-    throw new AuthenticationError("User not authenticated");
+    if (!ownerId) {
+      response.status(401).json({ error: "User not authenticated" });
+      return;
+    }
+
+    const ownerProfile =
+      await request.app.locals.authService.getOwnerProfile(ownerId);
+
+    if (!ownerProfile) {
+      response.status(404).json({ error: "Owner not found" });
+      return;
+    }
+
+    response.status(200).json(ownerProfile);
+  } catch (err: any) {
+    console.error(err);
+    response.status(500).json({ error: "Internal server error" });
   }
+}
 
-  const ownerProfile = await request.app.locals.authService.getOwnerProfile(ownerId);
-
-  if (!ownerProfile) {
-    throw new NotFoundError("Owner");
-  }
-
-  sendSuccess(response, ownerProfile);
-});
-
-export const updateOwnerProfile = catchAsync(async (
+export async function updateOwnerProfile(
   request: express.Request,
   response: express.Response
-) => {
-  const ownerId = request.user?.id;
+) {
+  try {
+    const ownerId = request.user?.id;
 
-  if (!ownerId) {
-    throw new AuthenticationError("User not authenticated");
+    if (!ownerId) {
+      response.status(401).json({ error: "User not authenticated" });
+      return;
+    }
+
+    const { name, email, password } = request.body;
+
+    // Validate that at least one field is provided
+    if (!name && !email && !password) {
+      response.status(400).json({ 
+        error: "At least one field (name, email, or password) must be provided" 
+      });
+      return;
+    }
+
+    // Validate email format if provided
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      response.status(400).json({ error: "Invalid email format" });
+      return;
+    }
+
+    // Validate password length if provided
+    if (password && password.length < 8) {
+      response.status(400).json({ 
+        error: "Password must be at least 8 characters long" 
+      });
+      return;
+    }
+
+    const updates: { name?: string; email?: string; password?: string } = {};
+    if (name) updates.name = name;
+    if (email) updates.email = email;
+    if (password) updates.password = password;
+
+    const updatedProfile = await request.app.locals.authService.updateOwnerProfile(
+      ownerId,
+      updates
+    );
+
+    if (!updatedProfile) {
+      response.status(404).json({ error: "Owner not found" });
+      return;
+    }
+
+    response.status(200).json(updatedProfile);
+  } catch (err: any) {
+    if (err.message === "Email already exists") {
+      response.status(400).json({ error: err.message });
+    } else {
+      console.error(err);
+      response.status(500).json({ error: "Internal server error" });
+    }
   }
-
-  const { name, email, password } = request.body;
-
-  // Validate that at least one field is provided
-  if (!name && !email && !password) {
-    throw new ValidationError("At least one field (name, email, or password) must be provided");
-  }
-
-  // Validate email format if provided
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    throw new ValidationError("Invalid email format");
-  }
-
-  // Validate password length if provided
-  if (password && password.length < 8) {
-    throw new ValidationError("Password must be at least 8 characters long");
-  }
-
-  const updates: { name?: string; email?: string; password?: string } = {};
-  if (name) updates.name = name;
-  if (email) updates.email = email;
-  if (password) updates.password = password;
-
-  const updatedProfile = await request.app.locals.authService.updateOwnerProfile(
-    ownerId,
-    updates
-  );
-
-  if (!updatedProfile) {
-    throw new NotFoundError("Owner");
-  }
-
-  sendSuccess(response, updatedProfile);
-});
+}

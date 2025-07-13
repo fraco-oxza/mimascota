@@ -1,12 +1,6 @@
 import { petTable, petTypeEnum } from "../models/pet";
 import { NodePgDatabase } from "drizzle-orm/node-postgres/driver";
 import { eq } from "drizzle-orm";
-import { 
-  ValidationError, 
-  NotFoundError, 
-  ConflictError,
-  handleDatabaseError 
-} from "../types/errors";
 
 export interface PetService {
   createPet(
@@ -46,7 +40,7 @@ export class PetServiceWithPG implements PetService {
       if (typeof birthday === "string") {
         const dateObject = new Date(birthday);
         if (isNaN(dateObject.getTime())) {
-          throw new ValidationError("Invalid birthday format");
+          throw new Error("Invalid birthday format");
         }
         birthdayISOString = dateObject.toISOString();
       } else if (birthday instanceof Date) {
@@ -64,66 +58,49 @@ export class PetServiceWithPG implements PetService {
       chipNumber,
       photo: photoUrl,
     };
-    
-    try {
-      const petId = await this.db
-        .insert(petTable)
-        .values(pet)
-        .returning({ insertedId: petTable.id });
-      return petId[0].insertedId;
-    } catch (error: any) {
-      throw handleDatabaseError(error, 'createPet');
-    }
+    const petId = await this.db
+      .insert(petTable)
+      .values(pet)
+      .returning({ insertedId: petTable.id });
+    return petId[0].insertedId;
   }
   async getPetsByOwnerId(
     ownerId: number
   ): Promise<(typeof petTable.$inferSelect)[]> {
-    try {
-      const pets = await this.db
-        .select()
-        .from(petTable)
-        .where(eq(petTable.ownerId, ownerId));
-      return pets;
-    } catch (error: any) {
-      throw handleDatabaseError(error, 'getPetsByOwnerId');
-    }
+    const pets = await this.db
+      .select()
+      .from(petTable)
+      .where(eq(petTable.ownerId, ownerId));
+    return pets;
   }
 
   async getAPetByPetId(
     petId: number
   ): Promise<typeof petTable.$inferSelect | null> {
-    try {
-      const pet = await this.db
-        .select()
-        .from(petTable)
-        .where(eq(petTable.id, petId))
-        .limit(1);
-      if (pet.length > 0) {
-        return pet[0];
-      } else {
-        return null;
-      }
-    } catch (error: any) {
-      throw handleDatabaseError(error, 'getAPetByPetId');
+    const pet = await this.db
+      .select()
+      .from(petTable)
+      .where(eq(petTable.id, petId))
+      .limit(1);
+    if (pet.length > 0) {
+      return pet[0];
+    } else {
+      throw new Error("Pet not found");
     }
   }
   async deletePetById(
     petId: number
   ): Promise<typeof petTable.$inferSelect | null> {
-    try {
-      const pet = await this.db
-        .select()
-        .from(petTable)
-        .where(eq(petTable.id, petId))
-        .limit(1);
-      if (pet.length === 0) {
-        return null;
-      }
-      await this.db.delete(petTable).where(eq(petTable.id, petId));
-      return pet[0];
-    } catch (error: any) {
-      throw handleDatabaseError(error, 'deletePetById');
+    const pet = await this.db
+      .select()
+      .from(petTable)
+      .where(eq(petTable.id, petId))
+      .limit(1);
+    if (pet.length === 0) {
+      return null;
     }
+    await this.db.delete(petTable).where(eq(petTable.id, petId));
+    return pet[0];
   }
 }
 
@@ -161,7 +138,7 @@ export class MockPetService implements PetService {
       if (typeof birthday === "string") {
         birthdayDate = new Date(birthday);
         if (isNaN(birthdayDate.getTime())) {
-          throw new ValidationError("Invalid birthday format");
+          throw new Error("Invalid birthday format");
         }
       } else if (birthday instanceof Date) {
         birthdayDate = birthday;
@@ -169,7 +146,7 @@ export class MockPetService implements PetService {
     }
     for (const pet of this.pets.values()) {
       if (pet.chipNumber === chipNumber) {
-        throw new ConflictError("Pet already exists");
+        throw new Error("Pet already exists");
       }
     }
     const id = this.counter++;
