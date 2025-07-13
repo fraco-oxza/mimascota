@@ -1,10 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import SelectPetButton from '@/components/pets/SelectPetButton';
 import React from 'react';
 import { Pet } from '@/constants/types';
 import { usePetContext } from '@/contexts/PetContext';
-import LoadingIndicator from '@/components/ui/LoadingIndicator';
-import { COLORS, MISC } from '@/constants/styles';
+import LoadingTextIndicator from '@/components/ui/LoadingTextIndicator';
 
 interface Props {
   pets: Pet[] | null;
@@ -16,10 +15,7 @@ export default function MyPetsContainer({ pets, isLoading = false }: Props) {
 
   if (isLoading) {
     return (
-      <View style={styles.loadingContainer}>
-        <LoadingIndicator color={COLORS.accent} size={'large'} />
-        <Text style={styles.loadingText}>Cargando todas tus mascotas...</Text>
-      </View>
+      <LoadingTextIndicator text={'Cargando todas tus mascotas...'}/>
     );
   }
 
@@ -56,16 +52,5 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingVertical: 10,
     paddingHorizontal: 8,
-  },
-  loadingContainer: {
-    padding: 10,
-    alignItems: 'center',
-    display: 'flex',
-    justifyContent: 'center',
-    gap: 10,
-  },
-  loadingText: {
-    fontSize: MISC.midFontSize,
-    color: COLORS.gray,
   },
 });
