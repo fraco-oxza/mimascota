@@ -42,8 +42,8 @@ export class ThreadServiceWithPG implements ThreadService {
         ownerId: threadTable.ownerId,
         threadType: threadTable.threadType,
         ownerName: ownerTable.name,
-        likeCount: sql<number>`COALESCE(COUNT(${threadLikeTable.threadId}), 0)`.as("likeCount"),
-        threadCountResponses: sql<number>`COALESCE(COUNT(${responseTable.threadId}), 0)`.as("threadCountResponses"),
+        likeCount: sql<number>`COALESCE(COUNT(DISTINCT ${threadLikeTable.ownerId}), 0)`.as("likeCount"),
+        threadCountResponses: sql<number>`COALESCE(COUNT(DISTINCT ${responseTable.id}), 0)`.as("threadCountResponses"),
       })
       .from(threadTable)
       .innerJoin(threadLikeTable, eq(threadTable.id, threadLikeTable.threadId))
@@ -55,7 +55,8 @@ export class ThreadServiceWithPG implements ThreadService {
         threadTable.createdAt,
         threadTable.ownerId,
         threadTable.threadType,
-        responseTable.threadId
+        responseTable.threadId,
+        ownerTable.name
       );
     
     if (type && threadTypeEnum.enumValues.includes(type as any)) {
