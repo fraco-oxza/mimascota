@@ -26,33 +26,74 @@ export class ImageMigrationService {
 
   private async convertToWebP(imageBuffer: Buffer): Promise<Buffer> {
     return await sharp(imageBuffer)
+      .resize(128, 128, { 
+        fit: 'cover', // Crop to fill the entire 128x128 area
+        position: 'center' // Center the crop
+      })
       .webp({ quality: 85 })
       .toBuffer();
   }
 
   async migrateImagesToWebP(): Promise<void> {
     try {
-      console.log("🔄 Checking for images to convert to WebP...");
+      console.log("🔄 Checking for images to resize and convert to WebP...");
 
-      // Find all images that are not already WebP
-      const imagesToConvert = await this.db
+      // Find all images that need processing:
+      // 1. Images that are not WebP format, OR
+      // 2. WebP images that are not the correct size (need to be resized to 128x128)
+      const allImages = await this.db
         .select()
-        .from(imageTable)
-        .where(not(eq(imageTable.mimeType, 'image/webp')));
+        .from(imageTable);
 
-      if (imagesToConvert.length === 0) {
-        console.log("✅ All images are already in WebP format.");
+      const imagesToProcess = [];
+
+      for (const image of allImages) {
+        let needsProcessing = false;
+
+        // Always process non-WebP images
+        if (image.mimeType !== 'image/webp') {
+          needsProcessing = true;
+        } else {
+          // For WebP images, check if they need resizing by downloading and checking dimensions
+          try {
+            const getCommand = new GetObjectCommand({
+              Bucket: image.s3Bucket,
+              Key: image.s3Key,
+            });
+
+            const response = await this.s3Client.send(getCommand);
+            const imageBuffer = Buffer.from(await response.Body!.transformToByteArray());
+            
+            const metadata = await sharp(imageBuffer).metadata();
+            
+            // If image is not 128x128, it needs processing
+            if (metadata.width !== 128 || metadata.height !== 128) {
+              needsProcessing = true;
+            }
+          } catch (error) {
+            console.warn(`⚠️  Could not check dimensions for ${image.filename}, will process it:`, error);
+            needsProcessing = true;
+          }
+        }
+
+        if (needsProcessing) {
+          imagesToProcess.push(image);
+        }
+      }
+
+      if (imagesToProcess.length === 0) {
+        console.log("✅ All images are already in WebP format and correctly sized (128x128).");
         return;
       }
 
-      console.log(`📸 Found ${imagesToConvert.length} images to convert to WebP`);
+      console.log(`📸 Found ${imagesToProcess.length} images to process (resize and/or convert to WebP)`);
 
       let converted = 0;
       let failed = 0;
 
-      for (const image of imagesToConvert) {
+      for (const image of imagesToProcess) {
         try {
-          console.log(`🔄 Converting ${image.filename}...`);
+          console.log(`🔄 Processing ${image.filename} (resizing to 128x128 and converting to WebP)...`);
 
           // Download original image from S3
           const getCommand = new GetObjectCommand({
@@ -104,7 +145,7 @@ export class ImageMigrationService {
             console.warn(`⚠️  Could not delete original ${image.filename}:`, deleteError);
           }
 
-          console.log(`✅ Converted ${image.filename} -> ${newFilename}`);
+          console.log(`✅ Processed ${image.filename} -> ${newFilename} (resized to 128x128)`);
           converted++;
 
         } catch (error) {
@@ -116,7 +157,7 @@ export class ImageMigrationService {
         await new Promise(resolve => setTimeout(resolve, 100));
       }
 
-      console.log(`🎉 Migration completed! Converted: ${converted}, Failed: ${failed}`);
+      console.log(`🎉 Migration completed! Processed: ${converted}, Failed: ${failed}`);
 
     } catch (error) {
       console.error("💥 Error during image migration:", error);
